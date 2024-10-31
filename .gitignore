@@ -1,2 +1,43 @@
-# Ignore the maven install
-/target
+# Maven target directory (build output)
+target/
+
+# Maven wrapper files (optional)
+/.mvn/
+mvnw
+mvnw.cmd
+
+# Eclipse and IntelliJ IDEA project files
+*.classpath
+*.project
+*.settings/
+.idea/
+*.iml
+
+# VS Code settings
+.vscode/
+
+# Logs
+*.log
+
+# OS-specific files
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+desktop.ini
+
+# Linux and other Unix systems
+*~
+
+# Swap files (Linux, macOS, Windows)
+*.swp
+*.swo
+
+# Core dumps (Linux)
+core
+
+# Environment variables (optional)
+.env
