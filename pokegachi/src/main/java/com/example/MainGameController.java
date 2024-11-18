@@ -5,13 +5,50 @@ import javafx.scene.chart.PieChart;
 import javafx.fxml.Initializable;
 import java.net.URL;
 import java.util.ResourceBundle;
+import javafx.collections.ObservableList;
+import javafx.animation.KeyFrame;
+import javafx.animation.Timeline;
+import javafx.util.Duration;
+import javafx.collections.FXCollections;
 
 public class MainGameController implements Initializable {
   
     @FXML
     private PieChart Timer;
+    private Timeline timeline; // Store a reference to the timeline
+
     @Override
-    public void initialize(URL url, ResourceBundle rb) {
-        Timer.getData().add(new PieChart.Data("Timer", 100));
+    public void initialize(URL url, ResourceBundle resources) {
+        // Initialize data
+        ObservableList<PieChart.Data> data = FXCollections.observableArrayList(
+            new PieChart.Data("First", 10),
+            new PieChart.Data("Second", 20)
+        );
+        Timer.setData(data);
+
+        // Create Timeline to update the chart every second
+        timeline = new Timeline(new KeyFrame(Duration.seconds(1), e -> changeTime()));
+        timeline.setCycleCount(Timeline.INDEFINITE); // Run indefinitely
+        timeline.play(); // Start the timeline
+    }    public void changeTime() {
+        try {
+            ObservableList<PieChart.Data> data = Timer.getData();
+            if (data == null) return;
+    
+            double firstValue = data.get(0).getPieValue() - 1;
+            double secondValue = data.get(1).getPieValue() - 1;
+    
+            if (firstValue < 0) firstValue = 0;
+            if (secondValue < 0) secondValue = 0;
+    
+            data.get(0).setPieValue(firstValue);
+            data.get(1).setPieValue(secondValue);
+    
+            if (firstValue == 0 && secondValue == 0) {
+                timeline.stop();
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 }
