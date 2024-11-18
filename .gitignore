@@ -1,5 +1,6 @@
 # Maven target directory (build output)
 target/
+pokegachi/target/
 */target/
 
 # Maven wrapper files (optional)
