@@ -10,7 +10,6 @@ import javafx.stage.Stage;
 
 
 public class PrimaryController {
-
     @FXML
     private Button closeButton;
 
