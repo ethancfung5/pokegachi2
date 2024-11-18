@@ -1,3 +1,9 @@
-com/example/SecondaryController.class
 com/example/App.class
+com/example/InventoryController.class
 com/example/PrimaryController.class
+com/example/LoadGameController.class
+com/example/SecondaryController.class
+com/example/TutorialController.class
+com/example/NewGameController.class
+com/example/StoreController.class
+com/example/MainGameController.class

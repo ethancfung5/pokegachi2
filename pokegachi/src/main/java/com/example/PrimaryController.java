@@ -19,6 +19,10 @@ public class PrimaryController {
         App.setRoot("secondary");
     }
     @FXML
+    private void switchToMain() throws IOException {
+        App.setRoot("mainGame");
+    }
+    @FXML
     private void switchToThird() throws IOException {
         App.setRoot("third");
     }
