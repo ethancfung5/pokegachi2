@@ -16,9 +16,9 @@
       <ProgressBar layoutX="32.0" layoutY="340.0" prefHeight="20.0" prefWidth="120.0" progress="1.0" style="-fx-accent: #FFFF99;" />
       <ProgressBar layoutX="32.0" layoutY="275.0" prefHeight="20.0" prefWidth="120.0" progress="1.0" style="-fx-accent: #00ff00;" />
       <ProgressBar layoutX="32.0" layoutY="372.0" prefHeight="20.0" prefWidth="120.0" progress="1.0" style="-fx-accent: #aaaaff;" />
-      <ImageView fitHeight="87.0" fitWidth="93.0" layoutX="50.0" layoutY="176.0" pickOnBounds="true" preserveRatio="true">
+      <ImageView fx:id="Character" fitHeight="87.0" fitWidth="93.0" layoutX="50.0" layoutY="176.0" pickOnBounds="true" preserveRatio="true">
          <image>
-            <Image url="@chad1.gif" />
+            <Image url="@sprites/chad1.gif" />
          </image>
       </ImageView>
       <Button fx:id="start_stop" layoutX="277.0" layoutY="296.0" mnemonicParsing="false" onAction="#startStop" text="Start" />

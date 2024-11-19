@@ -12,6 +12,8 @@ import javafx.util.Duration;
 import javafx.collections.FXCollections;
 import javafx.event.ActionEvent;
 import javafx.scene.control.Button;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 
 public class MainGameController implements Initializable {
   
@@ -19,15 +21,22 @@ public class MainGameController implements Initializable {
     private PieChart Timer;
     @FXML
     private Button start_stop;
+    @FXML
+    private ImageView Character;
+
     private Timeline timeline; // Store a reference to the timeline
 
     public void startStop() {
         if (timeline.getStatus() == Timeline.Status.RUNNING) {
             timeline.pause();
             start_stop.setText("Start");
+            Image image = new Image(getClass().getResourceAsStream("sprites/chad1.gif"));
+            Character.setImage(image);
         } else {
             timeline.play();
             start_stop.setText("Pause");
+            Image image = new Image(getClass().getResourceAsStream("sprites/chad1_sleep.gif"));
+            Character.setImage(image);
         }
     }
     @Override
