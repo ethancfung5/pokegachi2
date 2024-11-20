@@ -10,43 +10,81 @@ import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.util.Duration;
 import javafx.collections.FXCollections;
+import javafx.event.ActionEvent;
+import javafx.scene.control.Button;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import javafx.scene.text.Text;
 
 public class MainGameController implements Initializable {
   
     @FXML
     private PieChart Timer;
-    private Timeline timeline; // Store a reference to the timeline
+    @FXML
+    private Button start_stop;
+    @FXML
+    private ImageView Character;
+    @FXML
+    private Text Time;
 
+    private boolean resting = false;
+
+    private Timeline timeline; // Store a reference to the timeline
+    private int seconds = 25 * 60; // 25 minutes in seconds
+    public void startStop() {
+        if (timeline.getStatus() == Timeline.Status.RUNNING && seconds > 0) {
+            timeline.pause();
+            start_stop.setText("Start");
+            Image image = new Image(getClass().getResourceAsStream("sprites/chad1.gif"));
+            Character.setImage(image);
+        } else if (seconds > 0) {
+            timeline.play();
+            start_stop.setText("Pause");
+            Image image = new Image(getClass().getResourceAsStream("sprites/chad1_sleep.gif"));
+            Character.setImage(image);
+        }
+    }
+    public void updateTime() {
+
+        int minutes = seconds / 60;
+        int secondsRemaining = seconds % 60;
+        String timeString = String.format("%02d:%02d", minutes, secondsRemaining);
+        Time.setText(timeString);
+    }
+        
     @Override
     public void initialize(URL url, ResourceBundle resources) {
         // Initialize data
         ObservableList<PieChart.Data> data = FXCollections.observableArrayList(
-            new PieChart.Data("First", 10),
-            new PieChart.Data("Second", 20)
+            new PieChart.Data("First", seconds),
+            new PieChart.Data("Second", 0)
         );
+        
         Timer.setData(data);
+        Timer.setRotate(-90);
 
         // Create Timeline to update the chart every second
         timeline = new Timeline(new KeyFrame(Duration.seconds(1), e -> changeTime()));
         timeline.setCycleCount(Timeline.INDEFINITE); // Run indefinitely
-        timeline.play(); // Start the timeline
-    }    public void changeTime() {
+    }    
+    public void changeTime() {
         try {
+
+            seconds--;
+            updateTime();
             ObservableList<PieChart.Data> data = Timer.getData();
             if (data == null) return;
-    
+            
             double firstValue = data.get(0).getPieValue() - 1;
-            double secondValue = data.get(1).getPieValue() - 1;
-    
-            if (firstValue < 0) firstValue = 0;
-            if (secondValue < 0) secondValue = 0;
-    
+            double secondValue = data.get(1).getPieValue() + 1;
+        
             data.get(0).setPieValue(firstValue);
             data.get(1).setPieValue(secondValue);
-    
-            if (firstValue == 0 && secondValue == 0) {
+            if (seconds == 0) {
+                resting = !resting;
                 timeline.stop();
             }
+            
         } catch (Exception e) {
             e.printStackTrace();
         }
