@@ -14,8 +14,8 @@ public class PrimaryController {
     private Button closeButton;
 
     @FXML
-    private void switchToSecondary() throws IOException {
-        App.setRoot("secondary");
+    private void switchToNewGame() throws IOException {
+        App.setRoot("newGame");
     }
     @FXML
     private void switchToMain() throws IOException {
