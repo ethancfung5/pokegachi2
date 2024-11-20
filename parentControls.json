@@ -1,0 +1,8 @@
+{
+    "TimeStart": "11:00",
+    "TimeEnd": "22:00",
+    "PomodoroStudying": 25,
+    "PomodoroBreak": 5,
+    "TotalTime": 10,
+    "TotalSessions": 3
+}
