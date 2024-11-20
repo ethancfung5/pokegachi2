@@ -4,6 +4,7 @@
             "name": "coolguy",
             "species": "squirt",
             "Evolution": 1,
+            "Experience": 0,
             "Health": 5,
             "Hunger": 5,
             "Thirst": 5,
