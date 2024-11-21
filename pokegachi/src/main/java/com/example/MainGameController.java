@@ -16,6 +16,8 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.text.Text;
 
+import java.io.IOException;
+
 public class MainGameController implements Initializable {
   
     @FXML
@@ -45,11 +47,14 @@ public class MainGameController implements Initializable {
         }
     }
     public void updateTime() {
-
         int minutes = seconds / 60;
         int secondsRemaining = seconds % 60;
         String timeString = String.format("%02d:%02d", minutes, secondsRemaining);
         Time.setText(timeString);
+    }
+
+    public void switchToStore() throws IOException {
+        Transistions.switchToStore();
     }
         
     @Override
