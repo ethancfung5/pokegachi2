@@ -20,32 +20,32 @@ public class PrimaryController {
      * Switch to the "New Game" screen.
      */
     @FXML
-    private void switchToNewGame() {
-        switchScene("/com/example/newGame.fxml");
+    private void switchToNewGame() throws IOException {
+        App.setRoot("newGame");
     }
 
     /**
      * Switch to the "Load Game" screen.
      */
     @FXML
-    private void switchToLoadGame() {
-        switchScene("/com/example/loadGame.fxml");
+    private void switchToLoadGame() throws IOException {
+        App.setRoot("loadGame");
     }
 
     /**
      * Switch to the "Main Game" screen.
      */
     @FXML
-    private void switchToMain() {
-        switchScene("/com/example/mainGame.fxml");
+    private void switchToMain() throws IOException {
+        App.setRoot("mainGame");
     }
 
     /**
      * Switch to the "Third Screen" screen.
      */
     @FXML
-    private void switchToThird() {
-        switchScene("/com/example/store.fxml");
+    private void switchToThird() throws IOException {
+        App.setRoot("store");
     }
 
     /**
@@ -53,7 +53,7 @@ public class PrimaryController {
      * 
      * @param fxmlPath The path to the FXML file to load.
      */
-    private void switchScene(String fxmlPath) {
+    /*private void switchScene(String fxmlPath) {
         try {
             // Load the new scene
             FXMLLoader loader = new FXMLLoader(getClass().getResource(fxmlPath));
@@ -69,7 +69,7 @@ public class PrimaryController {
         } catch (IOException e) {
             showErrorAlert("Error Switching Scene", "Failed to load the scene: " + fxmlPath);
         }
-    }
+    }*/
 
     /**
      * Confirms if the user wants to exit the application.

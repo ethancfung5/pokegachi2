@@ -195,14 +195,8 @@ public class LoadGameController extends Application {
 
   private void switchToMain() throws IOException {
     // Load the main game scene using the correct path
-    FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/example/mainGame.fxml"));
-    Parent root = loader.load();
+    App.setRoot("primary");
 
-    // Get the current stage and set the new scene
-    Stage stage = (Stage) okayButton.getScene().getWindow();
-    Scene mainGameScene = new Scene(root);
-    stage.setScene(mainGameScene);
-    stage.show();
 
     // Add the actual logic to switch scenes
     // Example: App.setRoot("mainGame"); (Ensure App handles this properly)
@@ -211,14 +205,7 @@ public class LoadGameController extends Application {
 
   private void switchToPrimary() throws IOException {
     // Load the menu scene using the correct path
-    FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/example/primary.fxml"));
-    Parent root = loader.load();
-
-    // Get the current stage and set the new scene
-    Stage stage = (Stage) cancelButton.getScene().getWindow();
-    Scene primaryScene = new Scene(root);
-    stage.setScene(primaryScene);
-    stage.show();
+    App.setRoot("primary");
 
     // Add the actual logic to switch scenes
     // Example: App.setRoot("mainGame"); (Ensure App handles this properly)
