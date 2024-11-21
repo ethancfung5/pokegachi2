@@ -46,7 +46,7 @@ public class NewGameController extends Application {
     // Create and show the initial scene (with a placeholder label)
     scene = new Scene(createContents());
     primaryStage.setScene(scene);
-    scene.getStylesheets().add(getClass().getResource("/com/stylesheets/NewGame.css").toExternalForm());
+    scene.getStylesheets().add(getClass().getResource("/com/example/stylesheets/NewGame.css").toExternalForm());
     primaryStage.show();
   }
 
@@ -94,7 +94,7 @@ public class NewGameController extends Application {
     System.out.println("Navigating to the main game...");
   }
 
-  // Method to handle the submit button click
+  // Method to handle the submit button click 
   @FXML
   private void handleSubmit() {
     if (selectedChoice == null) {

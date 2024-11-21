@@ -11,157 +11,189 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.text.Font?>
 
-<HBox alignment="CENTER" stylesheets="@../stylesheets/NewGame.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.NewGameController">
+<HBox alignment="CENTER" stylesheets="@./stylesheets/NewGame.css"
+  xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1"
+  fx:controller="com.example.NewGameController">
   <children>
     <Group>
       <children>
-            <SplitPane dividerPositions="0.5" orientation="VERTICAL" prefHeight="495.0" prefWidth="676.0">
-              <items>
-                <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="100.0" prefWidth="160.0">
-                     <children>
-                    <SplitPane dividerPositions="0.3333, 0.6666" prefHeight="242.0" prefWidth="672.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
-                      <items>
-                        <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="160.0" prefWidth="100.0">
+        <SplitPane dividerPositions="0.5" orientation="VERTICAL" prefHeight="495.0"
+          prefWidth="676.0">
+          <items>
+            <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="100.0" prefWidth="160.0">
+              <children>
+                <SplitPane dividerPositions="0.3333, 0.6666" prefHeight="242.0" prefWidth="672.0"
+                  AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0"
+                  AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                  <items>
+                    <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="160.0" prefWidth="100.0">
+                      <children>
+                        <Group AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0"
+                          AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                           <children>
-                            <Group AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
-                              <children>
-                                <SplitPane dividerPositions="0.5, 0.5" orientation="VERTICAL" prefHeight="251.0" prefWidth="206.0">
-                                  <items>
-                                    <AnchorPane prefHeight="108.0" prefWidth="170.0">
-                                      <children>
-                                        <ImageView fitHeight="87.0" fitWidth="85.0" layoutX="59.0" layoutY="12.0">
-                                          <image>
-                                            <Image url="@../sprites/bulb1.gif" />
-                                          </image>
-                                        </ImageView>
-                                      </children>
-                                    </AnchorPane>
-                                    <AnchorPane prefHeight="0.0" prefWidth="170.0">
-                                      <children>
-                                        <Label layoutX="84.0" text="BULB" textFill="#ae139a">
-                                          <font>
-                                            <Font name="Comic Sans MS Bold" size="13.0" />
-                                          </font>
-                                        </Label>
-                                      </children>
-                                    </AnchorPane>
-                                    <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="156.0" prefWidth="170.0">
-                                      <children>
-                                        <RadioButton id="Bulb" fx:id="bulbRadioButton" layoutX="92.0" layoutY="42.0" mnemonicParsing="false" scaleX="2.0" scaleY="2.0" scaleZ="2.0" />
-                                      </children>
-                                    </AnchorPane>
-                                  </items>
-                                </SplitPane>
-                              </children>
-                            </Group>
-                          </children>
-                        </AnchorPane>
-                        <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="160.0" prefWidth="100.0">
-                          <children>
-                            <Group AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
-                              <children>
-                                <SplitPane dividerPositions="0.5, 0.5" orientation="VERTICAL" prefHeight="251.0" prefWidth="202.0">
-                                  <items>
-                                    <AnchorPane prefHeight="108.0" prefWidth="170.0">
-                                      <children>
-                                        <ImageView fitHeight="87.0" fitWidth="85.0" layoutX="57.0" layoutY="12.0">
-                                          <image>
-                                            <Image url="@../sprites/chad1.gif" />
-                                          </image>
-                                        </ImageView>
-                                      </children>
-                                    </AnchorPane>
-                                    <AnchorPane prefHeight="0.0" prefWidth="170.0">
-                                      <children>
-                                        <Label layoutX="82.0" text="CHAD" textFill="#ae139a">
-                                          <font>
-                                            <Font name="Comic Sans MS Bold" size="13.0" />
-                                          </font>
-                                        </Label>
-                                      </children>
-                                    </AnchorPane>
-                                    <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="156.0" prefWidth="170.0">
-                                      <children>
-                                        <RadioButton id="Chad" fx:id="chadRadioButton" layoutX="90.0" layoutY="42.0" mnemonicParsing="false" scaleX="2.0" scaleY="2.0" scaleZ="2.0" />
-                                      </children>
-                                    </AnchorPane>
-                                  </items>
-                                </SplitPane>
-                              </children>
-                            </Group>
-                          </children>
-                        </AnchorPane>
-                        <AnchorPane prefHeight="158.0" prefWidth="228.0">
-                          <children>
-                            <Group AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
-                              <children>
-                                <SplitPane dividerPositions="0.5, 0.5" orientation="VERTICAL" prefHeight="251.0" prefWidth="206.0">
-                                  <items>
-                                    <AnchorPane prefHeight="108.0" prefWidth="170.0">
-                                      <children>
-                                        <ImageView fitHeight="87.0" fitWidth="85.0" layoutX="59.0" layoutY="12.0">
-                                          <image>
-                                            <Image url="@../sprites/squirt1.gif" />
-                                          </image>
-                                        </ImageView>
-                                      </children>
-                                    </AnchorPane>
-                                    <AnchorPane prefHeight="0.0" prefWidth="170.0">
-                                      <children>
-                                        <Label layoutX="74.0" text="SQUIRT" textFill="#ae139a">
-                                          <font>
-                                            <Font name="Comic Sans MS Bold" size="13.0" />
-                                          </font>
-                                        </Label>
-                                      </children>
-                                    </AnchorPane>
-                                    <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="156.0" prefWidth="170.0">
-                                      <children>
-                                        <RadioButton id="Squirt" fx:id="squirtRadioButton" layoutX="92.0" layoutY="42.0" mnemonicParsing="false" scaleX="2.0" scaleY="2.0" scaleZ="2.0" />
-                                      </children>
-                                    </AnchorPane>
-                                  </items>
-                                </SplitPane>
-                              </children>
-                            </Group>
-                          </children>
-                        </AnchorPane>
-                      </items>
-                    </SplitPane>
-                     </children>
-                  </AnchorPane>
-                <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="100.0" prefWidth="160.0">
-                     <children>
-                        <SplitPane dividerPositions="0.5" orientation="VERTICAL" prefHeight="241.0" prefWidth="672.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
-                          <items>
-                            <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="100.0" prefWidth="160.0">
-                                 <children>
-                                    <Label fx:id="errorMessageLabel" alignment="CENTER" contentDisplay="CENTER" layoutX="-3.0" layoutY="1.0" prefHeight="115.0" prefWidth="668.0" textFill="#ff1919" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
-                                       <font>
-                                          <Font name="Hack Bold Italic" size="13.0" />
-                                       </font>
+                            <SplitPane dividerPositions="0.5, 0.5" orientation="VERTICAL"
+                              prefHeight="251.0" prefWidth="206.0">
+                              <items>
+                                <AnchorPane prefHeight="108.0" prefWidth="170.0">
+                                  <children>
+                                    <ImageView fitHeight="87.0" fitWidth="85.0" layoutX="59.0"
+                                      layoutY="12.0">
+                                      <image>
+                                        <Image url="@./sprites/bulb1.gif" />
+                                      </image>
+                                    </ImageView>
+                                  </children>
+                                </AnchorPane>
+                                <AnchorPane prefHeight="0.0" prefWidth="170.0">
+                                  <children>
+                                    <Label layoutX="84.0" text="BULB" textFill="#ae139a">
+                                      <font>
+                                        <Font name="Comic Sans MS Bold" size="13.0" />
+                                      </font>
                                     </Label>
-                                 </children>
-                              </AnchorPane>
-                            <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="100.0" prefWidth="160.0">
-                                 <children>
-                                    <HBox alignment="CENTER" layoutX="209.0" layoutY="2.0" prefHeight="110.0" prefWidth="250.0">
-                                       <children>
-                                          <Button fx:id="submitButton" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" prefHeight="78.0" prefWidth="192.0" text="Choose">
-                                             <font>
-                                                <Font name="Comic Sans MS Bold" size="37.0" />
-                                             </font>
-                                          </Button>
-                                       </children>
-                                    </HBox>
-                                 </children>
-                              </AnchorPane>
-                          </items>
-                        </SplitPane>
-                     </children>
-                  </AnchorPane>
-              </items>
-            </SplitPane>
+                                  </children>
+                                </AnchorPane>
+                                <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="156.0"
+                                  prefWidth="170.0">
+                                  <children>
+                                    <RadioButton id="Bulb" fx:id="bulbRadioButton" layoutX="92.0"
+                                      layoutY="42.0" mnemonicParsing="false" scaleX="2.0"
+                                      scaleY="2.0" scaleZ="2.0" />
+                                  </children>
+                                </AnchorPane>
+                              </items>
+                            </SplitPane>
+                          </children>
+                        </Group>
+                      </children>
+                    </AnchorPane>
+                    <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="160.0" prefWidth="100.0">
+                      <children>
+                        <Group AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0"
+                          AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                          <children>
+                            <SplitPane dividerPositions="0.5, 0.5" orientation="VERTICAL"
+                              prefHeight="251.0" prefWidth="202.0">
+                              <items>
+                                <AnchorPane prefHeight="108.0" prefWidth="170.0">
+                                  <children>
+                                    <ImageView fitHeight="87.0" fitWidth="85.0" layoutX="57.0"
+                                      layoutY="12.0">
+                                      <image>
+                                        <Image url="@./sprites/chad1.gif" />
+                                      </image>
+                                    </ImageView>
+                                  </children>
+                                </AnchorPane>
+                                <AnchorPane prefHeight="0.0" prefWidth="170.0">
+                                  <children>
+                                    <Label layoutX="82.0" text="CHAD" textFill="#ae139a">
+                                      <font>
+                                        <Font name="Comic Sans MS Bold" size="13.0" />
+                                      </font>
+                                    </Label>
+                                  </children>
+                                </AnchorPane>
+                                <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="156.0"
+                                  prefWidth="170.0">
+                                  <children>
+                                    <RadioButton id="Chad" fx:id="chadRadioButton" layoutX="90.0"
+                                      layoutY="42.0" mnemonicParsing="false" scaleX="2.0"
+                                      scaleY="2.0" scaleZ="2.0" />
+                                  </children>
+                                </AnchorPane>
+                              </items>
+                            </SplitPane>
+                          </children>
+                        </Group>
+                      </children>
+                    </AnchorPane>
+                    <AnchorPane prefHeight="158.0" prefWidth="228.0">
+                      <children>
+                        <Group AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0"
+                          AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                          <children>
+                            <SplitPane dividerPositions="0.5, 0.5" orientation="VERTICAL"
+                              prefHeight="251.0" prefWidth="206.0">
+                              <items>
+                                <AnchorPane prefHeight="108.0" prefWidth="170.0">
+                                  <children>
+                                    <ImageView fitHeight="87.0" fitWidth="85.0" layoutX="59.0"
+                                      layoutY="12.0">
+                                      <image>
+                                        <Image url="@./sprites/squirt1.gif" />
+                                      </image>
+                                    </ImageView>
+                                  </children>
+                                </AnchorPane>
+                                <AnchorPane prefHeight="0.0" prefWidth="170.0">
+                                  <children>
+                                    <Label layoutX="74.0" text="SQUIRT" textFill="#ae139a">
+                                      <font>
+                                        <Font name="Comic Sans MS Bold" size="13.0" />
+                                      </font>
+                                    </Label>
+                                  </children>
+                                </AnchorPane>
+                                <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="156.0"
+                                  prefWidth="170.0">
+                                  <children>
+                                    <RadioButton id="Squirt" fx:id="squirtRadioButton"
+                                      layoutX="92.0" layoutY="42.0" mnemonicParsing="false"
+                                      scaleX="2.0" scaleY="2.0" scaleZ="2.0" />
+                                  </children>
+                                </AnchorPane>
+                              </items>
+                            </SplitPane>
+                          </children>
+                        </Group>
+                      </children>
+                    </AnchorPane>
+                  </items>
+                </SplitPane>
+              </children>
+            </AnchorPane>
+            <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="100.0" prefWidth="160.0">
+              <children>
+                <SplitPane dividerPositions="0.5" orientation="VERTICAL" prefHeight="241.0"
+                  prefWidth="672.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0"
+                  AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                  <items>
+                    <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="100.0" prefWidth="160.0">
+                      <children>
+                        <Label fx:id="errorMessageLabel" alignment="CENTER" contentDisplay="CENTER"
+                          layoutX="-3.0" layoutY="1.0" prefHeight="115.0" prefWidth="668.0"
+                          textFill="#ff1919" AnchorPane.bottomAnchor="0.0"
+                          AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0"
+                          AnchorPane.topAnchor="0.0">
+                          <font>
+                            <Font name="Hack Bold Italic" size="13.0" />
+                          </font>
+                        </Label>
+                      </children>
+                    </AnchorPane>
+                    <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="100.0" prefWidth="160.0">
+                      <children>
+                        <HBox alignment="CENTER" layoutX="209.0" layoutY="2.0" prefHeight="110.0"
+                          prefWidth="250.0">
+                          <children>
+                            <Button fx:id="submitButton" alignment="CENTER" contentDisplay="CENTER"
+                              mnemonicParsing="false" prefHeight="78.0" prefWidth="192.0"
+                              text="Choose">
+                              <font>
+                                <Font name="Comic Sans MS Bold" size="37.0" />
+                              </font>
+                            </Button>
+                          </children>
+                        </HBox>
+                      </children>
+                    </AnchorPane>
+                  </items>
+                </SplitPane>
+              </children>
+            </AnchorPane>
+          </items>
+        </SplitPane>
       </children>
     </Group>
   </children>

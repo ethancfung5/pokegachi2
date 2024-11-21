@@ -53,7 +53,7 @@ public class LoadGameController extends Application {
     Scene scene = new Scene(root);
 
     // Correctly load the CSS file from the resources/stylesheets directory
-    scene.getStylesheets().add(getClass().getResource("/stylesheets/LoadGame.css").toExternalForm());
+    scene.getStylesheets().add(getClass().getResource("/com/example/stylesheets/LoadGame.css").toExternalForm());
 
     stage.setTitle("File Drop Zone");
     stage.setScene(scene);
@@ -70,7 +70,7 @@ public class LoadGameController extends Application {
 
   private void loadImage() {
     // Load the image from resources folder
-    Image image = new Image(getClass().getResourceAsStream("/com/sprites/upload.png"));
+    Image image = new Image(getClass().getResourceAsStream("/com/example/sprites/upload.png"));
 
     // Set the image to the ImageView
     uploadImage.setImage(image);
