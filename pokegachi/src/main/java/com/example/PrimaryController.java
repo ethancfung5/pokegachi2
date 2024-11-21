@@ -24,7 +24,7 @@ public class PrimaryController {
     }
     @FXML
     private void switchToThird() throws IOException {
-        App.setRoot("third");
+        App.setRoot("store");
     }
     @FXML
     private void exit() {

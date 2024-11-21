@@ -11,7 +11,7 @@
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.StoreController">
    <children>
       <VBox alignment="TOP_CENTER" layoutX="1.0" prefHeight="400.0" prefWidth="600.0">
          <children>
@@ -41,7 +41,7 @@
             </HBox>
             <BorderPane prefHeight="242.0" prefWidth="437.0">
                <right>
-                  <Button mnemonicParsing="false" onMouseClicked="#NextItemn" text="Next" BorderPane.alignment="CENTER" />
+                  <Button mnemonicParsing="false" onMouseClicked="#NextItem" text="Next" BorderPane.alignment="CENTER" />
                </right>
                <left>
                   <Button mnemonicParsing="false" onMouseClicked="#previousItem" text="Prev" BorderPane.alignment="CENTER">
@@ -53,7 +53,7 @@
                <center>
                   <ImageView fitHeight="150.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true" BorderPane.alignment="CENTER">
                      <image>
-                        <Image url="@../../../../../StoreItems/pizza-slice.gif" />
+                        <Image url="@StoreItems/pizza-slice.gif" />
                      </image>
                   </ImageView>
                </center>
