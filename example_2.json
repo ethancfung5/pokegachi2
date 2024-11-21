@@ -1,0 +1,46 @@
+{
+    "Player": {
+        "Pet": {
+            "name": "aaaaaa",
+            "species": "Squirt",
+            "Evolution": 1,
+            "Experience": 0,
+            "isDead": false,
+            "Health": 100,
+            "Hunger": 100,
+            "Sleepiness": 100,
+            "Happiness": 100,
+            "resting": false
+        },
+        "Inventory": {
+            "Balance": 100,
+            "Items": [
+                {
+                    "Apple": {
+                        "healthAddOn": 5,
+                        "sleepAddOn": 0,
+                        "hungerAddOn": 10,
+                        "happyAddOn": 3,
+                        "itemName": "Apple",
+                        "itemPrice": 1.5
+                    },
+                    "quantity": 1
+                },
+                {
+                    "Ball": {
+                        "healthAddOn": 0,
+                        "sleepAddOn": 5,
+                        "hungerAddOn": 0,
+                        "happyAddOn": 7,
+                        "itemName": "Ball",
+                        "itemPrice": 2.0
+                    },
+                    "quantity": 2
+                }
+            ]
+        },
+        "Timer": {
+            "Time": 0
+        }
+    }
+}

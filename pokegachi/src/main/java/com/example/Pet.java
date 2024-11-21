@@ -1,0 +1,128 @@
+package com.example;
+
+public class Pet {
+  private String name;
+  private String species;
+  private int evolution;
+  private int experience;
+  private boolean isDead;
+  private int health;
+  private int hunger;
+  private int sleepiness;
+  private int happiness;
+  private boolean resting;
+
+  // Constructor
+  public Pet(String name, String species, int evolution, int experience, boolean isDead,
+      int health, int hunger, int sleepiness, int happiness, boolean resting) {
+    this.name = name;
+    this.species = species;
+    this.evolution = evolution;
+    this.experience = experience;
+    this.isDead = isDead;
+    this.health = health;
+    this.hunger = hunger;
+    this.sleepiness = sleepiness;
+    this.happiness = happiness;
+    this.resting = resting;
+  }
+
+  // Getters
+  public String getName() {
+    return name;
+  }
+
+  public String getSpecies() {
+    return species;
+  }
+
+  public int getEvolution() {
+    return evolution;
+  }
+
+  public int getExperience() {
+    return experience;
+  }
+
+  public boolean isDead() {
+    return isDead;
+  }
+
+  public int getHealth() {
+    return health;
+  }
+
+  public int getHunger() {
+    return hunger;
+  }
+
+  public int getSleepiness() {
+    return sleepiness;
+  }
+
+  public int getHappiness() {
+    return happiness;
+  }
+
+  public boolean isResting() {
+    return resting;
+  }
+
+  // Setters
+  public void setName(String name) {
+    this.name = name;
+  }
+
+  public void setSpecies(String species) {
+    this.species = species;
+  }
+
+  public void setEvolution(int evolution) {
+    this.evolution = evolution;
+  }
+
+  public void setExperience(int experience) {
+    this.experience = experience;
+  }
+
+  public void setDead(boolean isDead) {
+    this.isDead = isDead;
+  }
+
+  public void setHealth(int health) {
+    this.health = health;
+  }
+
+  public void setHunger(int hunger) {
+    this.hunger = hunger;
+  }
+
+  public void setSleepiness(int sleepiness) {
+    this.sleepiness = sleepiness;
+  }
+
+  public void setHappiness(int happiness) {
+    this.happiness = happiness;
+  }
+
+  public void setResting(boolean resting) {
+    this.resting = resting;
+  }
+
+  // toString Method
+  @Override
+  public String toString() {
+    return "Pet{" +
+        "name='" + name + '\'' +
+        ", species='" + species + '\'' +
+        ", evolution=" + evolution +
+        ", experience=" + experience +
+        ", isDead=" + isDead +
+        ", health=" + health +
+        ", hunger=" + hunger +
+        ", sleepiness=" + sleepiness +
+        ", happiness=" + happiness +
+        ", resting=" + resting +
+        '}';
+  }
+}

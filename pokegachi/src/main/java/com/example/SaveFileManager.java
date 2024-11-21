@@ -1,0 +1,96 @@
+package com.example;
+
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
+
+public class SaveFileManager {
+
+  private Player player;
+
+  public void loadSaveFile(File file) throws IOException {
+    // Validate that the file is a .json file
+    if (!file.exists()) {
+      throw new IllegalArgumentException("File does not exist: " + file.getAbsolutePath());
+    }
+    if (!isJsonFile(file)) {
+      throw new IllegalArgumentException("Invalid file type. Please provide a .json file.");
+    }
+
+    try {
+      // Read JSON content from file
+      String jsonContent = Files.readString(file.toPath());
+
+      // Parse JSON using org.json.JSONObject
+      JSONObject root = new JSONObject(jsonContent);
+      JSONObject playerJson = root.getJSONObject("Player");
+
+      // Parse the "Pet" object
+      JSONObject petJson = playerJson.getJSONObject("Pet");
+      Pet pet = new Pet(
+          petJson.getString("name"),
+          petJson.getString("species"),
+          petJson.getInt("Evolution"),
+          petJson.getInt("Experience"),
+          petJson.getBoolean("isDead"),
+          petJson.getInt("Health"),
+          petJson.getInt("Hunger"),
+          petJson.getInt("Sleepiness"),
+          petJson.getInt("Happiness"),
+          petJson.getBoolean("resting"));
+
+      // Parse the "Inventory" object
+      JSONObject inventoryJson = playerJson.getJSONObject("Inventory");
+      Inventory inventory = new Inventory(
+          inventoryJson.getInt("Balance"));
+
+      // Parse the "Items" array inside the Inventory JSON
+      if (inventoryJson.has("Items")) {
+        JSONArray itemsArray = inventoryJson.getJSONArray("Items");
+
+        for (int i = 0; i < itemsArray.length(); i++) {
+          JSONObject itemObject = itemsArray.getJSONObject(i);
+
+          // Parse the item details
+          JSONObject itemJson = itemObject.getJSONObject(itemObject.keys().next());
+
+          Item item = new Item(
+              itemJson.getString("itemName"),
+              itemJson.getInt("healthAddOn"),
+              itemJson.getInt("sleepAddOn"),
+              itemJson.getInt("hungerAddOn"),
+              itemJson.getInt("happyAddOn"));
+
+          // Retrieve and add the item's quantity
+          int quantity = itemObject.getInt("quantity");
+
+          // Add the item and its quantity to the inventory
+          inventory.addItem(item, quantity);
+        }
+      }
+
+      // Parse the "Timer" object
+      JSONObject timerJson = playerJson.getJSONObject("Timer");
+      Timer timer = new Timer(timerJson.getInt("Time"));
+
+      // Create the Player object
+      this.player = new Player(pet, inventory, timer);
+    } catch (org.json.JSONException e) {
+      throw new IllegalArgumentException("Invalid JSON format in file: " + file.getAbsolutePath(), e);
+    }
+
+  }
+
+  public Player getPlayer() {
+    return player;
+  }
+
+  // Helper method to check if the file is a .json file
+  private boolean isJsonFile(File file) {
+    String fileName = file.getName();
+    return fileName.endsWith(".json");
+  }
+}
