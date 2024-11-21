@@ -1,0 +1,19 @@
+.split-pane {
+  /* Remove background */
+  -fx-background-color: transparent;
+  /* Remove borders */
+  -fx-border-color: transparent;
+}
+
+.split-pane:horizontal .split-pane-divider,
+.split-pane:vertical .split-pane-divider {
+  /* Make the divider invisible */
+  -fx-background-color: transparent;
+  /* Remove divider borders */
+  -fx-border-color: transparent;
+}
+
+/* Hide the text inside RadioButton */
+.hide-text .radio-button .text {
+  visibility: hidden !important;
+}

@@ -1,0 +1,30 @@
+/* Default style for the drop region */
+.drop-region {
+  -fx-border-color: #cccccc;
+  -fx-border-width: 2;
+  -fx-border-style: dashed;
+  -fx-border-radius: 5;
+  -fx-background-color: #f9f9f9;
+  -fx-padding: 20;
+}
+
+/* Highlighted style when a file is dragged over the region */
+.drop-region-hover {
+  -fx-border-color: #0078d4;
+  -fx-background-color: #e6f7ff;
+}
+
+.split-pane {
+  /* Remove background */
+  -fx-background-color: transparent;
+  /* Remove borders */
+  -fx-border-color: transparent;
+}
+
+.split-pane:horizontal .split-pane-divider,
+.split-pane:vertical .split-pane-divider {
+  /* Make the divider invisible */
+  -fx-background-color: transparent;
+  /* Remove divider borders */
+  -fx-border-color: transparent;
+}
