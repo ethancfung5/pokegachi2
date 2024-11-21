@@ -138,17 +138,17 @@
                   <items>
                     <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="100.0" prefWidth="160.0">
                       <children>
-                        <Label fx:id="errorMessageLabel" alignment="CENTER" contentDisplay="CENTER" layoutX="-3.0" layoutY="1.0" prefHeight="115.0" prefWidth="668.0" textFill="#ff1919" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                        <Label fx:id="errorMessageLabel" alignment="CENTER" contentDisplay="CENTER" layoutY="26.0" prefHeight="115.0" prefWidth="668.0" textFill="#ff1919" AnchorPane.bottomAnchor="-26.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="26.0">
                           <font>
                             <Font name="Hack Bold Italic" size="13.0" />
                           </font>
                         </Label>
-                                    <Text layoutX="203.0" layoutY="64.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Name:">
+                                    <Text layoutX="204.0" layoutY="34.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Name:">
                                        <font>
                                           <Font size="20.0" />
                                        </font>
                                     </Text>
-                                    <TextField layoutX="266.0" layoutY="45.0" />
+                                    <TextField fx:id="nameChoice" layoutX="266.0" layoutY="14.0" />
                       </children>
                     </AnchorPane>
                     <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="100.0" prefWidth="160.0">

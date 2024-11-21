@@ -15,7 +15,7 @@ import javafx.scene.control.RadioButton;
 import javafx.scene.control.ToggleGroup;
 import javafx.scene.layout.Region;
 import javafx.stage.Stage;
-
+import javafx.scene.control.TextField;
 public class NewGameController extends Application {
 
   Scene scene;
@@ -34,6 +34,9 @@ public class NewGameController extends Application {
 
   @FXML
   private Label errorMessageLabel;
+
+  @FXML
+  private TextField nameChoice;
 
   private String selectedChoice;
 
@@ -89,7 +92,12 @@ public class NewGameController extends Application {
   // Method to handle the submit button click 
   @FXML
   private void handleSubmit() {
-    if (selectedChoice == null) {
+    if(nameChoice.getText().isEmpty()) {
+        errorMessageLabel.setText("Please enter a name before proceeding.");
+        errorMessageLabel.setVisible(true); // Make the label visible
+        errorMessageLabel.setStyle("-fx-text-fill: red;"); // Set red color
+    }    
+    else if (selectedChoice == null) {
       // Set the error message and make it visible
       errorMessageLabel.setText("Please select a character before proceeding.");
       errorMessageLabel.setVisible(true); // Make the label visible
