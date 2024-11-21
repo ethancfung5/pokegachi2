@@ -61,11 +61,15 @@ public class LoadGameController extends Application {
   }
 
   public void initialize() {
-    loadImage();
-    okayButton.setOnAction(event -> handleOkayButtonAction(event));
-    cancelButton.setOnAction(event -> handleCancelButtonAction(event));
-    chooseFileButton.setOnAction(event -> handleChooseFileButtonAction(event));
-    dropRegion.setOnMouseClicked(event -> handleHBoxClick(event));
+    try {
+      loadImage();
+      okayButton.setOnAction(event -> handleOkayButtonAction(event));
+      cancelButton.setOnAction(event -> handleCancelButtonAction(event));
+      chooseFileButton.setOnAction(event -> handleChooseFileButtonAction(event));
+      dropRegion.setOnMouseClicked(event -> handleHBoxClick(event));
+    } catch (Exception e) {
+      System.err.println("Error during initialization: " + e.getMessage());
+    }
   }
 
   private void loadImage() {
@@ -78,31 +82,38 @@ public class LoadGameController extends Application {
 
   @FXML
   private void handleChooseFileButtonAction(ActionEvent event) {
-    openFileChooser(event);
+    try {
+      openFileChooser(event);
+    } catch (Exception e) {
+      System.err.println("Error while choosing a file: " + e.getMessage());
+    }
   }
 
   @FXML
   private void handleHBoxClick(MouseEvent event) {
-    openFileChooser(event);
+    try {
+      openFileChooser(event);
+    } catch (Exception e) {
+      System.err.println("Error while choosing a file: " + e.getMessage());
+    }
   }
 
   private void openFileChooser(Event event) {
-    FileChooser fileChooser = new FileChooser();
-    fileChooser.setTitle("Open Game File");
+    try {
+      FileChooser fileChooser = new FileChooser();
+      fileChooser.setTitle("Open Game File");
 
-    // Set initial directory to user's home directory
-    fileChooser.setInitialDirectory(new File(System.getProperty("user.home")));
+      fileChooser.setInitialDirectory(new File(System.getProperty("user.home")));
+      fileChooser.getExtensionFilters().add(
+          new FileChooser.ExtensionFilter("JSON Files", "*.json"));
 
-    // Restrict file selection to JSON files only
-    fileChooser.getExtensionFilters().add(
-        new FileChooser.ExtensionFilter("JSON Files", "*.json"));
+      File selectedFile = fileChooser.showOpenDialog(new Stage());
 
-    // Show the file open dialog
-    File selectedFile = fileChooser.showOpenDialog(new Stage());
-
-    // Process the selected file
-    if (selectedFile != null) {
-      processFile(selectedFile);
+      if (selectedFile != null) {
+        processFile(selectedFile);
+      }
+    } catch (IOException e) {
+      System.err.println("Error during file selection: " + e.getMessage());
     }
   }
 
@@ -126,7 +137,7 @@ public class LoadGameController extends Application {
   }
 
   @FXML
-  private void handleDragDropped(DragEvent event) {
+  private void handleDragDropped(DragEvent event) throws IOException {
     Dragboard dragboard = event.getDragboard();
     boolean success = false;
 
@@ -147,7 +158,7 @@ public class LoadGameController extends Application {
     event.consume();
   }
 
-  private void processFile(File file) {
+  private void processFile(File file) throws IOException {
     if (file.getName().endsWith(".json")) {
       try {
         // Read file content
@@ -156,7 +167,7 @@ public class LoadGameController extends Application {
 
         // Parse JSON content using org.json.JSONObject
         savedGameData = new JSONObject(fileContent);
-    
+
         // Feedback to the user
         System.out.println("JSON parsed successfully. Saved data: " + savedGameData.toString(2));
         System.out.println(savedGameData.getJSONObject("Player").getJSONObject("Pet").getString("name"));
@@ -166,6 +177,8 @@ public class LoadGameController extends Application {
       } catch (org.json.JSONException e) {
         System.err.println("Error parsing JSON: " + e.getMessage());
       }
+      SaveFileManager saveFileManager = new SaveFileManager();
+      saveFileManager.loadSaveFile(file);
     } else {
       System.out.println("Invalid file type. Only .json files are allowed.");
     }
@@ -194,8 +207,6 @@ public class LoadGameController extends Application {
     }
   }
 
-
-
   private void switchToPrimary() throws IOException {
     // Load the menu scene using the correct path
     Transistions.switchToPrimary();
@@ -217,7 +228,7 @@ public class LoadGameController extends Application {
     savedGameData = jsonObject;
   }
 
-  public void setSavedGameData(File file) {
+  public void setSavedGameData(File file) throws IOException {
     processFile(file);
   }
 

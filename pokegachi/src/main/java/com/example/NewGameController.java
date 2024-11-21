@@ -109,70 +109,71 @@ public class NewGameController extends Application {
             errorMessageLabel.setVisible(true); // Make the label visible
             errorMessageLabel.setStyle("-fx-text-fill: red;"); // Set red color
         } else {
-            // Hide the error message if a selection is made
+            // Hide the error message if all validations pass
             errorMessageLabel.setVisible(false);
 
-            // Proceed to the main game (switch scenes)
+            // Proceed to save game data and switch to the main scene
             try {
-                // Create the file chooser
+                // Create the FileChooser for saving
                 FileChooser fileChooser = new FileChooser();
-
-                // Set the title of the file chooser dialog
-                fileChooser.setTitle("Save Dialog");
-
-                // Add a filter to allow only JSON files
+                fileChooser.setTitle("Save Game Data");
                 fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("JSON Files", "*.json"));
-
-                // Set the initial directory to the user's home directory
                 fileChooser.setInitialDirectory(new File(System.getProperty("user.home")));
 
                 // Show the save dialog
                 File selectedFile = fileChooser.showSaveDialog(new Stage());
 
-                // If a file is selected, print its absolute path
                 if (selectedFile != null) {
-                    try (BufferedWriter writer = new BufferedWriter(new FileWriter(selectedFile))) {
-                        // Example JSON data you want to write
-                        String jsonData = "{\n" +
-                                "    \"Player\": {\n" +
-                                "        \"Pet\": {\n" +
-                                "            \"name\": \"" + nameChoice.getText() + "\",\n" +
-                                "            \"species\": \"" + selectedChoice + "\",\n" +
-                                "            \"Evolution\": 1,\n" +
-                                "            \"Experience\": 0,\n" +
-                                "            \"isDead\": false,\n" +
-                                "            \"Health\": 100,\n" +
-                                "            \"Hunger\": 100,\n" +
-                                "            \"Sleepiness\": 100,\n" +
-                                "            \"Happiness\": 100,\n" +
-                                "            \"resting\": false\n" +
-                                "        },\n" +
-                                "        \"Inventory\": {\n" +
-                                "            \"Food\": 0,\n" +
-                                "            \"Toys\": 0,\n" +
-                                "            \"Balance\": 0\n" +
-                                "        },\n" +
-                                "        \"Timer\": {\n" +
-                                "            \"Time\": 0\n" +
-                                "        }\n" +
-                                "    }\n" +
-                                "}";
+                    // Prepare the JSON data to write
+                    String jsonData = generateGameDataJson();
 
-                        writer.write(jsonData); // Write the data to the file
+                    // Write the JSON data to the file
+                    try (BufferedWriter writer = new BufferedWriter(new FileWriter(selectedFile))) {
+                        writer.write(jsonData);
                         System.out.println("File saved: " + selectedFile.getAbsolutePath());
                     } catch (IOException e) {
-                        System.out.println("An error occurred while writing the file.");
-                        e.printStackTrace();
+                        System.err.println("Error writing to file: " + e.getMessage());
+                        showAlert("Save Error", "Failed to save the game data. Please try again.");
                     }
+
+                    // Navigate to the main game scene
                     switchToMain();
                 } else {
-                    System.out.println("No file selected.");
+                    System.out.println("Save operation canceled by the user.");
                 }
 
             } catch (IOException e) {
                 e.printStackTrace();
+                showAlert("Unexpected Error", "An unexpected error occurred. Please try again.");
             }
         }
+    }
+
+    private String generateGameDataJson() {
+        return "{\n" +
+                "    \"Player\": {\n" +
+                "        \"Pet\": {\n" +
+                "            \"name\": \"" + nameChoice.getText() + "\",\n" +
+                "            \"species\": \"" + selectedChoice + "\",\n" +
+                "            \"Evolution\": 1,\n" +
+                "            \"Experience\": 0,\n" +
+                "            \"isDead\": false,\n" +
+                "            \"Health\": 100,\n" +
+                "            \"Hunger\": 100,\n" +
+                "            \"Sleepiness\": 100,\n" +
+                "            \"Happiness\": 100,\n" +
+                "            \"resting\": false\n" +
+                "        },\n" +
+                "        \"Inventory\": {\n" +
+                "            \"Food\": 0,\n" +
+                "            \"Toys\": 0,\n" +
+                "            \"Balance\": 0\n" +
+                "        },\n" +
+                "        \"Timer\": {\n" +
+                "            \"Time\": 0\n" +
+                "        }\n" +
+                "    }\n" +
+                "}";
     }
 
     // Method to show an alert if no radio button is selected

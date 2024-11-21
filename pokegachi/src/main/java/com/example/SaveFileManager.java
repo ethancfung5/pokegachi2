@@ -11,6 +11,10 @@ public class SaveFileManager {
 
   private Player player;
 
+  public SaveFileManager() {
+    
+  }
+
   public void loadSaveFile(File file) throws IOException {
     // Validate that the file is a .json file
     if (!file.exists()) {
@@ -84,6 +88,7 @@ public class SaveFileManager {
 
   }
 
+  // Return player class to save to the thing
   public Player getPlayer() {
     return player;
   }
