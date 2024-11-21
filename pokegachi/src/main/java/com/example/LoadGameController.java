@@ -156,10 +156,10 @@ public class LoadGameController extends Application {
 
         // Parse JSON content using org.json.JSONObject
         savedGameData = new JSONObject(fileContent);
-
+    
         // Feedback to the user
         System.out.println("JSON parsed successfully. Saved data: " + savedGameData.toString(2));
-
+        System.out.println(savedGameData.getJSONObject("Player").getJSONObject("Pet").getString("name"));
         dropRegion.getStyleClass().add("drop-region-hover");
       } catch (IOException e) {
         System.err.println("Error reading file: " + e.getMessage());

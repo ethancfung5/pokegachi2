@@ -134,29 +134,29 @@ public class NewGameController extends Application {
                     try (BufferedWriter writer = new BufferedWriter(new FileWriter(selectedFile))) {
                         // Example JSON data you want to write
                         String jsonData = "{\n" +
-                "    \"Player\": {\n" +
-                "        \"Pet\": {\n" +
-                "            \"name\": \"" + nameChoice.getText() + "\",\n" +
-                "            \"species\": \"" + selectedChoice + "\",\n" +
-                "            \"Evolution\": 1,\n" +
-                "            \"Experience\": 0,\n" +
-                "            \"isDead\": false,\n" +
-                "            \"Health\": 100,\n" +
-                "            \"Hunger\": 100,\n" +
-                "            \"Sleepiness\": 100,\n" +
-                "            \"Happiness\": 100,\n" +
-                "            \"resting\": false\n" +
-                "        },\n" +
-                "        \"Inventory\": {\n" +
-                "            \"Food\": 0,\n" +
-                "            \"Toys\": 0,\n" +
-                "            \"Balance\": 0\n" +
-                "        },\n" +
-                "        \"Timer\": {\n" +
-                "            \"Time\": 0\n" +
-                "        }\n" +
-                "    }\n" +
-                "}";
+                                "    \"Player\": {\n" +
+                                "        \"Pet\": {\n" +
+                                "            \"name\": \"" + nameChoice.getText() + "\",\n" +
+                                "            \"species\": \"" + selectedChoice + "\",\n" +
+                                "            \"Evolution\": 1,\n" +
+                                "            \"Experience\": 0,\n" +
+                                "            \"isDead\": false,\n" +
+                                "            \"Health\": 100,\n" +
+                                "            \"Hunger\": 100,\n" +
+                                "            \"Sleepiness\": 100,\n" +
+                                "            \"Happiness\": 100,\n" +
+                                "            \"resting\": false\n" +
+                                "        },\n" +
+                                "        \"Inventory\": {\n" +
+                                "            \"Food\": 0,\n" +
+                                "            \"Toys\": 0,\n" +
+                                "            \"Balance\": 0\n" +
+                                "        },\n" +
+                                "        \"Timer\": {\n" +
+                                "            \"Time\": 0\n" +
+                                "        }\n" +
+                                "    }\n" +
+                                "}";
 
                         writer.write(jsonData); // Write the data to the file
                         System.out.println("File saved: " + selectedFile.getAbsolutePath());
