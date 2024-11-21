@@ -126,7 +126,7 @@ public class NewGameController extends Application {
                 if (selectedFile != null) {
                     // Prepare the JSON data to write
                     String jsonData = generateGameDataJson();
-
+                    System.out.println(jsonData);
                     // Write the JSON data to the file
                     try (BufferedWriter writer = new BufferedWriter(new FileWriter(selectedFile))) {
                         writer.write(jsonData);
@@ -167,7 +167,31 @@ public class NewGameController extends Application {
                 "        \"Inventory\": {\n" +
                 "            \"Food\": 0,\n" +
                 "            \"Toys\": 0,\n" +
-                "            \"Balance\": 0\n" +
+                "            \"Balance\": 0,\n" +
+                "            \"Items\": [\n" +
+                "                {\n" +
+                "                    \"Apple\": {\n" +
+                "                        \"healthAddOn\": 5,\n" +
+                "                        \"sleepAddOn\": 0,\n" +
+                "                        \"hungerAddOn\": 10,\n" +
+                "                        \"happyAddOn\": 3,\n" +
+                "                        \"itemName\": \"Apple\",\n" +
+                "                        \"itemPrice\": 1.5\n" +
+                "                    },\n" +
+                "                    \"quantity\": 1\n" +
+                "                },\n" +
+                "                {\n" +
+                "                    \"Ball\": {\n" +
+                "                        \"healthAddOn\": 0,\n" +
+                "                        \"sleepAddOn\": 5,\n" +
+                "                        \"hungerAddOn\": 0,\n" +
+                "                        \"happyAddOn\": 7,\n" +
+                "                        \"itemName\": \"Ball\",\n" +
+                "                        \"itemPrice\": 2.0\n" +
+                "                    },\n" +
+                "                    \"quantity\": 2\n" +
+                "                }\n" +
+                "            ]\n" +
                 "        },\n" +
                 "        \"Timer\": {\n" +
                 "            \"Time\": 0\n" +
