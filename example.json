@@ -14,7 +14,8 @@
         },
         "Inventory": {
             "Food": 0,
-            "Toys": 0
+            "Toys": 0,
+            "Balance": 0
         },
         "Timer": {
             "Time": 0
