@@ -5,8 +5,7 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.SettingsController">
    <children>
       <Text layoutX="153.0" layoutY="71.0" strokeType="OUTSIDE" strokeWidth="0.0" text="View Statistics">
          <font>
@@ -15,8 +14,8 @@
       </Text>
       <Text layoutX="105.0" layoutY="134.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Total Study Time:" />
       <Text layoutX="105.0" layoutY="187.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Average Study Per Study:" />
-      <Text layoutX="217.0" layoutY="134.0" strokeType="OUTSIDE" strokeWidth="0.0" text="00:00:00" />
-      <Text layoutX="256.0" layoutY="187.0" strokeType="OUTSIDE" strokeWidth="0.0" text="00:00:00" />
-      <Button layoutX="278.0" layoutY="305.0" mnemonicParsing="false" text="Back" />
+      <Text fx:id="totalStudyTime" layoutX="217.0" layoutY="134.0" strokeType="OUTSIDE" strokeWidth="0.0" text="00:00:00" />
+      <Text fx:id="averageStudyTime" layoutX="256.0" layoutY="187.0" strokeType="OUTSIDE" strokeWidth="0.0" text="00:00:00" />
+      <Button layoutX="278.0" layoutY="305.0" mnemonicParsing="false" onAction="#switchToParentMain" text="Back" />
    </children>
 </AnchorPane>
