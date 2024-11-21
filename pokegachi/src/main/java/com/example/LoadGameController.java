@@ -187,7 +187,7 @@ public class LoadGameController extends Application {
   @FXML
   private void handleCancelButtonAction(ActionEvent event) {
     try {
-      Transistions.switchToMain(); // Navigate back to the primary scene
+      Transistions.switchToPrimary(); // Navigate back to the primary scene
       System.out.println("Navigating to the main game...");
     } catch (IOException e) {
       System.err.println("Error navigating to the primary screen: " + e.getMessage());
