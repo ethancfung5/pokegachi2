@@ -165,9 +165,8 @@ public class NewGameController extends Application {
                 "            \"resting\": false\n" +
                 "        },\n" +
                 "        \"Inventory\": {\n" +
-                "            \"Food\": 0,\n" +
-                "            \"Toys\": 0,\n" +
                 "            \"Balance\": 0,\n" +
+                // Feel free to remove all items. It will still work
                 "            \"Items\": [\n" +
                 "                {\n" +
                 "                    \"Apple\": {\n" +
