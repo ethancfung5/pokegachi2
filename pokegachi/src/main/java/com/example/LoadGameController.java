@@ -175,7 +175,7 @@ public class LoadGameController extends Application {
   private void handleOkayButtonAction(ActionEvent event) {
     try {
       if (hasSavedGameData()) {
-        switchToMain(); // Proceed to the main game if a valid save file is loaded
+        Transistions.switchToMain(); // Proceed to the main game if a valid save file is loaded
       } else {
         System.out.println("No save file selected. Please choose a file before proceeding.");
       }
@@ -187,25 +187,18 @@ public class LoadGameController extends Application {
   @FXML
   private void handleCancelButtonAction(ActionEvent event) {
     try {
-      switchToPrimary(); // Navigate back to the primary scene
+      Transistions.switchToMain(); // Navigate back to the primary scene
+      System.out.println("Navigating to the main game...");
     } catch (IOException e) {
       System.err.println("Error navigating to the primary screen: " + e.getMessage());
     }
   }
 
-  private void switchToMain() throws IOException {
-    // Load the main game scene using the correct path
-    App.setRoot("primary");
 
-
-    // Add the actual logic to switch scenes
-    // Example: App.setRoot("mainGame"); (Ensure App handles this properly)
-    System.out.println("Navigating to the main game...");
-  }
 
   private void switchToPrimary() throws IOException {
     // Load the menu scene using the correct path
-    App.setRoot("primary");
+    Transistions.switchToPrimary();
 
     // Add the actual logic to switch scenes
     // Example: App.setRoot("mainGame"); (Ensure App handles this properly)

@@ -21,7 +21,7 @@ public class PrimaryController {
      */
     @FXML
     private void switchToNewGame() throws IOException {
-        App.setRoot("newGame");
+       Transistions.switchToNewGame();
     }
 
     /**
@@ -29,7 +29,7 @@ public class PrimaryController {
      */
     @FXML
     private void switchToLoadGame() throws IOException {
-        App.setRoot("loadGame");
+        Transistions.switchToLoadGame();
     }
 
     /**
@@ -37,7 +37,7 @@ public class PrimaryController {
      */
     @FXML
     private void switchToMain() throws IOException {
-        App.setRoot("mainGame");
+       Transistions.switchToMain();
     }
 
     /**
@@ -45,7 +45,7 @@ public class PrimaryController {
      */
     @FXML
     private void switchToThird() throws IOException {
-        App.setRoot("store");
+        Transistions.switchToStore();
     }
 
     /**

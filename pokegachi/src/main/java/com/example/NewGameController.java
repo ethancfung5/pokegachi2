@@ -80,15 +80,7 @@ public class NewGameController extends Application {
 
   private void switchToMain() throws IOException {
     // Load the main game scene using the correct path
-    FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/example/mainGame.fxml"));
-    Parent root = loader.load();
-
-    // Get the current stage and set the new scene
-    Stage stage = (Stage) submitButton.getScene().getWindow();
-    Scene mainGameScene = new Scene(root);
-    stage.setScene(mainGameScene);
-    stage.show();
-
+    Transistions.switchToMain();
     // Add the actual logic to switch scenes
     // Example: App.setRoot("mainGame"); (Ensure App handles this properly)
     System.out.println("Navigating to the main game...");

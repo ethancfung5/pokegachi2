@@ -1,0 +1,45 @@
+package com.example;
+
+import java.io.IOException;
+
+import javafx.fxml.FXML;
+
+
+public class Transistions {
+    @FXML
+    public static void switchToNewGame() throws IOException {
+        App.setRoot("newGame");
+    }
+
+    /**
+     * Switch to the "Load Game" screen.
+     */
+    @FXML
+    public static void switchToLoadGame() throws IOException {
+        App.setRoot("loadGame");
+    }
+    public static void switchToStore() throws IOException {
+        App.setRoot("store");
+    }
+
+    /**
+     * Switch to the "Main Game" screen.
+     */
+    @FXML
+    public static void switchToMain() throws IOException {
+        App.setRoot("mainGame");
+    }
+
+    /**
+     * Switch to the "Third Screen" screen.
+     */
+    @FXML
+    public static void switchToThird() throws IOException {
+        App.setRoot("store");
+    }
+
+    @FXML
+    public static void switchToPrimary() throws IOException {
+        App.setRoot("primary");
+    }
+}
