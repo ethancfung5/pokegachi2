@@ -5,9 +5,10 @@
             "species": "squirt",
             "Evolution": 1,
             "Experience": 0,
+            "isDead": false,
             "Health": 5,
             "Hunger": 5,
-            "Thirst": 5,
+            "Sleepiness": 5,
             "Happiness": 5,
             "resting": false
         },
