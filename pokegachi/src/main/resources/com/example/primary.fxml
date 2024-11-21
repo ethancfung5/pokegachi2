@@ -5,11 +5,13 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox alignment="CENTER" spacing="20.0" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.PrimaryController">
+<VBox alignment="CENTER" spacing="20.0" xmlns="http://javafx.com/javafx/19"
+   xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.PrimaryController">
    <children>
       <Label text="Pokegachi" />
       <Button fx:id="primaryButton" onAction="#switchToNewGame" text="New Game" />
-      <Button mnemonicParsing="false" onAction="#switchToMain" text="Load Game" />
+      <Button mnemonicParsing="false" onAction="#switchToLoadGame" text="Load Game" />
+      <Button mnemonicParsing="false" onAction="#switchToMain" text="Main Game" />
       <Button mnemonicParsing="false" onAction="#switchToThird" text="Tutorial" />
       <Button mnemonicParsing="false" onAction="#switchToThird" text="Settings" />
       <Button fx:id="closeButton" mnemonicParsing="false" onAction="#exit" text="Exit" />
