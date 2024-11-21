@@ -38,7 +38,7 @@ public class StoreController {
     @FXML
     void openInventory(MouseEvent event) throws IOException {
         System.out.println("Open inventory");
-        App.setRoot("inventory");
+        Transistions.switchToInventory();
     }
 
     @FXML
@@ -52,7 +52,7 @@ public class StoreController {
     @FXML
     void returnToGame(MouseEvent event) throws IOException {
         System.out.println("Return to game");
-        App.setRoot("mainGame");
+        Transistions.switchToMain();
     }
 
     @FXML

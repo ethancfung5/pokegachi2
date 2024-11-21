@@ -47,6 +47,11 @@ public class Transistions {
     }
 
     @FXML
+    public static void switchToInventory() throws IOException {
+        App.setRoot("inventory");
+    }
+
+    @FXML
     public static void switchToParentControls() throws IOException {
         App.setRoot("parentalControl");
     }

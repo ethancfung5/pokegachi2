@@ -56,6 +56,9 @@ public class MainGameController implements Initializable {
     public void switchToStore() throws IOException {
         Transistions.switchToStore();
     }
+    public void switchToInventory() throws IOException {
+        Transistions.switchToInventory();
+    }
         
     @Override
     public void initialize(URL url, ResourceBundle resources) {
