@@ -23,6 +23,10 @@ public class PrimaryController {
     private void switchToNewGame() throws IOException {
        Transistions.switchToNewGame();
     }
+    @FXML
+    private void switchToSettings() throws IOException {
+        Transistions.switchToSettings();
+    }
 
     /**
      * Switch to the "Load Game" screen.

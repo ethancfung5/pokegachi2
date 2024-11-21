@@ -37,9 +37,17 @@ public class Transistions {
     public static void switchToThird() throws IOException {
         App.setRoot("store");
     }
-
+    @FXML
+    public static void switchToSettings() throws IOException {
+        App.setRoot("settings");
+    }
     @FXML
     public static void switchToPrimary() throws IOException {
         App.setRoot("primary");
+    }
+
+    @FXML
+    public static void switchToParentControls() throws IOException {
+        App.setRoot("parentalControl");
     }
 }
