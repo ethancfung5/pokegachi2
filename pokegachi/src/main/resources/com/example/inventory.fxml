@@ -3,8 +3,10 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressBar?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
@@ -12,7 +14,6 @@
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
-
 
 <BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1">
    <top>
@@ -37,15 +38,18 @@
                   <Image url="@../../../../../../../../../../Downloads/bulb1.gif" />
                </image>
             </ImageView>
-            <Label text="CHAD" />
-            <VBox prefHeight="85.0" prefWidth="600.0">
+            <AnchorPane prefHeight="200.0" prefWidth="200.0">
                <children>
-                  <HBox prefHeight="62.0" prefWidth="600.0" />
-                  <HBox prefHeight="36.0" prefWidth="600.0" />
-                  <HBox prefHeight="28.0" prefWidth="600.0" />
-                  <HBox prefHeight="59.0" prefWidth="600.0" />
+                  <Label layoutX="204.0" layoutY="15.0" text="NAME" />
+                  <ProgressBar layoutX="248.0" layoutY="14.0" prefHeight="20.0" prefWidth="122.0" progress="0.0" />
+                  <Label layoutX="208.0" layoutY="43.0" text="Food" />
+                  <ProgressBar layoutX="248.0" layoutY="41.0" prefHeight="20.0" prefWidth="122.0" progress="0.0" />
+                  <Label layoutX="179.0" layoutY="70.0" text="Happiness" />
+                  <ProgressBar layoutX="248.0" layoutY="69.0" prefHeight="20.0" prefWidth="124.0" progress="0.0" />
+                  <Label layoutX="201.0" layoutY="93.0" text="Fatigue" />
+                  <ProgressBar layoutX="248.0" layoutY="92.0" prefHeight="20.0" prefWidth="125.0" progress="0.0" />
                </children>
-            </VBox>
+            </AnchorPane>
          </children>
       </VBox>
    </center>
