@@ -5,12 +5,16 @@ import java.io.IOException;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 
 public class StoreController {
 
     @FXML
     private Button buyButton;
+
+    @FXML
+    private ImageView currentItemDisplay;
 
     @FXML
     private Button sellButton;
@@ -26,6 +30,9 @@ public class StoreController {
     @FXML
     void nextItem(MouseEvent event) {
         System.out.println("Next item");
+
+        // Need to implement getting the previous image from a predefined list, based on the current image
+        // currentItemDisplay.setImage("[INSERT PREVIOUS IMAGE]");
     }
 
     @FXML
@@ -37,6 +44,9 @@ public class StoreController {
     @FXML
     void previousItem(MouseEvent event) {
         System.out.println("Previous item");
+
+        // Need to implement getting the next image in a predefined list, based on the current image
+        // currentItemDisplay.setImage("[INSERT NEXT IMAGE]");
     }
 
     @FXML
