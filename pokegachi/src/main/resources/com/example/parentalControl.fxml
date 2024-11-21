@@ -5,16 +5,15 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.text.Font?>
 
-
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="335.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="335.0" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.SettingsController">
    <children>
       <Label alignment="CENTER" layoutX="68.0" layoutY="241.0" prefHeight="29.0" prefWidth="199.0" text="Parental Controls">
          <font>
             <Font name="System Bold" size="24.0" />
          </font>
       </Label>
-      <Button layoutX="102.0" layoutY="398.0" mnemonicParsing="false" text="Exit To Home Screen" />
-      <Button layoutX="119.0" layoutY="345.0" mnemonicParsing="false" text="View Statistics" />
-      <Button layoutX="137.0" layoutY="300.0" mnemonicParsing="false" text="Settings" />
+      <Button layoutX="102.0" layoutY="398.0" mnemonicParsing="false" text="Exit To Home Screen" onAction="#switchToPrimary" />
+      <Button layoutX="119.0" layoutY="345.0" mnemonicParsing="false" onAction="#switchToStatistics" text="View Statistics" />
+      <Button layoutX="137.0" layoutY="300.0" mnemonicParsing="false" onAction="#switchToParentSettings" text="Settings" />
    </children>
 </AnchorPane>

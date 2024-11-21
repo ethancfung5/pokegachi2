@@ -55,4 +55,19 @@ public class Transistions {
     public static void switchToParentControls() throws IOException {
         App.setRoot("parentalControl");
     }
+
+    @FXML
+    public static void switchToStatistics() throws IOException {
+        App.setRoot("statistics");
+    }
+
+    @FXML
+    public static void switchToParentSettings() throws IOException {
+        App.setRoot("parentSettings");
+    }
+
+    @FXML
+    public static void switchToParentMain() throws IOException {
+        App.setRoot("parentalControl");
+    }
 }
