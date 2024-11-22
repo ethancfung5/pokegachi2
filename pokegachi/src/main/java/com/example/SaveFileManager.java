@@ -9,7 +9,7 @@ import java.nio.file.Files;
 
 public class SaveFileManager {
 
-  private Player player;
+ /* */ private Player player;
 
   public SaveFileManager() {
     
@@ -34,7 +34,7 @@ public class SaveFileManager {
 
       // Parse the "Pet" object
       JSONObject petJson = playerJson.getJSONObject("Pet");
-      Pet pet = new Pet(
+      Pet pet = Pet.getInstance(
           petJson.getString("name"),
           petJson.getString("species"),
           petJson.getInt("Evolution"),
@@ -48,8 +48,7 @@ public class SaveFileManager {
 
       // Parse the "Inventory" object
       JSONObject inventoryJson = playerJson.getJSONObject("Inventory");
-      Inventory inventory = new Inventory(
-          inventoryJson.getInt("Balance"));
+      Inventory inventory = Inventory.getInstance(inventoryJson.getInt("Balance"));
 
       // Parse the "Items" array inside the Inventory JSON
       if (inventoryJson.has("Items")) {
@@ -78,10 +77,9 @@ public class SaveFileManager {
 
       // Parse the "Timer" object
       JSONObject timerJson = playerJson.getJSONObject("Timer");
-      Timer timer = new Timer(timerJson.getInt("Time"));
-
+      Timer timer = Timer.getInstance(timerJson.getInt("Time"));
       // Create the Player object
-      this.player = new Player(pet, inventory, timer);
+      this.player = new Player();
     } catch (org.json.JSONException e) {
       throw new IllegalArgumentException("Invalid JSON format in file: " + file.getAbsolutePath(), e);
     }

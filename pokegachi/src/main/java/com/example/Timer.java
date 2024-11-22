@@ -8,8 +8,17 @@ public class Timer {
   public Timer(int time) {
     this.time = time;
   }
+  public Timer() {
+    this.time = 0;
+  }
 
   // Static method to get the single instance
+  public static Timer getInstance() {
+    if (instance == null) {
+      instance = new Timer();
+    }
+    return instance;
+  }
   public static Timer getInstance(int time) {
     if (instance == null) {
       instance = new Timer(time);

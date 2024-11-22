@@ -7,16 +7,16 @@ public class Player {
 
   private static Player instance;
   // Constructor
-  public Player(int time) {
+  public Player() {
     this.pet = pet.getInstance();
     this.inventory = inventory.getInstance();
-    this.timer = timer.getInstance(time);
+    this.timer = timer.getInstance();
   }
 
   // Static method to get the single instance
   public static Player getInstance() {
     if (instance == null) {
-      instance = new Player(time);
+      instance = new Player();
     }
     return instance;
   }

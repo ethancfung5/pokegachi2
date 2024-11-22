@@ -38,7 +38,12 @@ public class Pet {
     }
     return instance;
   }
-
+  public static Pet getInstance() {
+    if (instance == null) {
+      return null;
+    }
+    return instance;
+  }
   // Optionally, add a method to reset or clear the instance
   public static void resetInstance() {
     instance = null;
