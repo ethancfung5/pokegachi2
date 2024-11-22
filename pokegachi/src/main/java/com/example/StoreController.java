@@ -2,9 +2,14 @@ package com.example;
 
 import java.io.IOException;
 
+import java.io.File;
+import java.util.List;
+import java.util.ArrayList;
+
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 
@@ -22,6 +27,27 @@ public class StoreController {
     @FXML
     private Label storeBalanceLabel;
 
+    private List<Image> storeImages = new ArrayList<>();
+    private int currentIndex = 0; // Track current image index
+
+    @FXML
+    public void initialize() {
+        // Load all images from the StoreItems directory
+        File storeItemsDir = new File("src/main/resources/com/example/StoreItems");
+        if (storeItemsDir.exists() && storeItemsDir.isDirectory()) {
+            for (File file : storeItemsDir.listFiles()){
+                if (file.isFile() && (file.getName().endsWith(".png") || file.getName().endsWith(".gif") || file.getName().endsWith(".jpg"))){
+                    storeImages.add(new Image(file.toURI().toString()));
+                }
+            }
+        } 
+
+        // Display first image if available
+        if(!storeImages.isEmpty()){
+            currentItemDisplay.setImage(storeImages.get(0));
+        }
+    }
+
     @FXML
     void buyItem(MouseEvent event) {
         System.out.println("Buy item");
@@ -30,9 +56,13 @@ public class StoreController {
     @FXML
     void nextItem(MouseEvent event) {
         System.out.println("Next item");
-
+        
         // Need to implement getting the previous image from a predefined list, based on the current image
         // currentItemDisplay.setImage("[INSERT PREVIOUS IMAGE]");
+        if(!storeImages.isEmpty()){
+            currentIndex = (currentIndex + 1) % storeImages.size(); // loop back to first image if at end
+            currentItemDisplay.setImage(storeImages.get(currentIndex));
+        }
     }
 
     @FXML
@@ -47,6 +77,10 @@ public class StoreController {
 
         // Need to implement getting the next image in a predefined list, based on the current image
         // currentItemDisplay.setImage("[INSERT NEXT IMAGE]");
+        if(!storeImages.isEmpty()){
+            currentIndex = (currentIndex - 1 + storeImages.size()) % storeImages.size(); // loop back to first image if at end
+            currentItemDisplay.setImage(storeImages.get(currentIndex));
+        }
     }
 
     @FXML
