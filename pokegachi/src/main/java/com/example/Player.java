@@ -5,11 +5,20 @@ public class Player {
   private Inventory inventory;
   private Timer timer;
 
+  private static Player instance;
   // Constructor
-  public Player(Pet pet, Inventory inventory, Timer timer) {
-    this.pet = pet;
-    this.inventory = inventory;
-    this.timer = timer;
+  public Player(int time) {
+    this.pet = pet.getInstance();
+    this.inventory = inventory.getInstance();
+    this.timer = timer.getInstance(time);
+  }
+
+  // Static method to get the single instance
+  public static Player getInstance() {
+    if (instance == null) {
+      instance = new Player(time);
+    }
+    return instance;
   }
 
   // Getter for pet

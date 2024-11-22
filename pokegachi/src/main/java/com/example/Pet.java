@@ -12,8 +12,11 @@ public class Pet {
   private int happiness;
   private boolean resting;
 
-  // Constructor
-  public Pet(String name, String species, int evolution, int experience, boolean isDead,
+  // Static instance
+  private static Pet instance;
+
+  // Private constructor
+  private Pet(String name, String species, int evolution, int experience, boolean isDead,
       int health, int hunger, int sleepiness, int happiness, boolean resting) {
     this.name = name;
     this.species = species;
@@ -25,6 +28,20 @@ public class Pet {
     this.sleepiness = sleepiness;
     this.happiness = happiness;
     this.resting = resting;
+  }
+
+  // Static method to get the single instance
+  public static Pet getInstance(String name, String species, int evolution, int experience,
+      boolean isDead, int health, int hunger, int sleepiness, int happiness, boolean resting) {
+    if (instance == null) {
+      instance = new Pet(name, species, evolution, experience, isDead, health, hunger, sleepiness, happiness, resting);
+    }
+    return instance;
+  }
+
+  // Optionally, add a method to reset or clear the instance
+  public static void resetInstance() {
+    instance = null;
   }
 
   // Getters
