@@ -1,0 +1,96 @@
+package com.example;
+
+import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
+
+import javafx.fxml.FXML;
+import org.json.JSONObject;
+import javafx.fxml.Initializable;
+import java.net.URL;
+import java.util.ResourceBundle;
+import java.nio.file.Path;
+import javafx.scene.text.Text;
+
+public class ParentalControlsController implements Initializable {
+
+    private static boolean jsonRead = false;
+
+    private static int totalSessions;
+
+    private static int totalTime;
+
+    private static String timeEnd;
+
+    private static String timeStart;
+
+    @FXML
+    private Text totalStudyTime;
+
+    @FXML
+    private Text averageStudyTime;
+
+    @Override
+    public void initialize(URL url, ResourceBundle resources) {
+        try {
+            if (!jsonRead) {
+                readParentalControls();
+                jsonRead = true;
+            }
+            if (totalStudyTime != null) {
+                totalStudyTime.setText(String.valueOf(totalTime));
+            }
+            if (averageStudyTime != null) {
+                averageStudyTime.setText(String.valueOf(totalTime / totalSessions));
+            }
+        } catch (IOException e) {
+            System.err.println("Error reading file: " + e.getMessage());
+        }
+    }
+
+    @FXML
+    private void switchToStatistics() throws IOException {
+        Transistions.switchToStatistics();
+    }
+
+    @FXML
+    private void switchToParentSettings() throws IOException {
+        Transistions.switchToParentSettings();
+    }
+
+    @FXML
+    private void switchToParentMain() throws IOException {
+        Transistions.switchToParentMain();
+    }
+
+    @FXML
+    private void switchToPrimary() throws IOException {
+        Transistions.switchToPrimary();
+    }
+
+    @FXML
+    private void readParentalControls() throws IOException {
+        try {
+            // Read file content
+            JSONObject savedGameData;
+            URL url = getClass().getResource("./parentControls.json");
+            System.out.println("Directory of ./ is: " + url.getPath());
+            File file = new File(url.getPath());
+            String fileContent = Files.readString(file.toPath());
+            // Parse JSON content using org.json.JSONObject
+            savedGameData = new JSONObject(fileContent);
+            totalSessions = savedGameData.getInt("totalSessions");
+            totalTime = savedGameData.getInt("totalTime");
+            timeEnd = savedGameData.getString("timeEnd");
+            timeStart = savedGameData.getString("timeStart");
+            // Feedback to the user
+            System.out.println("JSON parsed successfully. Saved data: " + savedGameData.toString(2));
+        } catch (IOException e) {
+            System.err.println("Error reading file: " + e.getMessage());
+        } catch (org.json.JSONException e) {
+            System.err.println("Error parsing JSON: " + e.getMessage());
+        } catch (Error e) {
+            System.err.println("Error: " + e.getMessage());
+        }
+    }
+}

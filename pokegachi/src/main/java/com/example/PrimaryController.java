@@ -53,6 +53,22 @@ public class PrimaryController {
     }
 
     /**
+     * Switch to the "Parental Controls Screen" screen.
+     */
+    @FXML
+    private void switchToParentalControls() throws IOException {
+        Transistions.switchToParentalControls();
+    }
+
+        /**
+     * Switch to the "Parental Controls Screen" screen.
+     */
+    @FXML
+    private void switchToLogIn() throws IOException {
+        Transistions.switchToLogIn();
+    }
+
+    /**
      * A helper method to load and switch scenes based on the given FXML file path.
      * 
      * @param fxmlPath The path to the FXML file to load.
