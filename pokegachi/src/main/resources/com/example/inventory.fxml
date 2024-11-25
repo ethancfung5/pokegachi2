@@ -16,7 +16,7 @@
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
 
-<Group xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.InventoryController">
+<Group xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.InventoryController">
    <children>
       <BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0">
          <top>
@@ -39,11 +39,11 @@
                   <AnchorPane />
                   <AnchorPane prefHeight="200.0" prefWidth="200.0">
                      <children>
-                        <ProgressBar fx:id="health" layoutX="60.0" layoutY="55.0" prefHeight="20.0" prefWidth="122.0" progress="0.0" />
-                        <ProgressBar fx:id="hunger" layoutX="60.0" layoutY="82.0" prefHeight="20.0" prefWidth="122.0" progress="0.0" />
-                        <ProgressBar fx:id="happiness" layoutX="59.0" layoutY="112.0" prefHeight="20.0" prefWidth="124.0" progress="0.0" />
-                        <ProgressBar fx:id="sleepiness" layoutX="59.0" layoutY="144.0" prefHeight="20.0" prefWidth="125.0" progress="0.0" />
-                        <ProgressBar fx:id="experience" layoutX="60.0" layoutY="30.0" prefHeight="20.0" prefWidth="120.0" progress="0.0" />
+                        <ProgressBar fx:id="health" layoutX="60.0" layoutY="55.0" prefHeight="20.0" prefWidth="122.0" progress="1.0" style="-fx-accent: #ff0000;" />
+                        <ProgressBar fx:id="hunger" layoutX="60.0" layoutY="82.0" prefHeight="20.0" prefWidth="122.0" progress="1.0" style="-fx-accent: #fe2fff;" />
+                        <ProgressBar fx:id="happiness" layoutX="59.0" layoutY="112.0" prefHeight="20.0" prefWidth="124.0" progress="1.0" style="-fx-accent: #FFFF99;" />
+                        <ProgressBar fx:id="sleepiness" layoutX="59.0" layoutY="144.0" prefHeight="20.0" prefWidth="125.0" progress="1.0" style="-fx-accent: #aaaaff;" />
+                        <ProgressBar fx:id="experience" layoutX="60.0" layoutY="30.0" prefHeight="20.0" prefWidth="120.0" progress="1.0" style="-fx-accent: #00ff00;" />
                         <ImageView fitHeight="29.0" fitWidth="29.0" layoutX="26.0" layoutY="29.0" pickOnBounds="true" preserveRatio="true">
                            <image>
                               <Image url="@statisticImages/xp.png" />
