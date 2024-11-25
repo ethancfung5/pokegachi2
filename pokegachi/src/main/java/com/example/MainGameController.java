@@ -19,7 +19,7 @@ import javafx.scene.control.ProgressBar;
 
 import java.io.IOException;
 
-public class MainGameController implements Initializable {
+public class MainGameController implements Initializable  {
   
     @FXML
     private PieChart Timer;
@@ -87,20 +87,12 @@ public class MainGameController implements Initializable {
         );
         //Initalize Pet Data
         pet = Pet.getInstance();
-        System.out.println("sprites/"+pet.getSpecies()+pet.getEvolution()+"_sleep.gif");
-        System.out.println(pet.getExperience() + " " + pet.getHunger() + " " + pet.getSleepiness() + " " + pet.getHappiness());
-        System.out.println("Test1");
         experience.setProgress(pet.getExperience() / 100);
-        System.out.println("Test2");
         hunger.setProgress(pet.getHunger() / 100);
-        System.out.println("Test3");
         sleepiness.setProgress(pet.getSleepiness() / 100);
-        System.out.println("Test4");
         happiness.setProgress(pet.getHappiness() / 100);
-        System.out.println("Test5");
         Image image = new Image(getClass().getResourceAsStream("sprites/"+pet.getSpecies().toLowerCase()+pet.getEvolution()+".gif"));
         Character.setImage(image);
-        System.out.println("Test6");
 
 
         Timer.setData(data);

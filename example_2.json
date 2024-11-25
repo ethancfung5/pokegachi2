@@ -2,9 +2,9 @@
     "Player": {
         "Pet": {
             "name": "aaaaaa",
-            "species": "Squirt",
+            "species": "squirt",
             "Evolution": 1,
-            "Experience": 0,
+            "Experience": 30,
             "isDead": false,
             "Health": 100,
             "Hunger": 100,
@@ -13,7 +13,6 @@
             "resting": false
         },
         "Inventory": {
-            "Balance": 100,
             "Items": [
                 {
                     "Apple": {

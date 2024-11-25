@@ -9,7 +9,7 @@ import java.net.URL;
 import java.util.ResourceBundle;
 import javafx.fxml.Initializable;
 import javafx.scene.text.Text;
-
+import javafx.scene.image.ImageView;
 public class InventoryController implements Initializable {
     
     @FXML
@@ -27,6 +27,9 @@ public class InventoryController implements Initializable {
     @FXML
     private Text balance;
 
+    @FXML
+    private ImageView Character;
+
     Pet pet;
 
     public void initialize(URL url, ResourceBundle resources){
@@ -36,6 +39,8 @@ public class InventoryController implements Initializable {
 
         // Set initial progress
         updateProgressBars();
+        Image image = new Image(getClass().getResourceAsStream("sprites/"+pet.getSpecies().toLowerCase()+pet.getEvolution()+".gif"));
+        Character.setImage(image);
 
         // Create a timeline to refresh progress every second (optional)
         javafx.animation.Timeline timeline = new javafx.animation.Timeline(
@@ -53,6 +58,7 @@ public class InventoryController implements Initializable {
         hunger.setProgress(pet.getHunger() / 100.0);
         sleepiness.setProgress(pet.getSleepiness() / 100.0);
         happiness.setProgress(pet.getHappiness() / 100.0);
+        
     }
 
     public void switchToStore() throws IOException {
