@@ -9,7 +9,7 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.MainGameController">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.MainGameController">
    <children>
       <PieChart fx:id="Timer" clockwise="false" labelsVisible="false" layoutX="186.0" layoutY="48.0" legendVisible="false" prefHeight="237.0" prefWidth="262.0" />
       <ProgressBar fx:id="health" layoutX="32.0" layoutY="286.0" prefHeight="20.0" prefWidth="120.0" progress="1.0" style="-fx-accent: #ff0000;" />
@@ -31,5 +31,30 @@
       </Text>
       <Text fx:id="balance" layoutX="14.0" layoutY="32.0" strokeType="OUTSIDE" strokeWidth="0.0" text="\$0" />
       <ProgressBar fx:id="hunger" layoutX="32.0" layoutY="312.0" prefHeight="20.0" prefWidth="120.0" progress="1.0" style="-fx-accent: #fe2fff;" />
+      <ImageView fitHeight="24.0" fitWidth="23.0" layoutX="3.0" layoutY="285.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../../../../../../../../../../Downloads/health.png" />
+         </image>
+      </ImageView>
+      <ImageView fitHeight="65.0" fitWidth="67.0" layoutX="-7.0" layoutY="300.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../../../../../../../../../../Downloads/hunger.png" />
+         </image>
+      </ImageView>
+      <ImageView fitHeight="26.0" fitWidth="30.0" layoutX="5.0" layoutY="337.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../../../../../../../../../../Downloads/happiness.png" />
+         </image>
+      </ImageView>
+      <ImageView fitHeight="31.0" fitWidth="35.0" layoutY="362.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../../../../../../../../../../Downloads/sleepy.png" />
+         </image>
+      </ImageView>
+      <ImageView fitHeight="26.0" fitWidth="31.0" layoutY="257.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../../../../../../../../../../Downloads/xp.png" />
+         </image>
+      </ImageView>
    </children>
 </AnchorPane>

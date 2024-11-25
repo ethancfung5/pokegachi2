@@ -16,7 +16,7 @@
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
 
-<Group xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.InventoryController">
+<Group xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.InventoryController">
    <children>
       <BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0">
          <top>
@@ -36,21 +36,45 @@
          <center>
             <VBox alignment="TOP_CENTER" prefHeight="229.0" prefWidth="600.0" BorderPane.alignment="CENTER">
                <children>
-                  <ImageView fitHeight="93.0" fitWidth="131.0" pickOnBounds="true" preserveRatio="true">
-                     <image>
-                        <Image url="@sprites/bulb1.gif" />
-                     </image>
-                  </ImageView>
+                  <AnchorPane />
                   <AnchorPane prefHeight="200.0" prefWidth="200.0">
                      <children>
-                        <Label layoutX="204.0" layoutY="15.0" text="NAME" />
-                        <ProgressBar layoutX="248.0" layoutY="14.0" prefHeight="20.0" prefWidth="122.0" progress="0.0" />
-                        <Label layoutX="208.0" layoutY="43.0" text="Food" />
-                        <ProgressBar layoutX="248.0" layoutY="41.0" prefHeight="20.0" prefWidth="122.0" progress="0.0" />
-                        <Label layoutX="179.0" layoutY="70.0" text="Happiness" />
-                        <ProgressBar layoutX="248.0" layoutY="69.0" prefHeight="20.0" prefWidth="124.0" progress="0.0" />
-                        <Label layoutX="201.0" layoutY="93.0" text="Fatigue" />
-                        <ProgressBar layoutX="248.0" layoutY="92.0" prefHeight="20.0" prefWidth="125.0" progress="0.0" />
+                        <ProgressBar layoutX="60.0" layoutY="55.0" prefHeight="20.0" prefWidth="122.0" progress="0.0" />
+                        <ProgressBar layoutX="60.0" layoutY="82.0" prefHeight="20.0" prefWidth="122.0" progress="0.0" />
+                        <ProgressBar layoutX="59.0" layoutY="112.0" prefHeight="20.0" prefWidth="124.0" progress="0.0" />
+                        <ProgressBar layoutX="59.0" layoutY="144.0" prefHeight="20.0" prefWidth="125.0" progress="0.0" />
+                        <ProgressBar layoutX="60.0" layoutY="30.0" prefHeight="20.0" prefWidth="120.0" progress="0.0" />
+                        <ImageView fitHeight="29.0" fitWidth="29.0" layoutX="26.0" layoutY="29.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@../../../../../../../../../../Downloads/xp.png" />
+                           </image>
+                        </ImageView>
+                        <ImageView fitHeight="23.0" fitWidth="23.0" layoutX="29.0" layoutY="54.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@../../../../../../../../../../Downloads/health.png" />
+                           </image>
+                        </ImageView>
+                        <ImageView fitHeight="24.0" fitWidth="34.0" layoutX="20.0" layoutY="64.0" pickOnBounds="true" preserveRatio="true" />
+                        <ImageView fitHeight="55.0" fitWidth="56.0" layoutX="23.0" layoutY="73.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@../../../../../../../../../../Downloads/hunger.png" />
+                           </image>
+                        </ImageView>
+                        <ImageView fitHeight="24.0" fitWidth="24.0" layoutX="29.0" layoutY="111.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@../../../../../../../../../../Downloads/happiness.png" />
+                           </image>
+                        </ImageView>
+                        <ImageView fitHeight="31.0" fitWidth="28.0" layoutX="26.0" layoutY="135.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@../../../../../../../../../../Downloads/sleepy.png" />
+                           </image>
+                        </ImageView>
+                        <ImageView fitHeight="93.0" fitWidth="131.0" layoutX="255.0" layoutY="51.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@sprites/bulb1.gif" />
+                           </image>
+                        </ImageView>
                      </children>
                   </AnchorPane>
                </children>
