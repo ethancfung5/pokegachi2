@@ -12,6 +12,7 @@ public class Player {
     this.pet = pet.getInstance();
     this.inventory = inventory.getInstance();
     this.timer = timer.getInstance();
+    this.balance = 0;
   }
 
   // Static method to get the single instance
@@ -52,13 +53,24 @@ public class Player {
     this.timer = timer;
   }
 
+  public int getBalance() {
+    return this.balance;
+  }
+
+  public void setBalance(int newBalance) {
+    this.balance = newBalance;
+  }
+
   // toString Method
   @Override
   public String toString() {
-    return "Player{" +
-        "pet=" + pet +
-        ", inventory=" + inventory +
-        ", timer=" + timer +
-        '}';
+    String playerStr = 
+      "Player{\n" +
+        "\tpet=" + pet + ",\n" +
+        "\tinventory=" + inventory + "\n" +
+        "\ttimer=" + timer + "\n" +
+        "\tbalance=" + this.balance + "\n" +
+      "},\n";
+    return playerStr;
   }
 }

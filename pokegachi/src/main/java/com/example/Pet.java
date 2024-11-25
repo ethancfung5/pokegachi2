@@ -134,17 +134,17 @@ public class Pet {
   // toString Method
   @Override
   public String toString() {
-    return "Pet{" +
-        "name='" + name + '\'' +
-        ", species='" + species + '\'' +
-        ", evolution=" + evolution +
-        ", experience=" + experience +
-        ", isDead=" + isDead +
-        ", health=" + health +
-        ", hunger=" + hunger +
-        ", sleepiness=" + sleepiness +
-        ", happiness=" + happiness +
-        ", resting=" + resting +
-        '}';
+    return "Pet{\n" +
+        "name=" + name + ",\n" +
+        "\tspecies=" + species + ",\n" +
+        "\tevolution=" + evolution + ",\n" +
+        "\texperience=" + experience + ",\n" +
+        "\tisDead=" + isDead + ",\n" +
+        "\thealth=" + health + ",\n" +
+        "\thunger=" + hunger + ",\n" +
+        "\tsleepiness=" + sleepiness + ",\n" +
+        "\thappiness=" + happiness + ",\n" +
+        "\tresting=" + resting + ",\n" +
+        "},\n";
   }
 }

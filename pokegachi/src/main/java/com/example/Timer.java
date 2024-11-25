@@ -39,8 +39,8 @@ public class Timer {
   // toString Method
   @Override
   public String toString() {
-    return "Timer{" +
-        "time=" + time +
-        '}';
+    return "Timer{\n" +
+        "time=" + time + ",\n" +
+        "}\n";
   }
 }

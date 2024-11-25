@@ -43,13 +43,13 @@ public class Item {
   @Override
   public String toString() {
     return "Item{" +
-        "itemName='" + itemName + '\'' +
-        ", itemPrice=" + itemPrice +
-        ", healthAddOn=" + healthAddOn +
-        ", sleepAddOn=" + sleepAddOn +
-        ", hungerAddOn=" + hungerAddOn +
-        ", happyAddOn=" + happyAddOn +
-        '}';
+        "\titemName=" + itemName + ",\n" +
+        "\titemPrice=" + itemPrice + ",\n" +
+        "\thealthAddOn=" + healthAddOn + ", \n" +
+        "\tsleepAddOn=" + sleepAddOn + ",\n" +
+        "\thungerAddOn=" + hungerAddOn + ",\n" +
+        "\thappyAddOn=" + happyAddOn + ",\n" +
+        "}";
   }
 
 }

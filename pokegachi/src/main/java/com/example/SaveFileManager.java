@@ -9,10 +9,10 @@ import java.nio.file.Files;
 
 public class SaveFileManager {
 
- /* */ private Player player;
+  /* */ private Player player;
 
   public SaveFileManager() {
-    
+
   }
 
   public void loadSaveFile(File file) throws IOException {
@@ -78,8 +78,17 @@ public class SaveFileManager {
       // Parse the "Timer" object
       JSONObject timerJson = playerJson.getJSONObject("Timer");
       Timer timer = Timer.getInstance(timerJson.getInt("Time"));
+
+      // Parse the "Balance" object
+      // JSONObject balanceJson = playerJson.getJSONObject("Balance");
+      int balance = playerJson.getInt("Balance");
       // Create the Player object
       this.player = new Player();
+      this.player.setBalance(balance);
+      this.player.setPet(pet);
+      this.player.setInventory(inventory);
+      this.player.setTimer(timer);
+
     } catch (org.json.JSONException e) {
       throw new IllegalArgumentException("Invalid JSON format in file: " + file.getAbsolutePath(), e);
     }

@@ -179,6 +179,7 @@ public class LoadGameController extends Application {
       }
       SaveFileManager saveFileManager = new SaveFileManager();
       saveFileManager.loadSaveFile(file);
+      System.err.println(saveFileManager.getPlayer());
     } else {
       System.out.println("Invalid file type. Only .json files are allowed.");
     }
