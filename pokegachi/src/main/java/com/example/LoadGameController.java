@@ -83,6 +83,7 @@ public class LoadGameController extends Application {
   @FXML
   private void handleChooseFileButtonAction(ActionEvent event) {
     try {
+      System.out.println("TTTT");
       openFileChooser(event);
     } catch (Exception e) {
       System.err.println("Error while choosing a file: " + e.getMessage());
@@ -106,9 +107,7 @@ public class LoadGameController extends Application {
       fileChooser.setInitialDirectory(new File(System.getProperty("user.home")));
       fileChooser.getExtensionFilters().add(
           new FileChooser.ExtensionFilter("JSON Files", "*.json"));
-
       File selectedFile = fileChooser.showOpenDialog(new Stage());
-
       if (selectedFile != null) {
         processFile(selectedFile);
       }
@@ -170,7 +169,6 @@ public class LoadGameController extends Application {
 
         // Feedback to the user
         System.out.println("JSON parsed successfully. Saved data: " + savedGameData.toString(2));
-        System.out.println(savedGameData.getJSONObject("Player").getJSONObject("Pet").getString("name"));
         dropRegion.getStyleClass().add("drop-region-hover");
       } catch (IOException e) {
         System.err.println("Error reading file: " + e.getMessage());
@@ -179,7 +177,6 @@ public class LoadGameController extends Application {
       }
       SaveFileManager saveFileManager = new SaveFileManager();
       saveFileManager.loadSaveFile(file);
-      System.err.println(saveFileManager.getPlayer());
     } else {
       System.out.println("Invalid file type. Only .json files are allowed.");
     }

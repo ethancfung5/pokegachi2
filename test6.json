@@ -27,12 +27,12 @@
                     "quantity": 0
                 },
                 {
-                    "Golden-Egg": {
+                    "GoldenEgg": {
                         "healthAddOn": 100,
                         "sleepAddOn": 100,
                         "hungerAddOn": 100,
                         "happyAddOn": 100,
-                        "itemName": "Golden-Egg",
+                        "itemName": "GoldenEgg",
                         "itemPrice": 50
                     },
                     "quantity": 0

@@ -56,23 +56,35 @@ public class SaveFileManager {
 
         for (int i = 0; i < itemsArray.length(); i++) {
           JSONObject itemObject = itemsArray.getJSONObject(i);
-
           // Parse the item details
-          JSONObject itemJson = itemObject.getJSONObject(itemObject.keys().next());
-
-          Item item = new Item(
-              itemJson.getString("itemName"),
-              itemJson.getInt("healthAddOn"),
-              itemJson.getInt("sleepAddOn"),
-              itemJson.getInt("hungerAddOn"),
-              itemJson.getInt("happyAddOn"));
-
-          // Retrieve and add the item's quantity
-          int quantity = itemObject.getInt("quantity");
-
-          // Add the item and its quantity to the inventory
-          inventory.addItem(item, quantity);
-        }
+          
+          JSONObject itemJson = null;
+          
+          // Find the key that is not "quantity"
+          for (String key : itemObject.keySet()) {
+              if (!key.equals("quantity")) {
+                  itemJson = itemObject.getJSONObject(key);
+                  break;
+              }
+          }
+      
+          if (itemJson != null) {
+              Item item = new Item(
+                  itemJson.getString("itemName"),
+                  itemJson.getInt("healthAddOn"),
+                  itemJson.getInt("sleepAddOn"),
+                  itemJson.getInt("hungerAddOn"),
+                  itemJson.getInt("happyAddOn"));
+      
+              // Retrieve and add the item's quantity
+              int quantity = itemObject.getInt("quantity");
+      
+              // Add the item and its quantity to the inventory
+              inventory.addItem(item, quantity);
+          } else {
+              System.err.println("Item JSON not found in object: " + itemObject);
+          }
+      }
       }
 
       // Parse the "Timer" object
