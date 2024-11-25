@@ -154,6 +154,7 @@ public class NewGameController extends Application {
     private String generateGameDataJson() {
         return "{\n" +
                 "    \"Player\": {\n" +
+                "       \"Balance\": 0,\n" +
                 "        \"Pet\": {\n" +
                 "            \"name\": \"" + nameChoice.getText() + "\",\n" +
                 "            \"species\": \"" + selectedChoice + "\",\n" +
@@ -167,7 +168,6 @@ public class NewGameController extends Application {
                 "            \"resting\": false\n" +
                 "        },\n" +
                 "        \"Inventory\": {\n" +
-                "            \"Balance\": 0,\n" +
                 // Feel free to remove all items. It will still work
                 "            \"Items\": [\n" +
                 "                {\n" +
