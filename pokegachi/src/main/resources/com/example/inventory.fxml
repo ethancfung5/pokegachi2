@@ -16,8 +16,7 @@
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
 
-
-<Group xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.InventoryController">
+<Group xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.InventoryController">
    <children>
       <BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0">
          <top>
@@ -35,7 +34,7 @@
             </HBox>
          </top>
          <center>
-            <VBox alignment="TOP_CENTER" prefHeight="207.0" prefWidth="600.0" BorderPane.alignment="CENTER">
+            <VBox alignment="TOP_CENTER" prefHeight="229.0" prefWidth="600.0" BorderPane.alignment="CENTER">
                <children>
                   <ImageView fitHeight="93.0" fitWidth="131.0" pickOnBounds="true" preserveRatio="true">
                      <image>

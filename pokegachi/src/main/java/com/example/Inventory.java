@@ -5,53 +5,36 @@ import java.util.Map;
 
 public class Inventory {
   private static Inventory instance; // Singleton instance
-  private int balance;
 
   // Dictionary to store Items and their quantities
   private Map<Item, Integer> items;
 
   // Private constructor to restrict instantiation
-  private Inventory(int balance) {
-    this.balance = balance;
+  private Inventory() {
     this.items = new HashMap<>();
   }
 
-  private Inventory(Map<Item, Integer> items, int balance) {
-    this.balance = balance;
+  private Inventory(Map<Item, Integer> items) {
     this.items = items;
   }
 
   // Public method to provide access to the singleton instance
-  public static synchronized Inventory getInstance(int balance) {
-    if (instance == null) {
-      instance = new Inventory(balance);
-    }
-    return instance;
-  }
   public static Inventory getInstance() {
     if (instance == null) {
-      return null;
+      instance = new Inventory();
     }
     return instance;
   }
 
-  public static synchronized Inventory getInstance(Map<Item, Integer> items, int balance) {
+  public static synchronized Inventory getInstance(Map<Item, Integer> items) {
     if (instance == null) {
-      instance = new Inventory(items, balance);
+      instance = new Inventory(items);
     }
     return instance;
-  }
-
-  public int getBalance() {
-    return balance;
   }
 
   public Map<Item, Integer> getItems() {
     return items;
-  }
-
-  public void setBalance(int balance) {
-    this.balance = balance;
   }
 
   // Add an item to the inventory
@@ -80,8 +63,7 @@ public class Inventory {
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("Inventory{")
-        .append("balance=").append(balance)
-        .append(", items=[");
+        .append("items=[");
 
     for (Map.Entry<Item, Integer> entry : items.entrySet()) {
       sb.append("{Item=").append(entry.getKey().toString())

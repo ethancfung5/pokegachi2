@@ -4,6 +4,7 @@ public class Player {
   private Pet pet;
   private Inventory inventory;
   private Timer timer;
+  private int balance;
 
   private static Player instance;
   // Constructor

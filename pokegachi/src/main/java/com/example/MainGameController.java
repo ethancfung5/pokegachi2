@@ -15,6 +15,7 @@ import javafx.scene.control.Button;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.text.Text;
+import javafx.scene.control.ProgressBar;
 
 import java.io.IOException;
 
@@ -31,18 +32,35 @@ public class MainGameController implements Initializable {
 
     private boolean resting = false;
 
+    @FXML
+    private ProgressBar experience;
+
+    @FXML
+    private ProgressBar hunger;
+
+    @FXML 
+    private ProgressBar sleepiness;
+
+    @FXML
+    private ProgressBar happiness;
+
+    @FXML
+    private Text balance;
+
+    Pet pet;
+
     private Timeline timeline; // Store a reference to the timeline
     private int seconds = 25 * 60; // 25 minutes in seconds
     public void startStop() {
         if (timeline.getStatus() == Timeline.Status.RUNNING && seconds > 0) {
             timeline.pause();
             start_stop.setText("Start");
-            Image image = new Image(getClass().getResourceAsStream("sprites/chad1.gif"));
+            Image image = new Image(getClass().getResourceAsStream("sprites/"+pet.getSpecies().toLowerCase()+pet.getEvolution()+".gif"));
             Character.setImage(image);
         } else if (seconds > 0) {
             timeline.play();
             start_stop.setText("Pause");
-            Image image = new Image(getClass().getResourceAsStream("sprites/chad1_sleep.gif"));
+            Image image = new Image(getClass().getResourceAsStream("sprites/"+pet.getSpecies().toLowerCase()+pet.getEvolution()+"_sleep.gif"));
             Character.setImage(image);
         }
     }
@@ -67,7 +85,24 @@ public class MainGameController implements Initializable {
             new PieChart.Data("First", seconds),
             new PieChart.Data("Second", 0)
         );
-        
+        //Initalize Pet Data
+        pet = Pet.getInstance();
+        System.out.println("sprites/"+pet.getSpecies()+pet.getEvolution()+"_sleep.gif");
+        System.out.println(pet.getExperience() + " " + pet.getHunger() + " " + pet.getSleepiness() + " " + pet.getHappiness());
+        System.out.println("Test1");
+        experience.setProgress(pet.getExperience() / 100);
+        System.out.println("Test2");
+        hunger.setProgress(pet.getHunger() / 100);
+        System.out.println("Test3");
+        sleepiness.setProgress(pet.getSleepiness() / 100);
+        System.out.println("Test4");
+        happiness.setProgress(pet.getHappiness() / 100);
+        System.out.println("Test5");
+        Image image = new Image(getClass().getResourceAsStream("sprites/"+pet.getSpecies().toLowerCase()+pet.getEvolution()+".gif"));
+        Character.setImage(image);
+        System.out.println("Test6");
+
+
         Timer.setData(data);
         Timer.setRotate(-90);
 

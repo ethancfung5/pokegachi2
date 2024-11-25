@@ -48,7 +48,7 @@ public class SaveFileManager {
 
       // Parse the "Inventory" object
       JSONObject inventoryJson = playerJson.getJSONObject("Inventory");
-      Inventory inventory = Inventory.getInstance(inventoryJson.getInt("Balance"));
+      Inventory inventory = Inventory.getInstance();
 
       // Parse the "Items" array inside the Inventory JSON
       if (inventoryJson.has("Items")) {
