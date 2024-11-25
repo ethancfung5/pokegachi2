@@ -46,28 +46,27 @@
                         <ProgressBar layoutX="60.0" layoutY="30.0" prefHeight="20.0" prefWidth="120.0" progress="0.0" />
                         <ImageView fitHeight="29.0" fitWidth="29.0" layoutX="26.0" layoutY="29.0" pickOnBounds="true" preserveRatio="true">
                            <image>
-                              <Image url="@../../../../../../../../../../Downloads/xp.png" />
+                              <Image url="@statisticImages/xp.png" />
                            </image>
                         </ImageView>
                         <ImageView fitHeight="23.0" fitWidth="23.0" layoutX="29.0" layoutY="54.0" pickOnBounds="true" preserveRatio="true">
                            <image>
-                              <Image url="@../../../../../../../../../../Downloads/health.png" />
+                              <Image url="@statisticImages/health.png" />
                            </image>
                         </ImageView>
-                        <ImageView fitHeight="24.0" fitWidth="34.0" layoutX="20.0" layoutY="64.0" pickOnBounds="true" preserveRatio="true" />
                         <ImageView fitHeight="55.0" fitWidth="56.0" layoutX="23.0" layoutY="73.0" pickOnBounds="true" preserveRatio="true">
                            <image>
-                              <Image url="@../../../../../../../../../../Downloads/hunger.png" />
+                              <Image url="@statisticImages/hunger.png" />
                            </image>
                         </ImageView>
                         <ImageView fitHeight="24.0" fitWidth="24.0" layoutX="29.0" layoutY="111.0" pickOnBounds="true" preserveRatio="true">
                            <image>
-                              <Image url="@../../../../../../../../../../Downloads/happiness.png" />
+                              <Image url="@statisticImages/happiness.png" />
                            </image>
                         </ImageView>
                         <ImageView fitHeight="31.0" fitWidth="28.0" layoutX="26.0" layoutY="135.0" pickOnBounds="true" preserveRatio="true">
                            <image>
-                              <Image url="@../../../../../../../../../../Downloads/sleepy.png" />
+                              <Image url="@statisticImages/sleepy.png" />
                            </image>
                         </ImageView>
                         <ImageView fitHeight="93.0" fitWidth="131.0" layoutX="255.0" layoutY="51.0" pickOnBounds="true" preserveRatio="true">
