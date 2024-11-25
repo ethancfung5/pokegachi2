@@ -16,15 +16,59 @@
         "Inventory": {
             "Items": [
                 {
+                    "Pizza": {
+                        "healthAddOn": 5,
+                        "sleepAddOn": 0,
+                        "hungerAddOn": 10,
+                        "happyAddOn": 3,
+                        "itemName": "Pizza",
+                        "itemPrice": 5
+                    },
+                    "quantity": 0
+                },
+                {
+                    "Egg": {
+                        "healthAddOn": 5,
+                        "sleepAddOn": 0,
+                        "hungerAddOn": 10,
+                        "happyAddOn": 3,
+                        "itemName": "Egg",
+                        "itemPrice": 5
+                    },
+                    "quantity": 0
+                },
+                {
+                    "Ramen": {
+                        "healthAddOn": 5,
+                        "sleepAddOn": 0,
+                        "hungerAddOn": 10,
+                        "happyAddOn": 3,
+                        "itemName": "Ramen",
+                        "itemPrice": 5
+                    },
+                    "quantity": 0
+                },
+                {
+                    "Tea": {
+                        "healthAddOn": 5,
+                        "sleepAddOn": 0,
+                        "hungerAddOn": 10,
+                        "happyAddOn": 3,
+                        "itemName": "Tea",
+                        "itemPrice": 5
+                    },
+                    "quantity": 0
+                },
+                {
                     "Apple": {
                         "healthAddOn": 5,
                         "sleepAddOn": 0,
                         "hungerAddOn": 10,
                         "happyAddOn": 3,
                         "itemName": "Apple",
-                        "itemPrice": 1.5
+                        "itemPrice": 5
                     },
-                    "quantity": 1
+                    "quantity": 0
                 },
                 {
                     "Ball": {
@@ -33,9 +77,9 @@
                         "hungerAddOn": 0,
                         "happyAddOn": 7,
                         "itemName": "Ball",
-                        "itemPrice": 2.0
+                        "itemPrice": 5
                     },
-                    "quantity": 2
+                    "quantity": 0
                 }
             ]
         },
