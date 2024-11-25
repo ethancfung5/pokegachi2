@@ -17,31 +17,31 @@
             "Items": [
                 {
                     "Pizza": {
-                        "healthAddOn": 5,
+                        "healthAddOn": 10,
                         "sleepAddOn": 0,
-                        "hungerAddOn": 10,
-                        "happyAddOn": 3,
+                        "hungerAddOn": 20,
+                        "happyAddOn": 10,
                         "itemName": "Pizza",
                         "itemPrice": 5
                     },
                     "quantity": 0
                 },
                 {
-                    "Egg": {
-                        "healthAddOn": 5,
-                        "sleepAddOn": 0,
-                        "hungerAddOn": 10,
-                        "happyAddOn": 3,
-                        "itemName": "Egg",
-                        "itemPrice": 5
+                    "Golden-Egg": {
+                        "healthAddOn": 100,
+                        "sleepAddOn": 100,
+                        "hungerAddOn": 100,
+                        "happyAddOn": 100,
+                        "itemName": "Golden-Egg",
+                        "itemPrice": 50
                     },
                     "quantity": 0
                 },
                 {
                     "Ramen": {
-                        "healthAddOn": 5,
+                        "healthAddOn": 15,
                         "sleepAddOn": 0,
-                        "hungerAddOn": 10,
+                        "hungerAddOn": 30,
                         "happyAddOn": 3,
                         "itemName": "Ramen",
                         "itemPrice": 5
@@ -49,23 +49,12 @@
                     "quantity": 0
                 },
                 {
-                    "Tea": {
+                    "Coffee": {
                         "healthAddOn": 5,
-                        "sleepAddOn": 0,
+                        "sleepAddOn": 20,
                         "hungerAddOn": 10,
                         "happyAddOn": 3,
-                        "itemName": "Tea",
-                        "itemPrice": 5
-                    },
-                    "quantity": 0
-                },
-                {
-                    "Apple": {
-                        "healthAddOn": 5,
-                        "sleepAddOn": 0,
-                        "hungerAddOn": 10,
-                        "happyAddOn": 3,
-                        "itemName": "Apple",
+                        "itemName": "Coffee",
                         "itemPrice": 5
                     },
                     "quantity": 0
@@ -73,9 +62,9 @@
                 {
                     "Ball": {
                         "healthAddOn": 0,
-                        "sleepAddOn": 5,
+                        "sleepAddOn": 0,
                         "hungerAddOn": 0,
-                        "happyAddOn": 7,
+                        "happyAddOn": 25,
                         "itemName": "Ball",
                         "itemPrice": 5
                     },
