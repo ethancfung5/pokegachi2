@@ -47,6 +47,8 @@ public class NewGameController extends Application {
 
     private String selectedChoice;
 
+    private SaveFileManager saveFileManager = new SaveFileManager();
+
     public static void main(String[] args) {
         launch(args); // Launch the JavaFX application
     }
@@ -135,7 +137,7 @@ public class NewGameController extends Application {
                         System.err.println("Error writing to file: " + e.getMessage());
                         showAlert("Save Error", "Failed to save the game data. Please try again.");
                     }
-
+                    saveFileManager.loadSaveFile(selectedFile);
                     // Navigate to the main game scene
                     switchToMain();
                 } else {
