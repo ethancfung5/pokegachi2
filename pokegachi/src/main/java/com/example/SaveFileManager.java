@@ -94,6 +94,7 @@ public class SaveFileManager {
       // Parse the "Balance" object
       // JSONObject balanceJson = playerJson.getJSONObject("Balance");
       int balance = playerJson.getInt("Balance");
+      System.out.println(balance);
       // Create the Player object
       this.player = new Player();
       this.player.setBalance(balance);

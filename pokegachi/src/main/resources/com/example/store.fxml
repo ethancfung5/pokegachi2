@@ -17,7 +17,8 @@
          <children>
             <HBox alignment="CENTER" prefHeight="40.0">
                <children>
-                  <Label fx:id="storeBalanceLabel" prefHeight="25.0" prefWidth="48.0" text="\$ 0">
+                  <Label text="\$" />
+                  <Label fx:id="storeBalanceLabel" prefHeight="25.0" prefWidth="48.0" text="0">
                      <HBox.margin>
                         <Insets />
                      </HBox.margin>

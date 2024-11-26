@@ -1,7 +1,10 @@
 package com.example;
 
-import java.io.IOException;
+import org.json.JSONObject;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 import java.io.File;
 import java.util.List;
 import java.util.ArrayList;
@@ -30,8 +33,17 @@ public class StoreController {
     private List<Image> storeImages = new ArrayList<>();
     private int currentIndex = 0; // Track current image index
 
+    private Player player; // Reference to player instance
+
     @FXML
     public void initialize() {
+
+        this.player=Player.getInstance();
+        System.out.println("--->THE PLAYER IS:\n " + this.player);
+        System.out.println("--->THE PLAYER BALANCE IS: " + this.player.getBalance());
+
+        storeBalanceLabel.setText(String.valueOf(this.player.getBalance()));
+
         // Load all images from the StoreItems directory
         File storeItemsDir = new File("src/main/resources/com/example/StoreItems");
         if (storeItemsDir.exists() && storeItemsDir.isDirectory()) {
@@ -46,6 +58,7 @@ public class StoreController {
         if(!storeImages.isEmpty()){
             currentItemDisplay.setImage(storeImages.get(0));
         }
+
     }
 
     @FXML
