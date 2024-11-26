@@ -52,7 +52,7 @@ public class Transistions {
     }
 
     @FXML
-    public static void switchToParentControls() throws IOException {
+    public static void switchToParentalControls() throws IOException {
         App.setRoot("parentalControl");
     }
 
@@ -69,5 +69,10 @@ public class Transistions {
     @FXML
     public static void switchToParentMain() throws IOException {
         App.setRoot("parentalControl");
+    }
+
+    @FXML
+    public static void switchToLogIn() throws IOException {
+        App.setRoot("logIn");
     }
 }
