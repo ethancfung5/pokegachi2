@@ -1,18 +1,44 @@
 package com.example;
 
 public class Player {
+
+  private static class Balance {
+    private int balance;
+    private static Balance instance;
+
+    private Balance() {
+      this.balance = 0;
+    }
+
+    public static Balance getInstance() {
+      if (instance == null) {
+        instance = new Balance();
+      }
+      return instance;
+    }
+
+    public int getBalance() {
+      return this.balance;
+    }
+
+    public void setBalance(int newBalance) {
+      this.balance = newBalance;
+    }
+  }
+
   private Pet pet;
   private Inventory inventory;
   private Timer timer;
-  private int balance;
+  private Balance balance;
 
   private static Player instance;
+
   // Constructor
   public Player() {
     this.pet = pet.getInstance();
     this.inventory = inventory.getInstance();
     this.timer = timer.getInstance();
-    this.balance = 0;
+    this.balance = balance.getInstance();
   }
 
   // Static method to get the single instance
@@ -54,23 +80,22 @@ public class Player {
   }
 
   public int getBalance() {
-    return this.balance;
+    return this.balance.getBalance();
   }
 
   public void setBalance(int newBalance) {
-    this.balance = newBalance;
+    this.balance.setBalance(newBalance);
   }
 
   // toString Method
   @Override
   public String toString() {
-    String playerStr = 
-      "Player{\n" +
+    String playerStr = "Player{\n" +
         "\tpet=" + pet + ",\n" +
         "\tinventory=" + inventory + "\n" +
         "\ttimer=" + timer + "\n" +
         "\tbalance=" + this.balance + "\n" +
-      "},\n";
+        "},\n";
     return playerStr;
   }
 }
