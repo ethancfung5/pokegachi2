@@ -70,6 +70,37 @@ public class PetTest {
   }
 
   @Test
+  public void testGetInstance() {
+    try {
+      Pet expectedInstance = pet; // The singleton instance created in setUp()
+      Pet actualInstance = Pet.getInstance(); // Should return the same instance
+      assertEquals(expectedInstance, actualInstance,
+          "The getInstance method did not return the correct singleton instance.");
+    } catch (AssertionError e) {
+      testStatus = "FAILED";
+      throw e;
+    } catch (Exception e) {
+      testStatus = "ERROR";
+      throw e;
+    }
+  }
+
+  @Test
+  public void testResetInstance() {
+    try {
+      Pet.resetInstance(); // Clear the singleton instance
+      Pet actualInstance = Pet.getInstance(); // Should return null after reset
+      assertEquals(null, actualInstance, "The resetInstance method did not clear the singleton instance correctly.");
+    } catch (AssertionError e) {
+      testStatus = "FAILED";
+      throw e;
+    } catch (Exception e) {
+      testStatus = "ERROR";
+      throw e;
+    }
+  }
+
+  @Test
   public void testGetPetName() {
     try {
       String expectedName = name;
