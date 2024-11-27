@@ -1,0 +1,164 @@
+package com.example;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.TestInfo;
+
+public class ItemTest {
+
+  private Item item;
+  private static String name;
+  private static int health;
+  private static int sleep;
+  private static int hunger;
+  private static int happy;
+  private static String testStatus; // Variable to store overall test status
+
+  @BeforeAll
+  public static void setUpClass() {
+    name = "Health Potion";
+    health = 10;
+    sleep = 5;
+    hunger = 0;
+    happy = 0;
+    testStatus = "PASSED";
+  }
+
+  @BeforeEach
+  public void setUp() {
+    // Initialize the Item object before each test
+    item = new Item(name, health, sleep, hunger, happy);
+  }
+
+  @AfterEach
+  public void tearDown(TestInfo testInfo) {
+    System.out.printf("Test '%s' - Status: %s%n", testInfo.getDisplayName(), testStatus);
+    // Instance-level cleanup after each test
+    item = null; // Clear the item object
+  }
+
+  @AfterAll
+  public static void tearDownClass() {
+    // Class-level cleanup after all tests have been executed
+    System.out.println("Finish Item Test");
+  }
+
+  @Test
+  public void testGetItemName() {
+    try {
+      // Expected item name
+      String expectedName = "Health Potion";
+      String actualName = item.getItemName();
+      assertEquals(expectedName, actualName, "The item name is not correct.");
+    } catch (AssertionError e) {
+      testStatus = "FAILED";
+      throw e;
+    } catch (Exception e) {
+      testStatus = "ERROR";
+      throw e;
+    }
+  }
+
+  @Test
+  public void testGetItemPrice() {
+    try {
+      // Initially, itemPrice is 0.0, as it is not set in the constructor
+      float expectedPrice = 0.0f;
+      float actualPrice = item.getItemPrice();
+      assertEquals(expectedPrice, actualPrice, "The item price should initially be 0.0.");
+    } catch (AssertionError e) {
+      testStatus = "FAILED";
+      throw e;
+    } catch (Exception e) {
+      testStatus = "ERROR";
+      throw e;
+    }
+  }
+
+  @Test
+  public void testGetHealthAddOn() {
+    try {
+      int expectedHealthAddOn = 10;
+      int actualHealthAddOn = item.getHealthAddOn();
+      assertEquals(expectedHealthAddOn, actualHealthAddOn, "The health add-on value is incorrect.");
+    } catch (AssertionError e) {
+      testStatus = "FAILED";
+      throw e;
+    } catch (Exception e) {
+      testStatus = "ERROR";
+      throw e;
+    }
+  }
+
+  @Test
+  public void testGetSleepAddOn() {
+    try {
+      int expectedSleepAddOn = 5;
+      int actualSleepAddOn = item.getSleepAddOn();
+      assertEquals(expectedSleepAddOn, actualSleepAddOn, "The sleep add-on value is incorrect.");
+    } catch (AssertionError e) {
+      testStatus = "FAILED";
+      throw e;
+    } catch (Exception e) {
+      testStatus = "ERROR";
+      throw e;
+    }
+  }
+
+  @Test
+  public void testGetHungerAddOn() {
+    try {
+      int expectedHungerAddOn = 0;
+      int actualHungerAddOn = item.getHungerAddOn();
+      assertEquals(expectedHungerAddOn, actualHungerAddOn, "The hunger add-on value is incorrect.");
+    } catch (AssertionError e) {
+      testStatus = "FAILED";
+      throw e;
+    } catch (Exception e) {
+      testStatus = "ERROR";
+      throw e;
+    }
+  }
+
+  @Test
+  public void testGetHappyAddOn() {
+    try {
+      int expectedHappyAddOn = 0;
+      int actualHappyAddOn = item.getHappyAddOn();
+      assertEquals(expectedHappyAddOn, actualHappyAddOn, "The happy add-on value is incorrect.");
+    } catch (AssertionError e) {
+      testStatus = "FAILED";
+      throw e;
+    } catch (Exception e) {
+      testStatus = "ERROR";
+      throw e;
+    }
+  }
+
+  @Test
+  public void testToString() {
+    try {
+      String expectedString = "Item{" +
+          "\titemName=" + item.getItemName() + ",\n" +
+          "\titemPrice=" + item.getItemPrice() + ",\n" +
+          "\thealthAddOn=" + item.getHealthAddOn() + ", \n" +
+          "\tsleepAddOn=" + item.getSleepAddOn() + ",\n" +
+          "\thungerAddOn=" + item.getHungerAddOn() + ",\n" +
+          "\thappyAddOn=" + item.getHappyAddOn() + ",\n" +
+          "}";
+      String actualString = item.toString();
+      assertEquals(expectedString, actualString, "The toString() method did not return the expected string.");
+    } catch (AssertionError e) {
+      testStatus = "FAILED";
+      throw e;
+    } catch (Exception e) {
+      testStatus = "ERROR";
+      throw e;
+    }
+  }
+}

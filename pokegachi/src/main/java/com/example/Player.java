@@ -94,7 +94,7 @@ public class Player {
         "\tpet=" + pet + ",\n" +
         "\tinventory=" + inventory + "\n" +
         "\ttimer=" + timer + "\n" +
-        "\tbalance=" + this.balance + "\n" +
+        "\tbalance=" + this.balance.getBalance() + "\n" +
         "},\n";
     return playerStr;
   }
