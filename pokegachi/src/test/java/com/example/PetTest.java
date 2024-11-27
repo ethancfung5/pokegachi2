@@ -48,6 +48,8 @@ public class PetTest {
     // System.out.println("AfterAll: Cleaning up shared resources.");
     // Ensure the Pet singleton is reset for other tests.
     Pet.resetInstance();
+    System.out.println("Finish Pet Test");
+
   }
 
   // Runs before each test
