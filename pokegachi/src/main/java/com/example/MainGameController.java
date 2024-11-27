@@ -5,6 +5,12 @@ import javafx.scene.chart.PieChart;
 import javafx.fxml.Initializable;
 import java.net.URL;
 import java.util.ResourceBundle;
+import java.util.TimerTask;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.TimeUnit;
+
+
 import javafx.collections.ObservableList;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
@@ -16,7 +22,8 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.text.Text;
 import javafx.scene.control.ProgressBar;
-
+import java.util.Timer;
+import java.util.TimerTask;
 import java.io.IOException;
 
 public class MainGameController implements Initializable  {
@@ -50,14 +57,51 @@ public class MainGameController implements Initializable  {
     Pet pet;
 
     private Timeline timeline; // Store a reference to the timeline
+    private Timer timer;
+
     private int seconds = 25 * 60; // 25 minutes in seconds
+
+    public void gameLoop() {
+        Image image = null;
+        System.out.println(!pet.isResting() && pet.getHunger() < 50);
+        if(!pet.isResting() && pet.getHappiness() == 0) {
+            image = new Image(getClass().getResourceAsStream("sprites/"+pet.getSpecies().toLowerCase()+pet.getEvolution()+"_angry"+".gif"));
+        } else if (!pet.isResting() && pet.getHunger() < 50) {
+            image = new Image(getClass().getResourceAsStream("sprites/"+pet.getSpecies().toLowerCase()+pet.getEvolution()+"_hungry"+".gif"));
+        } else if(!pet.isResting()) {
+            image = new Image(getClass().getResourceAsStream("sprites/"+pet.getSpecies().toLowerCase()+pet.getEvolution()+".gif"));
+        } else {
+            image = new Image(getClass().getResourceAsStream("sprites/"+pet.getSpecies().toLowerCase()+pet.getEvolution()+"_sleep.gif"));
+        }
+        Character.setImage(image);
+
+    }
+    public void startGameLoop() {
+        ScheduledExecutorService executor = Executors.newScheduledThreadPool(1);
+        executor.scheduleAtFixedRate(() -> {
+            gameLoop();
+        }, 0, 1, TimeUnit.SECONDS);
+    }
+
     public void startStop() {
         if (timeline.getStatus() == Timeline.Status.RUNNING && seconds > 0) {
+            //waking up poke
+            pet.setResting(false);
             timeline.pause();
             start_stop.setText("Start");
+            
+            //setting the image based on its state
+            if(pet.getHunger() < 50) {
+                Image image = new Image(getClass().getResourceAsStream("sprites/"+pet.getSpecies().toLowerCase()+pet.getEvolution()+"_hungry"+".gif"));
+            } else if (pet.getHappiness() == 0) {
+                Image image = new Image(getClass().getResourceAsStream("sprites/"+pet.getSpecies().toLowerCase()+pet.getEvolution()+"_angry"+".gif"));
+            }
+
             Image image = new Image(getClass().getResourceAsStream("sprites/"+pet.getSpecies().toLowerCase()+pet.getEvolution()+".gif"));
             Character.setImage(image);
         } else if (seconds > 0) {
+            //sleeping poke
+            pet.setResting(true);
             timeline.play();
             start_stop.setText("Pause");
             Image image = new Image(getClass().getResourceAsStream("sprites/"+pet.getSpecies().toLowerCase()+pet.getEvolution()+"_sleep.gif"));
@@ -87,10 +131,9 @@ public class MainGameController implements Initializable  {
         );
         //Initalize Pet Data
         pet = Pet.getInstance();
-        experience.setProgress(pet.getExperience() / 100);
-        hunger.setProgress(pet.getHunger() / 100);
-        sleepiness.setProgress(pet.getSleepiness() / 100);
-        happiness.setProgress(pet.getHappiness() / 100);
+        hunger.setProgress((double)pet.getHunger() / 100);        
+        sleepiness.setProgress((double)pet.getSleepiness() / 100);
+        happiness.setProgress((double)pet.getHappiness() / 100);
         Image image = new Image(getClass().getResourceAsStream("sprites/"+pet.getSpecies().toLowerCase()+pet.getEvolution()+".gif"));
         Character.setImage(image);
 
@@ -101,7 +144,25 @@ public class MainGameController implements Initializable  {
         // Create Timeline to update the chart every second
         timeline = new Timeline(new KeyFrame(Duration.seconds(1), e -> changeTime()));
         timeline.setCycleCount(Timeline.INDEFINITE); // Run indefinitely
+        startUpdating();
+        startGameLoop();
+
+         
     }    
+    public void startUpdating() {
+        timer = new Timer();
+        timer.scheduleAtFixedRate(new TimerTask() {
+            @Override
+            public void run() {
+                updatePetData();
+            }
+        }, 0, 1000); // 30 seconds in milliseconds
+    }
+    public void updatePetData() {
+        hunger.setProgress((double)pet.getHunger() / 100);
+        sleepiness.setProgress((double)pet.getSleepiness() / 100);
+        happiness.setProgress((double)pet.getHappiness() / 100);
+    }
     public void changeTime() {
         try {
 

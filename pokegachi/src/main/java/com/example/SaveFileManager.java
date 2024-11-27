@@ -10,12 +10,19 @@ import java.nio.file.Files;
 public class SaveFileManager {
 
   /* */ private Player player;
+  
+  private static File saveFile;
 
   public SaveFileManager() {
 
   }
+  public void writeSaveFile() throws IOException {
+    String jsonString = player.toString();
+    Files.write(saveFile.toPath(), jsonString.getBytes());
+  }
 
   public void loadSaveFile(File file) throws IOException {
+    saveFile = file;
     // Validate that the file is a .json file
     if (!file.exists()) {
       throw new IllegalArgumentException("File does not exist: " + file.getAbsolutePath());
@@ -38,12 +45,11 @@ public class SaveFileManager {
           petJson.getString("name"),
           petJson.getString("species"),
           petJson.getInt("Evolution"),
-          petJson.getInt("Experience"),
           petJson.getBoolean("isDead"),
-          petJson.getInt("Health"),
-          petJson.getInt("Hunger"),
-          petJson.getInt("Sleepiness"),
-          petJson.getInt("Happiness"),
+          petJson.getDouble("Health"),
+          petJson.getDouble("Hunger"),
+          petJson.getDouble("Sleepiness"),
+          petJson.getDouble("Happiness"),
           petJson.getBoolean("resting"));
 
       // Parse the "Inventory" object
