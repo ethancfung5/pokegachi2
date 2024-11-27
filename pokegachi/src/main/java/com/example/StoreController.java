@@ -1,10 +1,6 @@
 package com.example;
 
-import org.json.JSONObject;
-
 import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Paths;
 import java.io.File;
 import java.util.List;
 import java.util.Map;
@@ -42,11 +38,13 @@ public class StoreController {
     private int currentIndex = 0; // Track current image index
 
     private Player player; // Reference to player instance
+    private Inventory inventory; // Reference to inventory instance
 
     @FXML
     public void initialize() {
         // Load the Player instance
         this.player = Player.getInstance();
+        this.inventory = Inventory.getInstance();
         storeBalanceLabel.setText(String.valueOf(this.player.getBalance()));
 
         // Initialize store items
@@ -61,7 +59,7 @@ public class StoreController {
     private void loadStoreItems() {
         // Define metadata for each item
         storeItems.add(createItem("Pizza", "A delicious slice of pizza which restores health and hunger.", 5, 3, "pizza-slice.gif"));
-        storeItems.add(createItem("Golden Egg", "A rare golden egg which has a cool side effect.", 50, 25, "golden_egg.gif"));
+        storeItems.add(createItem("GoldenEgg", "A rare golden egg which has a cool side effect.", 50, 25, "golden_egg.gif"));
         storeItems.add(createItem("Ramen", "A warm bowl of ramen which boosts hunger and health.", 5, 3, "ramen-cute-ramen.gif"));
         storeItems.add(createItem("Coffee", "A refreshing cup of coffee which wakes up your pet and reduces hunger and health.", 5, 3, "coffee.gif"));
         storeItems.add(createItem("Ball", "A ball which greatly increases your pets happiness.", 5, 3, "ball.gif"));
@@ -84,6 +82,12 @@ public class StoreController {
         item.put("buyPrice", buyPrice);
         item.put("sellPrice", sellPrice);
         item.put("image", image);
+
+        // Add missing keys with default values
+        item.put("healthAddOn", 0); // Default health add-on value
+        item.put("sleepAddOn", 0);  // Default sleep add-on value
+        item.put("hungerAddOn", 0); // Default hunger add-on value
+        item.put("happyAddOn", 0);  // Default happy add-on value
         return item;
     }
 
@@ -100,30 +104,64 @@ public class StoreController {
     }
 
     @FXML
-    void buyItem(MouseEvent event) {
+    public void buyItem(MouseEvent event) {
         Map<String, Object> currentItem = storeItems.get(currentIndex);
         int buyPrice = (int) currentItem.get("buyPrice");
 
-        // Check if the player has enough balance
         if (player.getBalance() >= buyPrice) {
             player.setBalance(player.getBalance() - buyPrice);
-            storeBalanceLabel.setText(String.valueOf(this.player.getBalance()));
-            System.out.println("Bought: " + currentItem.get("name"));
+            storeBalanceLabel.setText("Balance: $" + this.player.getBalance());
+
+            String itemName = (String) currentItem.get("name");
+            int healthAddOn = (int) currentItem.getOrDefault("healthAddOn", 0);
+            int sleepAddOn = (int) currentItem.getOrDefault("sleepAddOn", 0);
+            int hungerAddOn = (int) currentItem.getOrDefault("hungerAddOn", 0);
+            int happyAddOn = (int) currentItem.getOrDefault("happyAddOn", 0);
+
+            // Create a temporary Item object
+            Item item = new Item(itemName, healthAddOn, sleepAddOn, hungerAddOn, happyAddOn);
+
+            // Check if the item already exists in the inventory
+            if (inventory.getItems().containsKey(item)) {
+                inventory.addItem(item, 1); // Increment the quantity
+            } else {
+                inventory.addItem(item, 1); // Add as a new item
+            }
+
+            System.out.println("Bought: " + itemName);
+            System.out.println("Inventory: " + inventory);
         } else {
             System.out.println("Not enough balance to buy " + currentItem.get("name"));
         }
     }
 
     @FXML
-    void sellItem(MouseEvent event) {
+    public void sellItem(MouseEvent event) {
         Map<String, Object> currentItem = storeItems.get(currentIndex);
         int sellPrice = (int) currentItem.get("sellPrice");
 
-        // Update player's balance
-        player.setBalance(player.getBalance() + sellPrice);
-        storeBalanceLabel.setText(String.valueOf(this.player.getBalance()));
-        System.out.println("Sold: " + currentItem.get("name"));
+        String itemName = (String) currentItem.get("name");
+        int healthAddOn = (int) currentItem.getOrDefault("healthAddOn", 0);
+        int sleepAddOn = (int) currentItem.getOrDefault("sleepAddOn", 0);
+        int hungerAddOn = (int) currentItem.getOrDefault("hungerAddOn", 0);
+        int happyAddOn = (int) currentItem.getOrDefault("happyAddOn", 0);
+
+        // Create a temporary Item object
+        Item item = new Item(itemName, healthAddOn, sleepAddOn, hungerAddOn, happyAddOn);
+
+        // Check if the item exists in the inventory
+        if (inventory.getItems().containsKey(item) && inventory.getItems().get(item) > 0) {
+            inventory.removeItem(item, 1); // Decrement the quantity
+            player.setBalance(player.getBalance() + sellPrice);
+            storeBalanceLabel.setText("Balance: $" + this.player.getBalance());
+
+            System.out.println("Sold: " + itemName);
+            System.out.println("Inventory: " + inventory);
+        } else {
+            System.out.println("No " + itemName + " left to sell.");
+        }
     }
+
 
     @FXML
     void nextItem(MouseEvent event) {
