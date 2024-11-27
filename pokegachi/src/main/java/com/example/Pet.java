@@ -1,49 +1,56 @@
 package com.example;
 
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.TimeUnit;
+
+
 public class Pet {
   private String name;
   private String species;
   private int evolution;
-  private int experience;
   private boolean isDead;
-  private int health;
-  private int hunger;
-  private int sleepiness;
-  private int happiness;
+  private double health;
+  private double hunger;
+  private double sleepiness;
+  private double happiness;
   private boolean resting;
+  private ScheduledExecutorService gameTickExecutor;
 
   // Static instance
   private static Pet instance;
 
   // Private constructor
-  private Pet(String name, String species, int evolution, int experience, boolean isDead,
-      int health, int hunger, int sleepiness, int happiness, boolean resting) {
+  private Pet(String name, String species, int evolution, boolean isDead,
+      double health, double hunger, double sleepiness, double happiness, boolean resting) {
     this.name = name;
     this.species = species;
     this.evolution = evolution;
-    this.experience = experience;
     this.isDead = isDead;
     this.health = health;
     this.hunger = hunger;
     this.sleepiness = sleepiness;
     this.happiness = happiness;
     this.resting = resting;
+    startGameTickTimer();
   }
 
   // Static method to get the single instance
-  public static Pet getInstance(String name, String species, int evolution, int experience,
-      boolean isDead, int health, int hunger, int sleepiness, int happiness, boolean resting) {
+  public static Pet getInstance(String name, String species, int evolution,
+      boolean isDead, double health, double hunger, double sleepiness, double happiness, boolean resting) {
     if (instance == null) {
-      instance = new Pet(name, species, evolution, experience, isDead, health, hunger, sleepiness, happiness, resting);
+      instance = new Pet(name, species, evolution, isDead, health, hunger, sleepiness, happiness, resting);
     }
     return instance;
   }
+
   public static Pet getInstance() {
     if (instance == null) {
       return null;
     }
     return instance;
   }
+
   // Optionally, add a method to reset or clear the instance
   public static void resetInstance() {
     instance = null;
@@ -62,27 +69,23 @@ public class Pet {
     return evolution;
   }
 
-  public int getExperience() {
-    return experience;
-  }
-
   public boolean isDead() {
     return isDead;
   }
 
-  public int getHealth() {
+  public double getHealth() {
     return health;
   }
 
-  public int getHunger() {
+  public double getHunger() {
     return hunger;
   }
 
-  public int getSleepiness() {
+  public double getSleepiness() {
     return sleepiness;
   }
 
-  public int getHappiness() {
+  public double getHappiness() {
     return happiness;
   }
 
@@ -103,27 +106,24 @@ public class Pet {
     this.evolution = evolution;
   }
 
-  public void setExperience(int experience) {
-    this.experience = experience;
-  }
 
   public void setDead(boolean isDead) {
     this.isDead = isDead;
   }
 
-  public void setHealth(int health) {
+  public void setHealth(double health) {
     this.health = health;
   }
 
-  public void setHunger(int hunger) {
+  public void setHunger(double hunger) {
     this.hunger = hunger;
   }
 
-  public void setSleepiness(int sleepiness) {
+  public void setSleepiness(double sleepiness) {
     this.sleepiness = sleepiness;
   }
 
-  public void setHappiness(int happiness) {
+  public void setHappiness(double happiness) {
     this.happiness = happiness;
   }
 
@@ -138,7 +138,6 @@ public class Pet {
         "name=" + name + ",\n" +
         "\tspecies=" + species + ",\n" +
         "\tevolution=" + evolution + ",\n" +
-        "\texperience=" + experience + ",\n" +
         "\tisDead=" + isDead + ",\n" +
         "\thealth=" + health + ",\n" +
         "\thunger=" + hunger + ",\n" +
@@ -146,5 +145,57 @@ public class Pet {
         "\thappiness=" + happiness + ",\n" +
         "\tresting=" + resting + ",\n" +
         "},\n";
+  }
+
+  public void startGameTickTimer() {
+    gameTickExecutor = Executors.newScheduledThreadPool(1);
+    gameTickExecutor.scheduleAtFixedRate(() -> {
+      try {
+        updateAttributes();
+      } catch (Exception e) {
+        e.printStackTrace();
+      }
+    }, 0, 1, TimeUnit.SECONDS); // Run every 1 minute
+  }
+  private void stopGameTickTimer() {
+    if (gameTickExecutor != null && !gameTickExecutor.isShutdown()) {
+        gameTickExecutor.shutdown(); // Initiates an orderly shutdown
+    }
+}
+
+  // Logic to update pet's attributes
+  private void updateAttributes() {
+    if (isDead)
+      return;
+
+    // Decrease hunger, sleepiness, and happiness over time
+    if(hunger > 0 && sleepiness > 0 && happiness > 0){
+      hunger -= 0.03; // Increases hunger (caps at 100)
+      happiness -= 0.03; // Decreases happiness (minimum 0)
+    }
+    if(resting == true && sleepiness < 100){
+      sleepiness += .07; 
+    } 
+    else if(resting == false && sleepiness > 0){
+      sleepiness -= .33;
+    }
+    //if their hunger and happiness is 0, decrease over time
+    if(hunger <= 0 && sleepiness <= 0 && happiness <= 0){
+      health -= 0.05; // Increases hunger (caps at 100)
+    }
+
+    // Check if pet needs rest or food
+    if (hunger >= 100 || sleepiness >= 100) {
+      health = Math.max(0, health - 10); // Decrease health if too hungry or tired
+    }
+
+    // Check if pet is dead
+    if (health <= 0) {
+      isDead = true;
+      System.out.println(name + " has died!");
+    }
+
+    // Prdouble current status
+    System.out.println(this);
   }
 }
