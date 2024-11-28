@@ -2,24 +2,27 @@
 
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.ComboBox?>
-<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity"
-   prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/19"
-   xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.ParentSettingsController">
+<VBox alignment="CENTER" spacing="50.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.ParentSettingsController">
    <children>
-      <Text layoutX="83.0" layoutY="132.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Time Mode" />
-      <Text layoutX="245.0" layoutY="62.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Settings">
+      <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Settings">
          <font>
             <Font size="32.0" />
          </font>
       </Text>
-      <Button layoutX="273.0" layoutY="314.0" mnemonicParsing="false" onAction="#switchToParentMain"
-         text="Back" />
-      <ComboBox fx:id="startTimeComboBox" layoutX="188.0" layoutY="114.0" prefWidth="150.0" />
-      <ComboBox fx:id="endTimeComboBox" layoutX="394.0" layoutY="114.0" prefWidth="150.0" />
-      <Button layoutX="250.0" layoutY="250.0" text="Save Time" onAction="#saveTimeSettings" />
+      <HBox alignment="CENTER" spacing="50.0">
+         <children>
+            <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Time Mode" />
+            <ComboBox fx:id="startTimeComboBox" prefWidth="150.0" />
+            <ComboBox fx:id="endTimeComboBox" prefWidth="150.0" />
+         </children>
+      </HBox>
+      <Button fx:id="saveTimeButton" alignment="CENTER" contentDisplay="CENTER" onAction="#saveTimeSettings" text="Save Time" />
+      <Button fx:id="revivePetButton" alignment="CENTER" contentDisplay="CENTER" onAction="#revivePet" text="Revive Pet" />
+      <Button fx:id="backButton" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#switchToParentMain" text="Back" />
    </children>
-</AnchorPane>
+</VBox>

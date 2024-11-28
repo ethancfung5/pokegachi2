@@ -10,17 +10,22 @@ import java.net.URL;
 import java.util.ResourceBundle;
 import java.nio.file.Path;
 import javafx.scene.text.Text;
+import javafx.stage.FileChooser;
+import javafx.stage.Stage;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.ComboBox;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.event.Event;
 
 import java.time.LocalTime; // import the LocalTime class
 
 public class ParentSettingsController implements Initializable {
 
   private static boolean jsonRead = false;
+
+  Pet pet;
 
   private static int totalSessions;
   private static int totalTime;
@@ -43,8 +48,16 @@ public class ParentSettingsController implements Initializable {
   @FXML
   private ComboBox<String> endTimeComboBox; // ComboBox for end time
 
+  // Variable to store the parsed JSON data
+  private JSONObject savedGameData;
+
+  private File selectedFile;
+
+  private SaveFileManager saveFileManager;
+
   @Override
   public void initialize(URL url, ResourceBundle resources) {
+
     LocalTime myObj = LocalTime.now();
     System.out.println(myObj);
 
@@ -98,6 +111,70 @@ public class ParentSettingsController implements Initializable {
   }
 
   @FXML
+  private void revivePet() throws IOException {
+    if (pet == null) {
+      openFileChooser();
+      pet = Pet.getInstance();
+    }
+    System.out.println(pet);
+    boolean isPetDead = pet.isDead();
+
+    if (isPetDead == true) {
+      pet.setDead(false);
+      pet.setHappiness(100);
+      pet.setHealth(100);
+      pet.setHunger(100);
+      pet.setSleepiness(100);
+      pet.setResting(true);
+    }
+
+    System.out.println(saveFileManager.getPlayer().getPet());
+    saveFileManager.writeSaveFile();
+
+  }
+
+  private void openFileChooser() {
+    try {
+      FileChooser fileChooser = new FileChooser();
+      fileChooser.setTitle("Open Game File");
+
+      fileChooser.setInitialDirectory(new File(System.getProperty("user.home")));
+      fileChooser.getExtensionFilters().add(
+          new FileChooser.ExtensionFilter("JSON Files", "*.json"));
+      selectedFile = fileChooser.showOpenDialog(new Stage());
+      if (selectedFile != null) {
+        processFile(selectedFile);
+      }
+    } catch (IOException e) {
+      System.err.println("Error during file selection: " + e.getMessage());
+    }
+  }
+
+  private void processFile(File file) throws IOException {
+    if (file.getName().endsWith(".json")) {
+      try {
+        // Read file content
+        String fileContent = Files.readString(file.toPath());
+        System.out.println("File content read: " + fileContent);
+
+        // Parse JSON content using org.json.JSONObject
+        savedGameData = new JSONObject(fileContent);
+
+        // Feedback to the user
+        System.out.println("JSON parsed successfully. Saved data: " + savedGameData.toString(2));
+      } catch (IOException e) {
+        System.err.println("Error reading file: " + e.getMessage());
+      } catch (org.json.JSONException e) {
+        System.err.println("Error parsing JSON: " + e.getMessage());
+      }
+      saveFileManager = new SaveFileManager();
+      saveFileManager.loadSaveFile(file);
+    } else {
+      System.out.println("Invalid file type. Only .json files are allowed.");
+    }
+  }
+
+  @FXML
   private void readParentalControls() throws IOException {
     try {
       // Read file content
@@ -106,7 +183,6 @@ public class ParentSettingsController implements Initializable {
       // System.out.println("Directory of ./ is: " + url.getPath());
       // File file = new File(url.getPath());
       // String fileContent = Files.readString(file.toPath());
-
       String relativePath = "src/main/resources/com/example/parentControls.json";
       Path resourcePath = Path.of(relativePath).toAbsolutePath();
       File file = resourcePath.toFile();
