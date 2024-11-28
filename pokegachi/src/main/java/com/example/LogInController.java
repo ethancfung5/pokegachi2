@@ -13,6 +13,7 @@ import java.net.URL;
 import java.util.ResourceBundle;
 import java.nio.file.Path;
 
+import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.text.Text;
 
@@ -44,6 +45,9 @@ public class LogInController implements Initializable {
     @FXML
     private TextField parentPassword;
 
+    @FXML
+    private Label errorMessageLabel;
+
     @Override
     public void initialize(URL url, ResourceBundle resources) {
         // try {
@@ -62,17 +66,26 @@ public class LogInController implements Initializable {
         // }
     }
 
+    public void initialize() {
+        errorMessageLabel.setVisible(false);
+    }
+
     @FXML
     private void logIn() throws IOException {
         try {
             String hashPassword = hashPassword("thomas");
             String password = parentPassword.getText();
-            System.out.println(password);
+            // System.out.println(password);
             if (password != null) {
                 boolean isPasswordValid = LogInController.verifyPassword(password, hashPassword);
                 System.out.println("Password valid: " + isPasswordValid);
+                errorMessageLabel.setVisible(false);
                 if (isPasswordValid) {
                     Transistions.switchToParentalControls();
+                } else {
+                    errorMessageLabel.setText("Wrong password");
+                    errorMessageLabel.setVisible(true); // Make the label visible
+                    errorMessageLabel.setStyle("-fx-text-fill: red;"); // Set red color
                 }
             }
         } catch (IOException e) {

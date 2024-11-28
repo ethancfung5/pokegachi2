@@ -27,6 +27,9 @@ public class PrimaryController {
     private Button closeButton;
 
     @FXML
+    private Button parentalControlButton;
+
+    @FXML
     private VBox mainVBox; // The main container for all UI elements
 
     @FXML
@@ -45,6 +48,9 @@ public class PrimaryController {
     public void initialize() {
         readParentalControls();
         updateUIBasedOnCondition();
+        // Keep Parental Controls and Exit enabled
+        parentalControlButton.setDisable(false);
+        closeButton.setDisable(false);
     }
 
     private void readParentalControls() {
@@ -80,18 +86,35 @@ public class PrimaryController {
      */
     private void updateUIBasedOnCondition() {
         canPlay = LocalTime.now().isAfter(start) && LocalTime.now().isBefore(end);
+
         if (!canPlay) {
-            // Disable all elements in the main UI
-            mainVBox.setDisable(true);
+            // Disable all elements in the main UI except the Parental Controls button
+            for (var node : mainVBox.getChildren()) {
+                if (node instanceof Button) {
+                    Button button = (Button) node;
+                    button.setDisable(!button.equals(closeButton) && !button.equals(parentalControlButton));
+                }
+            }
 
             // Show the overlay message
+            mainVBox.setVisible(false);
+            mainVBox.setDisable(true);
             overlayVBox.setVisible(true);
+            overlayVBox.setDisable(false);
         } else {
             // Enable all elements
-            mainVBox.setDisable(false);
+            for (var node : mainVBox.getChildren()) {
+                if (node instanceof Button) {
+                    Button button = (Button) node;
+                    button.setDisable(false); // Enable all buttons
+                }
+            }
 
             // Hide the overlay message
+            mainVBox.setVisible(true);
+            mainVBox.setDisable(false);
             overlayVBox.setVisible(false);
+            overlayVBox.setDisable(true);
         }
     }
 

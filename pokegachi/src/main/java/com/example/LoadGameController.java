@@ -12,6 +12,7 @@ import javafx.stage.Stage;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.DragEvent;
@@ -42,6 +43,9 @@ public class LoadGameController extends Application {
   @FXML
   private Button cancelButton;
 
+  @FXML
+  private Label errorMessageLabel;
+
   // Variable to store the parsed JSON data
   private JSONObject savedGameData;
 
@@ -67,6 +71,8 @@ public class LoadGameController extends Application {
       cancelButton.setOnAction(event -> handleCancelButtonAction(event));
       chooseFileButton.setOnAction(event -> handleChooseFileButtonAction(event));
       dropRegion.setOnMouseClicked(event -> handleHBoxClick(event));
+
+      errorMessageLabel.setVisible(false);
     } catch (Exception e) {
       System.err.println("Error during initialization: " + e.getMessage());
     }
@@ -186,9 +192,14 @@ public class LoadGameController extends Application {
   private void handleOkayButtonAction(ActionEvent event) {
     try {
       if (hasSavedGameData()) {
+        errorMessageLabel.setVisible(false);
         Transistions.switchToMain(); // Proceed to the main game if a valid save file is loaded
       } else {
-        System.out.println("No save file selected. Please choose a file before proceeding.");
+        errorMessageLabel.setText("No save file selected. Please choose a file before proceeding");
+        errorMessageLabel.setVisible(true); // Make the label visible
+        errorMessageLabel.setStyle("-fx-text-fill: red;"); // Set red color
+        // System.out.println("No save file selected. Please choose a file before
+        // proceeding.");
       }
     } catch (IOException e) {
       System.err.println("Error navigating to the main game: " + e.getMessage());
