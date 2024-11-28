@@ -110,7 +110,7 @@ public class StoreController {
 
         if (player.getBalance() >= buyPrice) {
             player.setBalance(player.getBalance() - buyPrice);
-            storeBalanceLabel.setText("Balance: $" + this.player.getBalance());
+            storeBalanceLabel.setText(String.valueOf(this.player.getBalance()));
 
             String itemName = (String) currentItem.get("name");
             int healthAddOn = (int) currentItem.getOrDefault("healthAddOn", 0);
