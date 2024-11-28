@@ -65,8 +65,6 @@ public class MainGameController implements Initializable  {
 
     public void gameLoop() {
         Image image = null;
-        System.out.println("FFWJAOFJAM");
-        System.out.println(!pet.isResting() && pet.getHunger() < 50);
         if(!pet.isResting() && pet.getHappiness() == 0) {
             image = new Image(getClass().getResourceAsStream("sprites/"+pet.getSpecies().toLowerCase()+pet.getEvolution()+"_angry"+".gif"));
         } else if (!pet.isResting() && pet.getHunger() < 50) {
@@ -116,6 +114,7 @@ public class MainGameController implements Initializable  {
                 Image image = new Image(getClass().getResourceAsStream("sprites/"+pet.getSpecies().toLowerCase()+pet.getEvolution()+"_sleep.gif"));
                 Character.setImage(image);
             } else {
+                timeline.play();
                 start_stop.setText("Pause");
                 Image image = new Image(getClass().getResourceAsStream("sprites/"+pet.getSpecies().toLowerCase()+pet.getEvolution()+".gif"));
                 Character.setImage(image);
@@ -196,8 +195,14 @@ public class MainGameController implements Initializable  {
         happiness.setProgress((double)pet.getHappiness() / 100);
     }
     public void startBreak() {
+        //incrementing the players balance
+        Player.getInstance().setBalance(Player.getInstance().getBalance() + 10);
+        balance.setText("$"+String.valueOf(Player.getInstance().getBalance()));
+
+
         pomodoroTimer.setTime(300);
         updateTime();
+        startStop();
         ObservableList<PieChart.Data> data = Timer.getData();
         if (data == null) return;
         
@@ -206,13 +211,14 @@ public class MainGameController implements Initializable  {
         
         data.get(0).setPieValue(firstValue);
         data.get(1).setPieValue(secondValue);
-        Timer.getStylesheets().remove("study.css");
+        Timer.getStylesheets().clear();
         Timer.getStylesheets().add(getClass().getResource("break.css").toExternalForm());
 
     }
     public void startStudy() {
         pomodoroTimer.setTime(1500);
         updateTime();
+        startStop();
         ObservableList<PieChart.Data> data = Timer.getData();
         if (data == null) return;
         
@@ -221,7 +227,7 @@ public class MainGameController implements Initializable  {
         
         data.get(0).setPieValue(firstValue);
         data.get(1).setPieValue(secondValue);
-        Timer.getStylesheets().remove("break.css");
+        Timer.getStylesheets().clear();
         Timer.getStylesheets().add(getClass().getResource("study.css").toExternalForm());
     }
     public void changeTime() {
@@ -240,8 +246,10 @@ public class MainGameController implements Initializable  {
             if (pomodoroTimer.getTime() == 0) {
                 pomodoroTimer.setBreaking(!pomodoroTimer.isBreaking());
                 if(pomodoroTimer.isBreaking()) {
+                    System.out.println("Start break");
                     startBreak();
                 } else {
+                    System.out.println("Start study");
                     startStudy();
                 }
                 timeline.stop();

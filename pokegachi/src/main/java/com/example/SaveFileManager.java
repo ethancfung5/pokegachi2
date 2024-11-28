@@ -6,6 +6,8 @@ import org.json.JSONObject;
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
+import java.util.List;
+import java.util.Map;
 
 public class SaveFileManager {
 
@@ -19,9 +21,15 @@ public class SaveFileManager {
   private String saveGameData() {
     Pet pet = Pet.getInstance();
     PomodoroTimer pomodoroTimer = PomodoroTimer.getInstance();
+    List<Map.Entry<Item, Integer>> itemsList = Inventory.getInstance().getItems()
+            .entrySet()
+            .stream()
+            .toList();
+
+
     return "{\n" +
             "    \"Player\": {\n" +
-            "       \"Balance\": 0,\n" +
+            "       \"Balance\":" + Player.getInstance().getBalance() + ",\n" +
             "        \"Pet\": {\n" +
             "            \"name\": \"" + pet.getName() + "\",\n" +
             "            \"species\": \"" + pet.getSpecies() + "\",\n" +
