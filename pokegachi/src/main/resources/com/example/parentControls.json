@@ -1,8 +1,8 @@
 {
-    "timeStart": "11:00",
-    "timeEnd": "22:00",
-    "pomodoroStudying": 25,
-    "pomodoroBreak": 5,
-    "totalTime": 10,
-    "totalSessions": 3
+  "timeEnd": "04:00",
+  "pomodoroBreak": 5,
+  "totalSessions": 3,
+  "timeStart": "01:00",
+  "pomodoroStudying": 25,
+  "totalTime": 10
 }

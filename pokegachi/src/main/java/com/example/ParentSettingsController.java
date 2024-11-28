@@ -24,8 +24,12 @@ public class ParentSettingsController implements Initializable {
 
   private static int totalSessions;
   private static int totalTime;
+
   private static String timeEnd;
   private static String timeStart;
+
+  private LocalTime start;
+  private LocalTime end;
 
   @FXML
   private Text totalStudyTime;
@@ -53,7 +57,11 @@ public class ParentSettingsController implements Initializable {
       // Populating ComboBoxes with time options
       ObservableList<String> timeOptions = FXCollections.observableArrayList(
           "00:00", "00:30", "01:00", "01:30", "02:00", "02:30", "03:00", "03:30",
-          "04:00", "04:30", "05:00", "05:30", "06:00", "06:30", "07:00", "07:30");
+          "04:00", "04:30", "05:00", "05:30", "06:00", "06:30", "07:00", "07:30",
+          "08:00", "08:30", "09:00", "09:30", "10:00", "10:30", "11:00", "11:30",
+          "12:00", "12:30", "13:00", "13:30", "14:00", "14:30", "15:00", "15:30",
+          "16:00", "16:30", "17:00", "17:30", "18:00", "18:30", "19:00", "19:30",
+          "20:00", "20:30", "21:00", "21:30", "22:00", "22:30", "23:00", "23:30");
 
       startTimeComboBox.setItems(timeOptions);
       endTimeComboBox.setItems(timeOptions);
@@ -73,6 +81,7 @@ public class ParentSettingsController implements Initializable {
       if (averageStudyTime != null) {
         averageStudyTime.setText(String.valueOf(totalTime / totalSessions));
       }
+
     } catch (IOException e) {
       System.err.println("Error reading file: " + e.getMessage());
     }
@@ -93,17 +102,24 @@ public class ParentSettingsController implements Initializable {
     try {
       // Read file content
       JSONObject savedGameData;
-      URL url = getClass().getResource("./parentControls.json");
-      System.out.println("Directory of ./ is: " + url.getPath());
-      File file = new File(url.getPath());
+      // URL url = getClass().getResource("./parentControls.json");
+      // System.out.println("Directory of ./ is: " + url.getPath());
+      // File file = new File(url.getPath());
+      // String fileContent = Files.readString(file.toPath());
+
+      String relativePath = "src/main/resources/com/example/parentControls.json";
+      Path resourcePath = Path.of(relativePath).toAbsolutePath();
+      File file = resourcePath.toFile();
       String fileContent = Files.readString(file.toPath());
+
+      System.out.println(resourcePath);
 
       // Parse JSON content using org.json.JSONObject
       savedGameData = new JSONObject(fileContent);
       totalSessions = savedGameData.getInt("totalSessions");
       totalTime = savedGameData.getInt("totalTime");
-      timeEnd = savedGameData.getString("timeEnd");
-      timeStart = savedGameData.getString("timeStart");
+      setEndTime(LocalTime.parse(savedGameData.getString("timeEnd")));
+      setStartTime(LocalTime.parse(savedGameData.getString("timeStart")));
 
       // Feedback to the user
       System.out.println("JSON parsed successfully. Saved data: " + savedGameData.toString(2));
@@ -123,8 +139,8 @@ public class ParentSettingsController implements Initializable {
     String endTime = endTimeComboBox.getValue();
 
     // Convert start and end times to LocalTime objects for comparison
-    LocalTime start = LocalTime.parse(startTime);
-    LocalTime end = LocalTime.parse(endTime);
+    setStartTime(LocalTime.parse(startTime));
+    setEndTime(LocalTime.parse(endTime));
     // Check if end time is after start time
     if (end.isBefore(start)) {
       // If end time is before start time, show an error message
@@ -136,8 +152,56 @@ public class ParentSettingsController implements Initializable {
     System.out.println("Start time: " + startTime);
     System.out.println("End time: " + endTime);
 
+    // Save the times to the JSON file
+    try {
+      writeParentalControls(startTime, endTime);
+      System.out.println("Start time and end time saved successfully.");
+    } catch (IOException e) {
+      showError("Error saving time settings: " + e.getMessage());
+    }
     // You can now use these time values or save them in your file (modify the JSON
     // file as needed)
+  }
+
+  private void writeParentalControls(String startTime, String endTime) throws IOException {
+    // Read the existing JSON file content
+    // URL url = getClass().getResource("./parentControls.json");
+    // File file = new File(url.getPath());
+
+    // // Parse existing content into JSONObject
+    // String fileContent = Files.readString(file.toPath());
+
+    String relativePath = "src/main/resources/com/example/parentControls.json";
+    Path resourcePath = Path.of(relativePath).toAbsolutePath();
+    File file = resourcePath.toFile();
+    String fileContent = Files.readString(file.toPath());
+
+    JSONObject savedGameData = new JSONObject(fileContent);
+
+    // Update the times
+    savedGameData.put("timeStart", startTime);
+    savedGameData.put("timeEnd", endTime);
+
+    // Write the updated JSON object back to the file
+    Files.writeString(file.toPath(), savedGameData.toString(2)); // Indented JSON for readability
+    System.out.println("Saving data to: " + file.getPath());
+    System.out.println(fileContent);
+  }
+
+  public void setStartTime(LocalTime newStartTime) {
+    start = newStartTime;
+  }
+
+  public LocalTime getStartTime() {
+    return start;
+  }
+
+  public void setEndTime(LocalTime newEndTime) {
+    end = newEndTime;
+  }
+
+  public LocalTime getEndTime() {
+    return end;
   }
 
   // Helper method to show an error alert
