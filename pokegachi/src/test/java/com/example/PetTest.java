@@ -302,6 +302,7 @@ public class PetTest {
       assertEquals(expectedSleepiness, actualSleepiness, "Pet sleepiness does not match the expected value");
     } catch (AssertionError e) {
       testStatus = "FAILED";
+      testStatus = "ASSERTION ERROR";
         throw e;
     } catch (Exception e) {
       testStatus = "ERROR";
