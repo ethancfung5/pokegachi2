@@ -153,7 +153,7 @@ public class StoreController {
         if (inventory.getItems().containsKey(item) && inventory.getItems().get(item) > 0) {
             inventory.removeItem(item, 1); // Decrement the quantity
             player.setBalance(player.getBalance() + sellPrice);
-            storeBalanceLabel.setText("Balance: $" + this.player.getBalance());
+            storeBalanceLabel.setText(String.valueOf(this.player.getBalance()));
 
             System.out.println("Sold: " + itemName);
             System.out.println("Inventory: " + inventory);
