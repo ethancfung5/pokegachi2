@@ -5,6 +5,12 @@ import javafx.scene.chart.PieChart;
 import javafx.fxml.Initializable;
 import java.net.URL;
 import java.util.ResourceBundle;
+import java.util.TimerTask;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.TimeUnit;
+
+
 import javafx.collections.ObservableList;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
@@ -16,7 +22,8 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.text.Text;
 import javafx.scene.control.ProgressBar;
-
+import java.util.Timer;
+import java.util.TimerTask;
 import java.io.IOException;
 
 public class MainGameController implements Initializable  {
@@ -29,11 +36,12 @@ public class MainGameController implements Initializable  {
     private ImageView Character;
     @FXML
     private Text Time;
+    @FXML
+    private Text name;
 
     private boolean resting = false;
 
-    @FXML
-    private ProgressBar experience;
+   
 
     @FXML
     private ProgressBar hunger;
@@ -50,14 +58,58 @@ public class MainGameController implements Initializable  {
     Pet pet;
 
     private Timeline timeline; // Store a reference to the timeline
-    private int seconds = 25 * 60; // 25 minutes in seconds
+    private PomodoroTimer pomodoroTimer = PomodoroTimer.getInstance();
+
+    private SaveFileManager saveFileManager = new SaveFileManager();
+
+
+    public void gameLoop() {
+        Image image = null;
+        System.out.println("FFWJAOFJAM");
+        System.out.println(!pet.isResting() && pet.getHunger() < 50);
+        if(!pet.isResting() && pet.getHappiness() == 0) {
+            image = new Image(getClass().getResourceAsStream("sprites/"+pet.getSpecies().toLowerCase()+pet.getEvolution()+"_angry"+".gif"));
+        } else if (!pet.isResting() && pet.getHunger() < 50) {
+            image = new Image(getClass().getResourceAsStream("sprites/"+pet.getSpecies().toLowerCase()+pet.getEvolution()+"_hungry"+".gif"));
+        } else if(!pet.isResting()) {
+            image = new Image(getClass().getResourceAsStream("sprites/"+pet.getSpecies().toLowerCase()+pet.getEvolution()+".gif"));
+        } else {
+            image = new Image(getClass().getResourceAsStream("sprites/"+pet.getSpecies().toLowerCase()+pet.getEvolution()+"_sleep.gif"));
+        }
+        Character.setImage(image);
+
+    }
+    public void startGameLoop()  {
+        ScheduledExecutorService executor = Executors.newScheduledThreadPool(1);
+        executor.scheduleAtFixedRate(() -> {
+            try {
+                gameLoop();
+                saveFileManager.writeSaveFile();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }, 0, 1, TimeUnit.SECONDS);
+    }
+
     public void startStop() {
-        if (timeline.getStatus() == Timeline.Status.RUNNING && seconds > 0) {
+        if (timeline.getStatus() == Timeline.Status.RUNNING && pomodoroTimer.getTime() > 0) {
+            //waking up poke
+            pet.setResting(false);
             timeline.pause();
             start_stop.setText("Start");
+            
+            //setting the image based on its state
+            if(pet.getHunger() < 50) {
+                Image image = new Image(getClass().getResourceAsStream("sprites/"+pet.getSpecies().toLowerCase()+pet.getEvolution()+"_hungry"+".gif"));
+            } else if (pet.getHappiness() == 0) {
+                Image image = new Image(getClass().getResourceAsStream("sprites/"+pet.getSpecies().toLowerCase()+pet.getEvolution()+"_angry"+".gif"));
+            }
+
             Image image = new Image(getClass().getResourceAsStream("sprites/"+pet.getSpecies().toLowerCase()+pet.getEvolution()+".gif"));
             Character.setImage(image);
-        } else if (seconds > 0) {
+        } else if (pomodoroTimer.getTime() > 0) {
+            //sleeping poke
+            pet.setResting(true);
             timeline.play();
             start_stop.setText("Pause");
             Image image = new Image(getClass().getResourceAsStream("sprites/"+pet.getSpecies().toLowerCase()+pet.getEvolution()+"_sleep.gif"));
@@ -65,8 +117,8 @@ public class MainGameController implements Initializable  {
         }
     }
     public void updateTime() {
-        int minutes = seconds / 60;
-        int secondsRemaining = seconds % 60;
+        int minutes = pomodoroTimer.getTime() / 60;
+        int secondsRemaining = pomodoroTimer.getTime() % 60;
         String timeString = String.format("%02d:%02d", minutes, secondsRemaining);
         Time.setText(timeString);
     }
@@ -81,16 +133,19 @@ public class MainGameController implements Initializable  {
     @Override
     public void initialize(URL url, ResourceBundle resources) {
         // Initialize data
+        System.out.println(pomodoroTimer.getTime());
+        updateTime();
         ObservableList<PieChart.Data> data = FXCollections.observableArrayList(
-            new PieChart.Data("First", seconds),
+            new PieChart.Data("First", pomodoroTimer.getTime()),
             new PieChart.Data("Second", 0)
         );
         //Initalize Pet Data
+       try {
         pet = Pet.getInstance();
-        experience.setProgress(pet.getExperience() / 100);
-        hunger.setProgress(pet.getHunger() / 100);
-        sleepiness.setProgress(pet.getSleepiness() / 100);
-        happiness.setProgress(pet.getHappiness() / 100);
+        name.setText(pet.getName());
+        hunger.setProgress((double)pet.getHunger() / 100);        
+        sleepiness.setProgress((double)pet.getSleepiness() / 100);
+        happiness.setProgress((double)pet.getHappiness() / 100);
         Image image = new Image(getClass().getResourceAsStream("sprites/"+pet.getSpecies().toLowerCase()+pet.getEvolution()+".gif"));
         Character.setImage(image);
 
@@ -101,11 +156,32 @@ public class MainGameController implements Initializable  {
         // Create Timeline to update the chart every second
         timeline = new Timeline(new KeyFrame(Duration.seconds(1), e -> changeTime()));
         timeline.setCycleCount(Timeline.INDEFINITE); // Run indefinitely
+        startUpdating();
+        startGameLoop();
+       } catch (Exception e) {
+        // TODO Auto-generated catch block
+       }
+
+         
     }    
+    public void startUpdating() {
+        Timer timer = new Timer();
+        timer.scheduleAtFixedRate(new TimerTask() {
+            @Override
+            public void run() {
+                updatePetData();
+            }
+        }, 0, 1000); // 30 seconds in milliseconds
+    }
+    public void updatePetData() {
+        hunger.setProgress((double)pet.getHunger() / 100);
+        sleepiness.setProgress((double)pet.getSleepiness() / 100);
+        happiness.setProgress((double)pet.getHappiness() / 100);
+    }
     public void changeTime() {
         try {
 
-            seconds--;
+            pomodoroTimer.setTime(pomodoroTimer.getTime()-1);
             updateTime();
             ObservableList<PieChart.Data> data = Timer.getData();
             if (data == null) return;
@@ -115,7 +191,7 @@ public class MainGameController implements Initializable  {
         
             data.get(0).setPieValue(firstValue);
             data.get(1).setPieValue(secondValue);
-            if (seconds == 0) {
+            if (pomodoroTimer.getTime() == 0) {
                 resting = !resting;
                 timeline.stop();
             }

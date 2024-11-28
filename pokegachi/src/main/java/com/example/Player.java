@@ -28,7 +28,7 @@ public class Player {
 
   private Pet pet;
   private Inventory inventory;
-  private Timer timer;
+  private PomodoroTimer timer;
   private Balance balance;
 
   private static Player instance;
@@ -70,12 +70,12 @@ public class Player {
   }
 
   // Getter for timer
-  public Timer getTimer() {
+  public PomodoroTimer getTimer() {
     return timer;
   }
 
   // Setter for timer
-  public void setTimer(Timer timer) {
+  public void setTimer(PomodoroTimer timer) {
     this.timer = timer;
   }
 

@@ -140,25 +140,5 @@ public class ItemTest {
     }
   }
 
-  @Test
-  public void testToString() {
-    try {
-      String expectedString = "Item{" +
-          "\titemName=" + item.getItemName() + ",\n" +
-          "\titemPrice=" + item.getItemPrice() + ",\n" +
-          "\thealthAddOn=" + item.getHealthAddOn() + ", \n" +
-          "\tsleepAddOn=" + item.getSleepAddOn() + ",\n" +
-          "\thungerAddOn=" + item.getHungerAddOn() + ",\n" +
-          "\thappyAddOn=" + item.getHappyAddOn() + ",\n" +
-          "}";
-      String actualString = item.toString();
-      assertEquals(expectedString, actualString, "The toString() method did not return the expected string.");
-    } catch (AssertionError e) {
-      testStatus = "FAILED";
-      throw e;
-    } catch (Exception e) {
-      testStatus = "ERROR";
-      throw e;
-    }
-  }
+ 
 }

@@ -9,12 +9,11 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.MainGameController">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.MainGameController">
    <children>
       <PieChart fx:id="Timer" clockwise="false" labelsVisible="false" layoutX="186.0" layoutY="48.0" legendVisible="false" prefHeight="237.0" prefWidth="262.0" />
       <ProgressBar fx:id="health" layoutX="32.0" layoutY="286.0" prefHeight="20.0" prefWidth="120.0" progress="1.0" style="-fx-accent: #ff0000;" />
       <ProgressBar fx:id="happiness" layoutX="32.0" layoutY="340.0" prefHeight="20.0" prefWidth="120.0" progress="1.0" style="-fx-accent: #FFFF99;" />
-      <ProgressBar fx:id="experience" layoutX="32.0" layoutY="258.0" prefHeight="20.0" prefWidth="120.0" progress="1.0" style="-fx-accent: #00ff00;" />
       <ProgressBar fx:id="sleepiness" layoutX="32.0" layoutY="372.0" prefHeight="20.0" prefWidth="120.0" progress="1.0" style="-fx-accent: #aaaaff;" />
       <ImageView fx:id="Character" fitHeight="87.0" fitWidth="93.0" layoutX="50.0" layoutY="160.0" pickOnBounds="true" preserveRatio="true">
          <image>
@@ -51,10 +50,6 @@
             <Image url="@statisticImages/sleepy.png" />
          </image>
       </ImageView>
-      <ImageView fitHeight="26.0" fitWidth="31.0" layoutY="257.0" pickOnBounds="true" preserveRatio="true">
-         <image>
-            <Image url="@statisticImages/xp.png" />
-         </image>
-      </ImageView>
+      <Text fx:id="name" layoutX="67.0" layoutY="281.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Text" />
    </children>
 </AnchorPane>

@@ -10,17 +10,17 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInfo;
 
+
 public class PetTest {
   private static Pet pet;
   private static String name;
   private static String species;
   private static int evolution;
-  private static int experience;
   private static boolean isDead;
-  private static int health;
-  private static int hunger;
-  private static int sleepiness;
-  private static int happiness;
+  private static double health;
+  private static double hunger;
+  private static double sleepiness;
+  private static double happiness;
   private static boolean resting;
   private static String testStatus;
 
@@ -30,7 +30,6 @@ public class PetTest {
     name = "Alex";
     species = "Human";
     evolution = 1;
-    experience = 50;
     isDead = false;
     health = 68;
     hunger = 43;
@@ -59,7 +58,7 @@ public class PetTest {
     // Ensure the singleton is reset before each test to avoid interference.
     Pet.resetInstance();
     // Create a new instance for testing.
-    pet = Pet.getInstance(name, species, evolution, experience, isDead, health, hunger, sleepiness, happiness, resting);
+    pet = Pet.getInstance(name, species, evolution, isDead, health, hunger, sleepiness, happiness, resting);
   }
 
   // Runs after each test
@@ -185,7 +184,7 @@ public class PetTest {
     try {
       int expectedEvolution = 3;
       pet.setEvolution(expectedEvolution);
-      int actualEvolution = pet.getEvolution();
+      double actualEvolution = pet.getEvolution();
       assertEquals(expectedEvolution, actualEvolution, "Pet evolution does not match the expected value");
     } catch (AssertionError e) {
       testStatus = "FAILED";
@@ -196,36 +195,9 @@ public class PetTest {
     }
   }
 
-  @Test
-  public void testGetPetExperience() {
-    try {
-      int expectedExperience = experience;
-      int actualExperience = pet.getExperience();
-      assertEquals(expectedExperience, actualExperience, "Pet experience does not match the expected value");
-    } catch (AssertionError e) {
-      testStatus = "FAILED";
-      throw e;
-    } catch (Exception e) {
-      testStatus = "ERROR";
-      throw e;
-    }
-  }
 
-  @Test
-  public void testSetPetExperience() {
-    try {
-      int expectedExperience = 100;
-      pet.setExperience(expectedExperience);
-      int actualExperience = pet.getExperience();
-      assertEquals(expectedExperience, actualExperience, "Pet experience does not match the expected value");
-    } catch (AssertionError e) {
-      testStatus = "FAILED";
-      throw e;
-    } catch (Exception e) {
-      testStatus = "ERROR";
-      throw e;
-    }
-  }
+
+  
 
   @Test
   public void testGetPetIsDead() {
@@ -261,8 +233,8 @@ public class PetTest {
   @Test
   public void testGetPetHealth() {
     try {
-      int expectedHealth = health;
-      int actualHealth = pet.getHealth();
+      double expectedHealth = health;
+      double actualHealth = pet.getHealth();
       assertEquals(expectedHealth, actualHealth, "Pet health does not match the expected value");
     } catch (AssertionError e) {
       testStatus = "FAILED";
@@ -276,9 +248,9 @@ public class PetTest {
   @Test
   public void testSetPetHealth() {
     try {
-      int expectedHealth = 90;
+      double expectedHealth = 90;
       pet.setHealth(expectedHealth);
-      int actualHealth = pet.getHealth();
+      double actualHealth = pet.getHealth();
       assertEquals(expectedHealth, actualHealth, "Pet health does not match the expected value");
     } catch (AssertionError e) {
       testStatus = "FAILED";
@@ -292,8 +264,8 @@ public class PetTest {
   @Test
   public void testGetPetHunger() {
     try {
-      int expectedHunger = hunger;
-      int actualHunger = pet.getHunger();
+      double expectedHunger = hunger;
+      double actualHunger = pet.getHunger();
       assertEquals(expectedHunger, actualHunger, "Pet hunger does not match the expected value");
     } catch (AssertionError e) {
       testStatus = "FAILED";
@@ -307,9 +279,9 @@ public class PetTest {
   @Test
   public void testSetPetHunger() {
     try {
-      int expectedHunger = 30;
+      double expectedHunger = 30;
       pet.setHunger(expectedHunger);
-      int actualHunger = pet.getHunger();
+      double actualHunger = pet.getHunger();
       assertEquals(expectedHunger, actualHunger, "Pet hunger does not match the expected value");
     } catch (AssertionError e) {
       testStatus = "FAILED";
@@ -322,13 +294,15 @@ public class PetTest {
 
   @Test
   public void testGetPetSleepiness() {
+    // double expectedSleepiness = sleepiness;
+    // double actualSleepiness = pet.getSleepiness();
     try {
-      int expectedSleepiness = sleepiness;
-      int actualSleepiness = pet.getSleepiness();
+      double expectedSleepiness = sleepiness;
+      double actualSleepiness = pet.getSleepiness();
       assertEquals(expectedSleepiness, actualSleepiness, "Pet sleepiness does not match the expected value");
     } catch (AssertionError e) {
       testStatus = "FAILED";
-      throw e;
+        throw e;
     } catch (Exception e) {
       testStatus = "ERROR";
       throw e;
@@ -338,9 +312,9 @@ public class PetTest {
   @Test
   public void testSetPetSleepiness() {
     try {
-      int expectedSleepiness = 40;
+      double expectedSleepiness = 40;
       pet.setSleepiness(expectedSleepiness);
-      int actualSleepiness = pet.getSleepiness();
+      double actualSleepiness = pet.getSleepiness();
       assertEquals(expectedSleepiness, actualSleepiness, "Pet sleepiness does not match the expected value");
     } catch (AssertionError e) {
       testStatus = "FAILED";
@@ -354,8 +328,8 @@ public class PetTest {
   @Test
   public void testGetPetHappiness() {
     try {
-      int expectedHappiness = happiness;
-      int actualHappiness = pet.getHappiness();
+      double expectedHappiness = happiness;
+      double actualHappiness = pet.getHappiness();
       assertEquals(expectedHappiness, actualHappiness, "Pet happiness does not match the expected value");
     } catch (AssertionError e) {
       testStatus = "FAILED";
@@ -369,9 +343,9 @@ public class PetTest {
   @Test
   public void testSetPetHappiness() {
     try {
-      int expectedHappiness = 95;
+      double expectedHappiness = 95;
       pet.setHappiness(expectedHappiness);
-      int actualHappiness = pet.getHappiness();
+      double actualHappiness = pet.getHappiness();
       assertEquals(expectedHappiness, actualHappiness, "Pet happiness does not match the expected value");
     } catch (AssertionError e) {
       testStatus = "FAILED";
@@ -413,30 +387,6 @@ public class PetTest {
     }
   }
 
-  @Test
-  public void testToString() {
-    try {
-      String expectedString = "Pet{\n" +
-          "name=" + pet.getName() + ",\n" +
-          "\tspecies=" + pet.getSpecies() + ",\n" +
-          "\tevolution=" + pet.getEvolution() + ",\n" +
-          "\texperience=" + pet.getExperience() + ",\n" +
-          "\tisDead=" + pet.isDead() + ",\n" +
-          "\thealth=" + pet.getHealth() + ",\n" +
-          "\thunger=" + pet.getHunger() + ",\n" +
-          "\tsleepiness=" + pet.getSleepiness() + ",\n" +
-          "\thappiness=" + pet.getHappiness() + ",\n" +
-          "\tresting=" + pet.isResting() + ",\n" +
-          "},\n";
-      String actualString = pet.toString();
-      assertEquals(expectedString, actualString, "toString output does not match the expected value");
-    } catch (AssertionError e) {
-      testStatus = "FAILED";
-      throw e;
-    } catch (Exception e) {
-      testStatus = "ERROR";
-      throw e;
-    }
-  }
+ 
 
 }

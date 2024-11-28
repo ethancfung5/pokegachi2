@@ -12,8 +12,6 @@ import javafx.scene.text.Text;
 import javafx.scene.image.ImageView;
 public class InventoryController implements Initializable {
     
-    @FXML
-    private ProgressBar experience;
 
     @FXML
     private ProgressBar hunger;
@@ -54,7 +52,6 @@ public class InventoryController implements Initializable {
     }
     
     public void updateProgressBars(){
-        experience.setProgress(pet.getExperience() / 100.0);
         hunger.setProgress(pet.getHunger() / 100.0);
         sleepiness.setProgress(pet.getSleepiness() / 100.0);
         happiness.setProgress(pet.getHappiness() / 100.0);
