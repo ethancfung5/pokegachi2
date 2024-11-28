@@ -12,8 +12,6 @@ import javafx.scene.text.Text;
 import javafx.scene.image.ImageView;
 public class InventoryController implements Initializable {
     
-    @FXML
-    private ProgressBar experience;
 
     @FXML
     private ProgressBar hunger;

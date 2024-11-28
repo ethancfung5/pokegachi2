@@ -36,11 +36,12 @@ public class MainGameController implements Initializable  {
     private ImageView Character;
     @FXML
     private Text Time;
+    @FXML
+    private Text name;
 
     private boolean resting = false;
 
-    @FXML
-    private ProgressBar experience;
+   
 
     @FXML
     private ProgressBar hunger;
@@ -141,6 +142,7 @@ public class MainGameController implements Initializable  {
         //Initalize Pet Data
        try {
         pet = Pet.getInstance();
+        name.setText(pet.getName());
         hunger.setProgress((double)pet.getHunger() / 100);        
         sleepiness.setProgress((double)pet.getSleepiness() / 100);
         happiness.setProgress((double)pet.getHappiness() / 100);
