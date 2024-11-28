@@ -32,7 +32,6 @@ public class Pet {
     this.sleepiness = sleepiness;
     this.happiness = happiness;
     this.resting = resting;
-    startGameTickTimer();
   }
 
   // Static method to get the single instance

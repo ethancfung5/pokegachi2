@@ -146,7 +146,7 @@ public class SaveFileManager {
 
       // Parse the "Timer" object
       JSONObject timerJson = playerJson.getJSONObject("Timer");
-      PomodoroTimer timer = PomodoroTimer.getInstance(timerJson.getInt("Time"));
+      PomodoroTimer timer = PomodoroTimer.getInstance(timerJson.getInt("Time"), timerJson.getBoolean("Break"));
 
       // Parse the "Balance" object
       // JSONObject balanceJson = playerJson.getJSONObject("Balance");

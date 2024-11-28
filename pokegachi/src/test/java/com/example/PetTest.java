@@ -301,7 +301,7 @@ public class PetTest {
       actualSleepiness = pet.getSleepiness();
       assertEquals(expectedSleepiness, actualSleepiness, "Pet sleepiness does not match the expected value");
     } catch (AssertionError e) {
-      testStatus = String.valueOf(expectedSleepiness) + String.valueOf(actualSleepiness);
+      testStatus = "ASSERTION ERROR";
         throw e;
     } catch (Exception e) {
       testStatus = "ERROR";
