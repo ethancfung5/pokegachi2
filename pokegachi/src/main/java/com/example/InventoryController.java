@@ -18,6 +18,7 @@ import javafx.scene.text.Text;
 import javafx.scene.image.ImageView;
 
 public class InventoryController implements Initializable {
+    
 
     @FXML
     private ProgressBar hunger;
@@ -68,8 +69,8 @@ public class InventoryController implements Initializable {
         // Populate the inventory grid
         populateInventoryGrid();
     }
-
-    public void updateProgressBars() {
+    
+    public void updateProgressBars(){
         hunger.setProgress(pet.getHunger() / 100.0);
         sleepiness.setProgress(pet.getSleepiness() / 100.0);
         happiness.setProgress(pet.getHappiness() / 100.0);

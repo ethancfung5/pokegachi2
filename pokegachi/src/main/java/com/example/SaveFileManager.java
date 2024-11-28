@@ -10,12 +10,70 @@ import java.nio.file.Files;
 public class SaveFileManager {
 
   /* */ private Player player;
+  
+  private static File saveFile;
 
   public SaveFileManager() {
 
   }
+  private String saveGameData() {
+    Pet pet = Pet.getInstance();
+    PomodoroTimer pomodoroTimer = PomodoroTimer.getInstance();
+    return "{\n" +
+            "    \"Player\": {\n" +
+            "       \"Balance\": 0,\n" +
+            "        \"Pet\": {\n" +
+            "            \"name\": \"" + pet.getName() + "\",\n" +
+            "            \"species\": \"" + pet.getSpecies() + "\",\n" +
+            "            \"Evolution\":" + pet.getEvolution() + ",\n" +
+            "            \"isDead\":" + pet.isDead() + ",\n" +
+            "            \"Health\":" + pet.getHealth() + ",\n" +
+            "            \"Hunger\":" + pet.getHunger() + ",\n" +
+            "            \"Sleepiness\":" + pet.getSleepiness() + ",\n" +
+            "            \"Happiness\":" + pet.getHappiness() + ",\n" +
+            "            \"resting\": " + pet.isResting() + "\n" +
+            "        },\n" +
+            "        \"Inventory\": {\n" +
+            // Feel free to remove all items. It will still work
+            "            \"Items\": [\n" +
+            "                {\n" +
+            "                    \"Apple\": {\n" +
+            "                        \"healthAddOn\": 5,\n" +
+            "                        \"sleepAddOn\": 0,\n" +
+            "                        \"hungerAddOn\": 10,\n" +
+            "                        \"happyAddOn\": 3,\n" +
+            "                        \"itemName\": \"Apple\",\n" +
+            "                        \"itemPrice\": 1.5\n" +
+            "                    },\n" +
+            "                    \"quantity\": 1\n" +
+            "                },\n" +
+            "                {\n" +
+            "                    \"Ball\": {\n" +
+            "                        \"healthAddOn\": 0,\n" +
+            "                        \"sleepAddOn\": 5,\n" +
+            "                        \"hungerAddOn\": 0,\n" +
+            "                        \"happyAddOn\": 7,\n" +
+            "                        \"itemName\": \"Ball\",\n" +
+            "                        \"itemPrice\": 2.0\n" +
+            "                    },\n" +
+            "                    \"quantity\": 2\n" +
+            "                }\n" +
+            "            ]\n" +
+            "        },\n" +
+            "        \"Timer\": {\n" +
+            "            \"Break\":" + pomodoroTimer.isBreaking() + ",\n" +
+            "            \"Time\":" + pomodoroTimer.getTime() + "\n" +
+            "        }\n" +
+            "    }\n" +
+            "}";
+}
+  public void writeSaveFile() throws IOException {
+    String jsonString = saveGameData();
+    Files.write(saveFile.toPath(), jsonString.getBytes());
+  }
 
   public void loadSaveFile(File file) throws IOException {
+    saveFile = file;
     // Validate that the file is a .json file
     if (!file.exists()) {
       throw new IllegalArgumentException("File does not exist: " + file.getAbsolutePath());
@@ -38,12 +96,11 @@ public class SaveFileManager {
           petJson.getString("name"),
           petJson.getString("species"),
           petJson.getInt("Evolution"),
-          petJson.getInt("Experience"),
           petJson.getBoolean("isDead"),
-          petJson.getInt("Health"),
-          petJson.getInt("Hunger"),
-          petJson.getInt("Sleepiness"),
-          petJson.getInt("Happiness"),
+          petJson.getDouble("Health"),
+          petJson.getDouble("Hunger"),
+          petJson.getDouble("Sleepiness"),
+          petJson.getDouble("Happiness"),
           petJson.getBoolean("resting"));
 
       // Parse the "Inventory" object
@@ -89,7 +146,7 @@ public class SaveFileManager {
 
       // Parse the "Timer" object
       JSONObject timerJson = playerJson.getJSONObject("Timer");
-      Timer timer = Timer.getInstance(timerJson.getInt("Time"));
+      PomodoroTimer timer = PomodoroTimer.getInstance(timerJson.getInt("Time"));
 
       // Parse the "Balance" object
       // JSONObject balanceJson = playerJson.getJSONObject("Balance");

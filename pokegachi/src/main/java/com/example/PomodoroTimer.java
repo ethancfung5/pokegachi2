@@ -1,27 +1,30 @@
 package com.example;
 
-public class Timer {
+public class PomodoroTimer {
   private int time;
-  private static Timer instance;
+  private boolean breaking;
+  private static PomodoroTimer instance;
 
   // Constructor
-  public Timer(int time) {
+  public PomodoroTimer(int time) {
     this.time = time;
+    this.breaking = false;
   }
-  public Timer() {
+  public PomodoroTimer() {
     this.time = 0;
+    this.breaking = false;
   }
 
   // Static method to get the single instance
-  public static Timer getInstance() {
+  public static PomodoroTimer getInstance() {
     if (instance == null) {
-      instance = new Timer();
+      instance = new PomodoroTimer();
     }
     return instance;
   }
-  public static Timer getInstance(int time) {
+  public static PomodoroTimer getInstance(int time) {
     if (instance == null) {
-      instance = new Timer(time);
+      instance = new PomodoroTimer(time);
     }
     return instance;
   }
@@ -31,9 +34,17 @@ public class Timer {
     return time;
   }
 
+  public boolean isBreaking() {
+    return breaking;
+  }
+
   // Setter
   public void setTime(int time) {
     this.time = time;
+  }
+
+  public void setBreaking(boolean breaking) {
+    this.breaking = breaking;
   }
 
   // toString Method
