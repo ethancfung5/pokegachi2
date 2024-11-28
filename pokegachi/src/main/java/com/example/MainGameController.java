@@ -159,6 +159,7 @@ public class MainGameController implements Initializable  {
        try {
         balance.setText("$" + String.valueOf(Player.getInstance().getBalance()));
         pet = Pet.getInstance();
+        pet.setResting(false);
         name.setText(pet.getName());
         hunger.setProgress((double)pet.getHunger() / 100);        
         sleepiness.setProgress((double)pet.getSleepiness() / 100);
