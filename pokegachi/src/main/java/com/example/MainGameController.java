@@ -57,12 +57,14 @@ public class MainGameController implements Initializable  {
     Pet pet;
 
     private Timeline timeline; // Store a reference to the timeline
-    private Timer timer;
+    private PomodoroTimer pomodoroTimer = PomodoroTimer.getInstance();
 
-    private int seconds = 25 * 60; // 25 minutes in seconds
+    private SaveFileManager saveFileManager = new SaveFileManager();
+
 
     public void gameLoop() {
         Image image = null;
+        System.out.println("FFWJAOFJAM");
         System.out.println(!pet.isResting() && pet.getHunger() < 50);
         if(!pet.isResting() && pet.getHappiness() == 0) {
             image = new Image(getClass().getResourceAsStream("sprites/"+pet.getSpecies().toLowerCase()+pet.getEvolution()+"_angry"+".gif"));
@@ -76,15 +78,20 @@ public class MainGameController implements Initializable  {
         Character.setImage(image);
 
     }
-    public void startGameLoop() {
+    public void startGameLoop()  {
         ScheduledExecutorService executor = Executors.newScheduledThreadPool(1);
         executor.scheduleAtFixedRate(() -> {
-            gameLoop();
+            try {
+                gameLoop();
+                saveFileManager.writeSaveFile();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
         }, 0, 1, TimeUnit.SECONDS);
     }
 
     public void startStop() {
-        if (timeline.getStatus() == Timeline.Status.RUNNING && seconds > 0) {
+        if (timeline.getStatus() == Timeline.Status.RUNNING && pomodoroTimer.getTime() > 0) {
             //waking up poke
             pet.setResting(false);
             timeline.pause();
@@ -99,7 +106,7 @@ public class MainGameController implements Initializable  {
 
             Image image = new Image(getClass().getResourceAsStream("sprites/"+pet.getSpecies().toLowerCase()+pet.getEvolution()+".gif"));
             Character.setImage(image);
-        } else if (seconds > 0) {
+        } else if (pomodoroTimer.getTime() > 0) {
             //sleeping poke
             pet.setResting(true);
             timeline.play();
@@ -109,8 +116,8 @@ public class MainGameController implements Initializable  {
         }
     }
     public void updateTime() {
-        int minutes = seconds / 60;
-        int secondsRemaining = seconds % 60;
+        int minutes = pomodoroTimer.getTime() / 60;
+        int secondsRemaining = pomodoroTimer.getTime() % 60;
         String timeString = String.format("%02d:%02d", minutes, secondsRemaining);
         Time.setText(timeString);
     }
@@ -125,11 +132,14 @@ public class MainGameController implements Initializable  {
     @Override
     public void initialize(URL url, ResourceBundle resources) {
         // Initialize data
+        System.out.println(pomodoroTimer.getTime());
+        updateTime();
         ObservableList<PieChart.Data> data = FXCollections.observableArrayList(
-            new PieChart.Data("First", seconds),
+            new PieChart.Data("First", pomodoroTimer.getTime()),
             new PieChart.Data("Second", 0)
         );
         //Initalize Pet Data
+       try {
         pet = Pet.getInstance();
         hunger.setProgress((double)pet.getHunger() / 100);        
         sleepiness.setProgress((double)pet.getSleepiness() / 100);
@@ -146,11 +156,14 @@ public class MainGameController implements Initializable  {
         timeline.setCycleCount(Timeline.INDEFINITE); // Run indefinitely
         startUpdating();
         startGameLoop();
+       } catch (Exception e) {
+        // TODO Auto-generated catch block
+       }
 
          
     }    
     public void startUpdating() {
-        timer = new Timer();
+        Timer timer = new Timer();
         timer.scheduleAtFixedRate(new TimerTask() {
             @Override
             public void run() {
@@ -166,7 +179,7 @@ public class MainGameController implements Initializable  {
     public void changeTime() {
         try {
 
-            seconds--;
+            pomodoroTimer.setTime(pomodoroTimer.getTime()-1);
             updateTime();
             ObservableList<PieChart.Data> data = Timer.getData();
             if (data == null) return;
@@ -176,7 +189,7 @@ public class MainGameController implements Initializable  {
         
             data.get(0).setPieValue(firstValue);
             data.get(1).setPieValue(secondValue);
-            if (seconds == 0) {
+            if (pomodoroTimer.getTime() == 0) {
                 resting = !resting;
                 timeline.stop();
             }
