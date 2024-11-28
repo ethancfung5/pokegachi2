@@ -212,9 +212,10 @@ public class MainGameController implements Initializable  {
         
         data.get(0).setPieValue(firstValue);
         data.get(1).setPieValue(secondValue);
+        
         Timer.getStylesheets().clear();
         Timer.getStylesheets().add(getClass().getResource("break.css").toExternalForm());
-
+        
     }
     public void startStudy() {
         pomodoroTimer.setTime(1500);
@@ -253,7 +254,7 @@ public class MainGameController implements Initializable  {
                     System.out.println("Start study");
                     startStudy();
                 }
-                timeline.stop();
+                startStop();
             }
             
         } catch (Exception e) {
