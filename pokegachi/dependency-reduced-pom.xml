@@ -18,10 +18,21 @@
           </execution>
         </executions>
         <configuration>
+          <filters>
+            <filter>
+              <artifact>*:*</artifact>
+              <excludes>
+                <exclude>module-info.class</exclude>
+              </excludes>
+            </filter>
+          </filters>
           <shadedArtifactAttached>true</shadedArtifactAttached>
           <transformers>
             <transformer>
               <mainClass>com.example.Main</mainClass>
+            </transformer>
+            <transformer>
+              <resource>META-INF/substrate/config/reflectionconfig.json</resource>
             </transformer>
           </transformers>
         </configuration>
