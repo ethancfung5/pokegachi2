@@ -207,12 +207,12 @@ public class MainGameController implements Initializable  {
         ObservableList<PieChart.Data> data = Timer.getData();
         if (data == null) return;
         
-        double firstValue = data.get(0).getPieValue() + 1;
-        double secondValue = data.get(1).getPieValue() - 1;
+        double firstValue = pomodoroTimer.getTime();
+        double secondValue = 0;
         
         data.get(0).setPieValue(firstValue);
         data.get(1).setPieValue(secondValue);
-        
+
         Timer.getStylesheets().clear();
         Timer.getStylesheets().add(getClass().getResource("break.css").toExternalForm());
         
@@ -224,8 +224,8 @@ public class MainGameController implements Initializable  {
         ObservableList<PieChart.Data> data = Timer.getData();
         if (data == null) return;
         
-        double firstValue = data.get(0).getPieValue() + 1;
-        double secondValue = data.get(1).getPieValue() - 1;
+        double firstValue = pomodoroTimer.getTime();
+        double secondValue = 0;
         
         data.get(0).setPieValue(firstValue);
         data.get(1).setPieValue(secondValue);
