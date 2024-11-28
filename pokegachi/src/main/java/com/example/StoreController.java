@@ -54,7 +54,6 @@ public class StoreController {
         if (!storeItems.isEmpty()) {
             updateStoreUI();
         }
-        Pet.getInstance().startGameTickTimer();
     }
 
     private void loadStoreItems() {

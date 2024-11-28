@@ -9,6 +9,7 @@ import javafx.scene.layout.VBox;
 
 import java.io.IOException;
 import java.net.URL;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.ResourceBundle;
@@ -72,7 +73,6 @@ public class InventoryController implements Initializable {
         Image image = new Image(getClass().getResourceAsStream("sprites/" + pet.getSpecies().toLowerCase() + pet.getEvolution() + ".gif"));
         Character.setImage(image);
         pet.setResting(false);
-        pet.startGameTickTimer();
 
 
         // Populate the inventory grid
@@ -129,10 +129,10 @@ public class InventoryController implements Initializable {
     
         // Create a list of inventory items and their quantities
         List<Map.Entry<Item, Integer>> itemsList = inventory.getItems()
-            .entrySet()
-            .stream()
-            .filter(entry -> entry.getValue() > 0) // Only show items with quantity > 0
-            .toList();
+        .entrySet()
+        .stream()
+        .sorted(Map.Entry.comparingByKey(Comparator.comparing(Item::toString))) // Sort lexicographically by Item's toString()
+        .toList();
     
         for (int i = 0; i < 5; i++) { // Only 5 slots
             VBox itemBox = new VBox();
@@ -185,17 +185,29 @@ public class InventoryController implements Initializable {
 
     @FXML
     private void consumeItem() {
-        System.out.println("button clicked");
+        System.out.println("Button clicked");
+
         if (selectedItem == null) {
             System.out.println("No item selected.");
             return;
         }
 
-        // Decrease the item's quantity in the inventory
+        // Check if the item is available in the inventory
         int quantity = inventory.getItems().getOrDefault(selectedItem, 0);
         if (quantity > 0) {
-            inventory.removeItem(selectedItem, 1); // Consume 1 item
+            // Apply item effects to pet stats
+            pet.setHealth(Math.min(100, pet.getHealth() + selectedItem.getHealthAddOn()));
+            pet.setHunger(Math.min(100, pet.getHunger() + selectedItem.getHungerAddOn()));
+            pet.setSleepiness(Math.min(100, pet.getSleepiness() + selectedItem.getSleepAddOn()));
+            pet.setHappiness(Math.min(100, pet.getHappiness() + selectedItem.getHappyAddOn()));
+
+            // Consume the item
+            inventory.removeItem(selectedItem, 1);
             System.out.println("Consumed 1 " + selectedItem.getItemName());
+            System.out.println("Updated stats: Health=" + pet.getHealth() +
+                            ", Hunger=" + pet.getHunger() +
+                            ", Sleepiness=" + pet.getSleepiness() +
+                            ", Happiness=" + pet.getHappiness());
         } else {
             System.out.println("No more " + selectedItem.getItemName() + " to consume.");
         }
@@ -204,9 +216,11 @@ public class InventoryController implements Initializable {
         selectedItemBox = null;
         selectedItem = null;
 
-        // Refresh inventory display
+        // Refresh inventory display and progress bars
         populateInventoryGrid();
+        updateProgressBars();
     }
+
 
     
     public void switchToStore() throws IOException {
