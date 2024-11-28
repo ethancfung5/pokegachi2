@@ -6,9 +6,9 @@ public class PomodoroTimer {
   private static PomodoroTimer instance;
 
   // Constructor
-  public PomodoroTimer(int time) {
+  public PomodoroTimer(int time, boolean breaking) {
     this.time = time;
-    this.breaking = false;
+    this.breaking = breaking;
   }
   public PomodoroTimer() {
     this.time = 0;
@@ -22,9 +22,9 @@ public class PomodoroTimer {
     }
     return instance;
   }
-  public static PomodoroTimer getInstance(int time) {
+  public static PomodoroTimer getInstance(int time, boolean breaking) {
     if (instance == null) {
-      instance = new PomodoroTimer(time);
+      instance = new PomodoroTimer(time, breaking);
     }
     return instance;
   }

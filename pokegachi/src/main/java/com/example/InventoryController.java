@@ -17,6 +17,12 @@ import javafx.geometry.Pos;
 import javafx.scene.text.Text;
 import javafx.scene.image.ImageView;
 
+import java.util.ResourceBundle;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.TimeUnit;
+
+
 public class InventoryController implements Initializable {
     
 
@@ -65,9 +71,42 @@ public class InventoryController implements Initializable {
         updateProgressBars();
         Image image = new Image(getClass().getResourceAsStream("sprites/" + pet.getSpecies().toLowerCase() + pet.getEvolution() + ".gif"));
         Character.setImage(image);
+        pet.setResting(false);
+        pet.startGameTickTimer();
+
 
         // Populate the inventory grid
         populateInventoryGrid();
+        startGameLoop();
+        
+        
+        
+        
+    }
+    public void gameLoop() {
+        Image image = null;
+        updateProgressBars();
+        if(!pet.isResting() && pet.getHappiness() == 0) {
+            image = new Image(getClass().getResourceAsStream("sprites/"+pet.getSpecies().toLowerCase()+pet.getEvolution()+"_angry"+".gif"));
+        } else if (!pet.isResting() && pet.getHunger() < 50) {
+            image = new Image(getClass().getResourceAsStream("sprites/"+pet.getSpecies().toLowerCase()+pet.getEvolution()+"_hungry"+".gif"));
+        } else if(!pet.isResting()) {
+            image = new Image(getClass().getResourceAsStream("sprites/"+pet.getSpecies().toLowerCase()+pet.getEvolution()+".gif"));
+        } 
+        Character.setImage(image);
+
+    }
+    public void startGameLoop()  {
+        ScheduledExecutorService executor = Executors.newScheduledThreadPool(1);
+        SaveFileManager saveFileManager = new SaveFileManager();
+        executor.scheduleAtFixedRate(() -> {
+            try {
+                gameLoop();
+                saveFileManager.writeSaveFile();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }, 0, 1, TimeUnit.SECONDS);
     }
     
     public void updateProgressBars(){

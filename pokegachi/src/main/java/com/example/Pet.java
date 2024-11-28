@@ -177,7 +177,7 @@ public class Pet {
       sleepiness += .07; 
     } 
     else if(resting == false && sleepiness > 0){
-      sleepiness -= .33;
+      sleepiness -= 1;//.33;
     }
     //if their hunger and happiness is 0, decrease over time
     if(hunger <= 0 && sleepiness <= 0 && happiness <= 0){

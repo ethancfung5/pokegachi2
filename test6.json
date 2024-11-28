@@ -73,6 +73,7 @@
             ]
         },
         "Timer": {
+            "Break": false,
             "Time": 0
         }
     }
