@@ -53,7 +53,7 @@ public class SaveFileManager {
     "                        \"itemName\": \"Pizza\",\n" +
     "                        \"itemPrice\": 5\n" +
     "                    },\n" +
-    "                    \"quantity\": 0\n" +
+    "                    \"quantity\":" + itemsList.get(0).getValue() + "\n" +
     "                },\n" +
     "                {\n" +
     "                    \"GoldenEgg\": {\n" +
@@ -64,7 +64,7 @@ public class SaveFileManager {
     "                        \"itemName\": \"GoldenEgg\",\n" +
     "                        \"itemPrice\": 50\n" +
     "                    },\n" +
-    "                    \"quantity\": 0\n" +
+    "                    \"quantity\":" + itemsList.get(1).getValue() + "\n" +
     "                },\n" +
     "                {\n" +
     "                    \"Ramen\": {\n" +
@@ -75,7 +75,7 @@ public class SaveFileManager {
     "                        \"itemName\": \"Ramen\",\n" +
     "                        \"itemPrice\": 5\n" +
     "                    },\n" +
-    "                    \"quantity\": 0\n" +
+    "                    \"quantity\":" + itemsList.get(2).getValue() + "\n" +
     "                },\n" +
     "                {\n" +
     "                    \"Coffee\": {\n" +
@@ -86,7 +86,7 @@ public class SaveFileManager {
     "                        \"itemName\": \"Coffee\",\n" +
     "                        \"itemPrice\": 5\n" +
     "                    },\n" +
-    "                    \"quantity\": 0\n" +
+    "                    \"quantity\":" + itemsList.get(3).getValue() + "\n" +
     "                },\n" +
     "                {\n" +
     "                    \"Ball\": {\n" +
@@ -97,7 +97,7 @@ public class SaveFileManager {
     "                        \"itemName\": \"Ball\",\n" +
     "                        \"itemPrice\": 5\n" +
     "                    },\n" +
-    "                    \"quantity\": 0\n" +
+    "                    \"quantity\":" + itemsList.get(4).getValue() + "\n" +
     "                }\n" +
     "            ]\n" +
     "        },\n" +
