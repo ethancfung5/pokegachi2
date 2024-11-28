@@ -10,63 +10,97 @@ import java.nio.file.Files;
 public class SaveFileManager {
 
   /* */ private Player player;
-  
+
   private static File saveFile;
 
   public SaveFileManager() {
 
   }
+
   private String saveGameData() {
     Pet pet = Pet.getInstance();
     PomodoroTimer pomodoroTimer = PomodoroTimer.getInstance();
     return "{\n" +
-            "    \"Player\": {\n" +
-            "       \"Balance\": 0,\n" +
-            "        \"Pet\": {\n" +
-            "            \"name\": \"" + pet.getName() + "\",\n" +
-            "            \"species\": \"" + pet.getSpecies() + "\",\n" +
-            "            \"Evolution\":" + pet.getEvolution() + ",\n" +
-            "            \"isDead\":" + pet.isDead() + ",\n" +
-            "            \"Health\":" + pet.getHealth() + ",\n" +
-            "            \"Hunger\":" + pet.getHunger() + ",\n" +
-            "            \"Sleepiness\":" + pet.getSleepiness() + ",\n" +
-            "            \"Happiness\":" + pet.getHappiness() + ",\n" +
-            "            \"resting\": " + pet.isResting() + "\n" +
-            "        },\n" +
-            "        \"Inventory\": {\n" +
-            // Feel free to remove all items. It will still work
-            "            \"Items\": [\n" +
-            "                {\n" +
-            "                    \"Apple\": {\n" +
-            "                        \"healthAddOn\": 5,\n" +
-            "                        \"sleepAddOn\": 0,\n" +
-            "                        \"hungerAddOn\": 10,\n" +
-            "                        \"happyAddOn\": 3,\n" +
-            "                        \"itemName\": \"Apple\",\n" +
-            "                        \"itemPrice\": 1.5\n" +
-            "                    },\n" +
-            "                    \"quantity\": 1\n" +
-            "                },\n" +
-            "                {\n" +
-            "                    \"Ball\": {\n" +
-            "                        \"healthAddOn\": 0,\n" +
-            "                        \"sleepAddOn\": 5,\n" +
-            "                        \"hungerAddOn\": 0,\n" +
-            "                        \"happyAddOn\": 7,\n" +
-            "                        \"itemName\": \"Ball\",\n" +
-            "                        \"itemPrice\": 2.0\n" +
-            "                    },\n" +
-            "                    \"quantity\": 2\n" +
-            "                }\n" +
-            "            ]\n" +
-            "        },\n" +
-            "        \"Timer\": {\n" +
-            "            \"Break\":" + pomodoroTimer.isBreaking() + ",\n" +
-            "            \"Time\":" + pomodoroTimer.getTime() + "\n" +
-            "        }\n" +
-            "    }\n" +
-            "}";
+    "    \"Player\": {\n" +
+    "       \"Balance\": 0,\n" +
+    "        \"Pet\": {\n" +
+    "            \"name\": \"" + pet.getName() + "\",\n" +
+    "            \"species\": \"" + pet.getSpecies() + "\",\n" +
+    "            \"Evolution\": " + pet.getEvolution() + ",\n" +
+    "            \"isDead\": " + pet.isDead() + ",\n" +
+    "            \"Health\": " + pet.getHealth() + ",\n" +
+    "            \"Hunger\": " + pet.getHunger() + ",\n" +
+    "            \"Sleepiness\": " + pet.getSleepiness() + ",\n" +
+    "            \"Happiness\": " + pet.getHappiness() + ",\n" +
+    "            \"resting\": " + pet.isResting() + "\n" +
+    "        },\n" +
+    "        \"Inventory\": {\n" +
+    "            \"Items\": [\n" +
+    "                {\n" +
+    "                    \"Pizza\": {\n" +
+    "                        \"healthAddOn\": 10,\n" +
+    "                        \"sleepAddOn\": 0,\n" +
+    "                        \"hungerAddOn\": 20,\n" +
+    "                        \"happyAddOn\": 10,\n" +
+    "                        \"itemName\": \"Pizza\",\n" +
+    "                        \"itemPrice\": 5\n" +
+    "                    },\n" +
+    "                    \"quantity\": 0\n" +
+    "                },\n" +
+    "                {\n" +
+    "                    \"GoldenEgg\": {\n" +
+    "                        \"healthAddOn\": 100,\n" +
+    "                        \"sleepAddOn\": 100,\n" +
+    "                        \"hungerAddOn\": 100,\n" +
+    "                        \"happyAddOn\": 100,\n" +
+    "                        \"itemName\": \"GoldenEgg\",\n" +
+    "                        \"itemPrice\": 50\n" +
+    "                    },\n" +
+    "                    \"quantity\": 0\n" +
+    "                },\n" +
+    "                {\n" +
+    "                    \"Ramen\": {\n" +
+    "                        \"healthAddOn\": 15,\n" +
+    "                        \"sleepAddOn\": 0,\n" +
+    "                        \"hungerAddOn\": 30,\n" +
+    "                        \"happyAddOn\": 3,\n" +
+    "                        \"itemName\": \"Ramen\",\n" +
+    "                        \"itemPrice\": 5\n" +
+    "                    },\n" +
+    "                    \"quantity\": 0\n" +
+    "                },\n" +
+    "                {\n" +
+    "                    \"Coffee\": {\n" +
+    "                        \"healthAddOn\": 5,\n" +
+    "                        \"sleepAddOn\": 20,\n" +
+    "                        \"hungerAddOn\": 10,\n" +
+    "                        \"happyAddOn\": 3,\n" +
+    "                        \"itemName\": \"Coffee\",\n" +
+    "                        \"itemPrice\": 5\n" +
+    "                    },\n" +
+    "                    \"quantity\": 0\n" +
+    "                },\n" +
+    "                {\n" +
+    "                    \"Ball\": {\n" +
+    "                        \"healthAddOn\": 0,\n" +
+    "                        \"sleepAddOn\": 0,\n" +
+    "                        \"hungerAddOn\": 0,\n" +
+    "                        \"happyAddOn\": 25,\n" +
+    "                        \"itemName\": \"Ball\",\n" +
+    "                        \"itemPrice\": 5\n" +
+    "                    },\n" +
+    "                    \"quantity\": 0\n" +
+    "                }\n" +
+    "            ]\n" +
+    "        },\n" +
+    "        \"Timer\": {\n" +
+    "            \"Break\": " + pomodoroTimer.isBreaking() + ",\n" +
+    "            \"Time\": " + pomodoroTimer.getTime() + "\n" +
+    "        }\n" +
+    "    }\n" +
+    "}";
 }
+
   public void writeSaveFile() throws IOException {
     String jsonString = saveGameData();
     Files.write(saveFile.toPath(), jsonString.getBytes());

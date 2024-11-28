@@ -167,35 +167,67 @@ public class NewGameController extends Application {
                 "            \"resting\": false\n" +
                 "        },\n" +
                 "        \"Inventory\": {\n" +
-                // Feel free to remove all items. It will still work
                 "            \"Items\": [\n" +
                 "                {\n" +
-                "                    \"Apple\": {\n" +
-                "                        \"healthAddOn\": 5,\n" +
+                "                    \"Pizza\": {\n" +
+                "                        \"healthAddOn\": 10,\n" +
                 "                        \"sleepAddOn\": 0,\n" +
+                "                        \"hungerAddOn\": 20,\n" +
+                "                        \"happyAddOn\": 10,\n" +
+                "                        \"itemName\": \"Pizza\",\n" +
+                "                        \"itemPrice\": 5\n" +
+                "                    },\n" +
+                "                    \"quantity\": 0\n" +
+                "                },\n" +
+                "                {\n" +
+                "                    \"GoldenEgg\": {\n" +
+                "                        \"healthAddOn\": 100,\n" +
+                "                        \"sleepAddOn\": 100,\n" +
+                "                        \"hungerAddOn\": 100,\n" +
+                "                        \"happyAddOn\": 100,\n" +
+                "                        \"itemName\": \"GoldenEgg\",\n" +
+                "                        \"itemPrice\": 50\n" +
+                "                    },\n" +
+                "                    \"quantity\": 0\n" +
+                "                },\n" +
+                "                {\n" +
+                "                    \"Ramen\": {\n" +
+                "                        \"healthAddOn\": 15,\n" +
+                "                        \"sleepAddOn\": 0,\n" +
+                "                        \"hungerAddOn\": 30,\n" +
+                "                        \"happyAddOn\": 3,\n" +
+                "                        \"itemName\": \"Ramen\",\n" +
+                "                        \"itemPrice\": 5\n" +
+                "                    },\n" +
+                "                    \"quantity\": 0\n" +
+                "                },\n" +
+                "                {\n" +
+                "                    \"Coffee\": {\n" +
+                "                        \"healthAddOn\": 5,\n" +
+                "                        \"sleepAddOn\": 20,\n" +
                 "                        \"hungerAddOn\": 10,\n" +
                 "                        \"happyAddOn\": 3,\n" +
-                "                        \"itemName\": \"Apple\",\n" +
-                "                        \"itemPrice\": 1.5\n" +
+                "                        \"itemName\": \"Coffee\",\n" +
+                "                        \"itemPrice\": 5\n" +
                 "                    },\n" +
-                "                    \"quantity\": 1\n" +
+                "                    \"quantity\": 0\n" +
                 "                },\n" +
                 "                {\n" +
                 "                    \"Ball\": {\n" +
                 "                        \"healthAddOn\": 0,\n" +
-                "                        \"sleepAddOn\": 5,\n" +
+                "                        \"sleepAddOn\": 0,\n" +
                 "                        \"hungerAddOn\": 0,\n" +
-                "                        \"happyAddOn\": 7,\n" +
+                "                        \"happyAddOn\": 25,\n" +
                 "                        \"itemName\": \"Ball\",\n" +
-                "                        \"itemPrice\": 2.0\n" +
+                "                        \"itemPrice\": 5\n" +
                 "                    },\n" +
-                "                    \"quantity\": 2\n" +
+                "                    \"quantity\": 0\n" +
                 "                }\n" +
                 "            ]\n" +
                 "        },\n" +
                 "        \"Timer\": {\n" +
                 "            \"Break\": false,\n" +
-                "            \"Time\": 1500\n" +
+                "            \"Time\": 1500 \n" +
                 "        }\n" +
                 "    }\n" +
                 "}";
