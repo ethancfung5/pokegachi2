@@ -1,5 +1,9 @@
 package com.example;
 
+import java.time.LocalTime; // import the LocalTime class
+
+import org.json.JSONObject;
+
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -8,21 +12,97 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
 import javafx.stage.Stage;
+import javafx.scene.control.Label;
+import javafx.scene.layout.StackPane;
+import javafx.scene.layout.VBox;
 
+import java.io.File;
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 
 public class PrimaryController {
 
     @FXML
     private Button closeButton;
 
+    @FXML
+    private VBox mainVBox; // The main container for all UI elements
+
+    @FXML
+    private StackPane rootPane; // Root container (must be added to FXML)
+
+    @FXML
+    private VBox overlayVBox; // The overlay VBox (must be added to FXML)
+
+    // Example condition
+    private boolean canPlay = true; // Set this based on your logic
+
+    private LocalTime start;
+    private LocalTime end;
+
+    @FXML
+    public void initialize() {
+        readParentalControls();
+        updateUIBasedOnCondition();
+    }
+
+    private void readParentalControls() {
+        try {
+            // Read file content
+            JSONObject savedGameData;
+
+            String relativePath = "src/main/resources/com/example/parentControls.json";
+            Path resourcePath = Path.of(relativePath).toAbsolutePath();
+            File file = resourcePath.toFile();
+            String fileContent = Files.readString(file.toPath());
+
+            System.out.println(resourcePath);
+
+            // Parse JSON content using org.json.JSONObject
+            savedGameData = new JSONObject(fileContent);
+            end = LocalTime.parse(savedGameData.getString("timeEnd"));
+            start = LocalTime.parse(savedGameData.getString("timeStart"));
+
+            // Feedback to the user
+            System.out.println("JSON parsed successfully. Saved data: " + savedGameData.toString(2));
+        } catch (IOException e) {
+            System.err.println("Error reading file: " + e.getMessage());
+        } catch (org.json.JSONException e) {
+            System.err.println("Error parsing JSON: " + e.getMessage());
+        } catch (Error e) {
+            System.err.println("Error: " + e.getMessage());
+        }
+    }
+
+    /**
+     * Update the UI based on the condition.
+     */
+    private void updateUIBasedOnCondition() {
+        canPlay = LocalTime.now().isAfter(start) && LocalTime.now().isBefore(end);
+        if (!canPlay) {
+            // Disable all elements in the main UI
+            mainVBox.setDisable(true);
+
+            // Show the overlay message
+            overlayVBox.setVisible(true);
+        } else {
+            // Enable all elements
+            mainVBox.setDisable(false);
+
+            // Hide the overlay message
+            overlayVBox.setVisible(false);
+        }
+    }
+
     /**
      * Switch to the "New Game" screen.
      */
     @FXML
     private void switchToNewGame() throws IOException {
-       Transistions.switchToNewGame();
+        Transistions.switchToNewGame();
     }
+
     @FXML
     private void switchToSettings() throws IOException {
         Transistions.switchToSettings();
@@ -41,7 +121,7 @@ public class PrimaryController {
      */
     @FXML
     private void switchToMain() throws IOException {
-       Transistions.switchToMain();
+        Transistions.switchToMain();
     }
 
     /**
@@ -60,7 +140,7 @@ public class PrimaryController {
         Transistions.switchToParentalControls();
     }
 
-        /**
+    /**
      * Switch to the "Parental Controls Screen" screen.
      */
     @FXML
@@ -73,23 +153,26 @@ public class PrimaryController {
      * 
      * @param fxmlPath The path to the FXML file to load.
      */
-    /*private void switchScene(String fxmlPath) {
-        try {
-            // Load the new scene
-            FXMLLoader loader = new FXMLLoader(getClass().getResource(fxmlPath));
-            Parent root = loader.load();
-
-            // Get the current stage and set the new scene
-            Stage stage = (Stage) closeButton.getScene().getWindow();
-            Scene scene = new Scene(root);
-            stage.setScene(scene);
-            stage.show();
-
-            System.out.println("Navigating to " + fxmlPath);
-        } catch (IOException e) {
-            showErrorAlert("Error Switching Scene", "Failed to load the scene: " + fxmlPath);
-        }
-    }*/
+    /*
+     * private void switchScene(String fxmlPath) {
+     * try {
+     * // Load the new scene
+     * FXMLLoader loader = new FXMLLoader(getClass().getResource(fxmlPath));
+     * Parent root = loader.load();
+     * 
+     * // Get the current stage and set the new scene
+     * Stage stage = (Stage) closeButton.getScene().getWindow();
+     * Scene scene = new Scene(root);
+     * stage.setScene(scene);
+     * stage.show();
+     * 
+     * System.out.println("Navigating to " + fxmlPath);
+     * } catch (IOException e) {
+     * showErrorAlert("Error Switching Scene", "Failed to load the scene: " +
+     * fxmlPath);
+     * }
+     * }
+     */
 
     /**
      * Confirms if the user wants to exit the application.
