@@ -294,14 +294,14 @@ public class PetTest {
 
   @Test
   public void testGetPetSleepiness() {
-    double expectedSleepiness = sleepiness;
-    double actualSleepiness = pet.getSleepiness();
+    // double expectedSleepiness = sleepiness;
+    // double actualSleepiness = pet.getSleepiness();
     try {
-      expectedSleepiness = sleepiness;
-      actualSleepiness = pet.getSleepiness();
+      double expectedSleepiness = sleepiness;
+      double actualSleepiness = pet.getSleepiness();
       assertEquals(expectedSleepiness, actualSleepiness, "Pet sleepiness does not match the expected value");
     } catch (AssertionError e) {
-      testStatus = String.valueOf(expectedSleepiness) + String.valueOf(actualSleepiness);
+      testStatus = "FAILED";
         throw e;
     } catch (Exception e) {
       testStatus = "ERROR";
