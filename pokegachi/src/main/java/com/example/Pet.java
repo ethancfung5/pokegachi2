@@ -195,7 +195,5 @@ public class Pet {
       System.out.println(name + " has died!");
     }
 
-    // Prdouble current status
-    System.out.println(this);
   }
 }
