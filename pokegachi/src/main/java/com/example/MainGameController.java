@@ -57,6 +57,8 @@ public class MainGameController implements Initializable {
     private Text Time;
     @FXML
     private Text name;
+    @FXML
+    private Text pokeNameDied;
 
     private boolean resting = false;
 
@@ -76,6 +78,9 @@ public class MainGameController implements Initializable {
 
     @FXML
     private AnchorPane Background;
+    @FXML
+    private AnchorPane deathScreen;
+
     Pet pet;
 
     private Timeline timeline; // Store a reference to the timeline
@@ -119,7 +124,11 @@ public class MainGameController implements Initializable {
 
     public void gameLoop() {
         Image image = null;
-
+        if(pet.getHealth() <= 0) {
+            pokeNameDied.setText(pet.getName() + "has died");
+            deathScreen.setVisible(true);
+            deathScreen.setDisable(false);
+        }
         if (!pet.isResting() && pet.getHappiness() == 0) {
             image = new Image(getClass().getResourceAsStream(
                     "sprites/" + pet.getSpecies().toLowerCase() + pet.getEvolution() + "_angry" + ".gif"));

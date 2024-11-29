@@ -12,98 +12,75 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<HBox alignment="CENTER" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1"
-   fx:controller="com.example.MainGameController">
+<HBox alignment="CENTER" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.MainGameController">
    <children>
-      <AnchorPane fx:id="Background" maxHeight="-Infinity" maxWidth="-Infinity"
-         minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0">
+      <AnchorPane fx:id="Background" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0">
          <children>
-            <Button fx:id="switchToMainButton" alignment="CENTER" contentDisplay="CENTER"
-               layoutX="14.0" layoutY="18.0" mnemonicParsing="false" onAction="#switchToPrimary"
-               text="Main Menu" />
-            <PieChart fx:id="Timer" clockwise="false" labelsVisible="false" layoutX="264.0"
-               layoutY="81.0" legendVisible="false" prefHeight="237.0" prefWidth="262.0" />
-            <ProgressBar fx:id="health" layoutX="32.0" layoutY="280.0" prefHeight="26.0"
-               prefWidth="144.0" progress="1.0" style="-fx-accent: #ff0000;" />
-            <ProgressBar fx:id="happiness" layoutX="32.0" layoutY="337.0" prefHeight="23.0"
-               prefWidth="144.0" progress="1.0" style="-fx-accent: #FFFF99;" />
-            <ProgressBar fx:id="sleepiness" layoutX="32.0" layoutY="366.0" prefHeight="26.0"
-               prefWidth="144.0" progress="1.0" style="-fx-accent: #aaaaff;" />
-            <ImageView fx:id="Character" fitHeight="129.0" fitWidth="138.0" layoutX="29.0"
-               layoutY="119.0" pickOnBounds="true" preserveRatio="true">
+            <Button fx:id="switchToMainButton" alignment="CENTER" contentDisplay="CENTER" layoutX="14.0" layoutY="18.0" mnemonicParsing="false" onAction="#switchToPrimary" text="Main Menu" />
+            <PieChart fx:id="Timer" clockwise="false" labelsVisible="false" layoutX="264.0" layoutY="81.0" legendVisible="false" prefHeight="237.0" prefWidth="262.0" />
+            <ProgressBar fx:id="health" layoutX="32.0" layoutY="280.0" prefHeight="26.0" prefWidth="144.0" progress="1.0" style="-fx-accent: #ff0000;" />
+            <ProgressBar fx:id="happiness" layoutX="32.0" layoutY="337.0" prefHeight="23.0" prefWidth="144.0" progress="1.0" style="-fx-accent: #FFFF99;" />
+            <ProgressBar fx:id="sleepiness" layoutX="32.0" layoutY="366.0" prefHeight="26.0" prefWidth="144.0" progress="1.0" style="-fx-accent: #aaaaff;" />
+            <ImageView fx:id="Character" fitHeight="129.0" fitWidth="138.0" layoutX="29.0" layoutY="119.0" pickOnBounds="true" preserveRatio="true">
                <image>
                   <Image url="@sprites/chad1.gif" />
                </image>
             </ImageView>
-            <Button fx:id="start_stop" layoutX="373.0" layoutY="337.0" mnemonicParsing="false"
-               onAction="#startStop" text="Start" />
-            <Button layoutX="448.0" layoutY="14.0" mnemonicParsing="false"
-               onAction="#switchToInventory" text="Inventory" />
-            <Button layoutX="535.0" layoutY="14.0" mnemonicParsing="false" onAction="#switchToStore"
-               text="Store" />
-            <Text fx:id="Time" layoutX="361.0" layoutY="209.0" strokeType="OUTSIDE"
-               strokeWidth="0.0" text="25:00">
+            <Button fx:id="start_stop" layoutX="373.0" layoutY="337.0" mnemonicParsing="false" onAction="#startStop" text="Start" />
+            <Button layoutX="448.0" layoutY="14.0" mnemonicParsing="false" onAction="#switchToInventory" text="Inventory" />
+            <Button layoutX="535.0" layoutY="14.0" mnemonicParsing="false" onAction="#switchToStore" text="Store" />
+            <Text fx:id="Time" layoutX="361.0" layoutY="209.0" strokeType="OUTSIDE" strokeWidth="0.0" text="25:00">
                <font>
                   <Font size="26.0" />
                </font>
             </Text>
-            <Text fx:id="balance" layoutX="120.0" layoutY="36.0" strokeType="OUTSIDE"
-               strokeWidth="0.0" text="\$0" />
-            <ProgressBar fx:id="hunger" layoutX="32.0" layoutY="306.0" prefHeight="26.0"
-               prefWidth="144.0" progress="1.0" style="-fx-accent: #fe2fff;" />
-            <ImageView fitHeight="24.0" fitWidth="23.0" layoutX="3.0" layoutY="285.0"
-               pickOnBounds="true" preserveRatio="true">
+            <Text fx:id="balance" layoutX="120.0" layoutY="36.0" strokeType="OUTSIDE" strokeWidth="0.0" text="\$0" />
+            <ProgressBar fx:id="hunger" layoutX="32.0" layoutY="306.0" prefHeight="26.0" prefWidth="144.0" progress="1.0" style="-fx-accent: #fe2fff;" />
+            <ImageView fitHeight="24.0" fitWidth="23.0" layoutX="3.0" layoutY="285.0" pickOnBounds="true" preserveRatio="true">
                <image>
                   <Image url="@statisticImages/health.png" />
                </image>
             </ImageView>
-            <ImageView fitHeight="65.0" fitWidth="67.0" layoutX="-7.0" layoutY="300.0"
-               pickOnBounds="true" preserveRatio="true">
+            <ImageView fitHeight="65.0" fitWidth="67.0" layoutX="-7.0" layoutY="300.0" pickOnBounds="true" preserveRatio="true">
                <image>
                   <Image url="@statisticImages/hunger.png" />
                </image>
             </ImageView>
-            <ImageView fitHeight="26.0" fitWidth="30.0" layoutX="5.0" layoutY="337.0"
-               pickOnBounds="true" preserveRatio="true">
+            <ImageView fitHeight="26.0" fitWidth="30.0" layoutX="5.0" layoutY="337.0" pickOnBounds="true" preserveRatio="true">
                <image>
                   <Image url="@statisticImages/happiness.png" />
                </image>
             </ImageView>
-            <ImageView fitHeight="31.0" fitWidth="35.0" layoutY="362.0" pickOnBounds="true"
-               preserveRatio="true">
+            <ImageView fitHeight="31.0" fitWidth="35.0" layoutY="362.0" pickOnBounds="true" preserveRatio="true">
                <image>
                   <Image url="@statisticImages/sleepy.png" />
                </image>
             </ImageView>
-            <Text fx:id="name" layoutX="80.0" layoutY="277.0" strokeType="OUTSIDE" strokeWidth="0.0"
-               text="Text" />
+            <Text fx:id="name" layoutX="80.0" layoutY="277.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Text" />
             <HBox alignment="CENTER" layoutX="204.0" layoutY="280.0" spacing="20.0">
                <children>
                   <VBox alignment="CENTER" spacing="15.0">
                      <children>
-                        <Button fx:id="playButton" maxHeight="1.7976931348623157E308"
-                           maxWidth="1.7976931348623157E308" mnemonicParsing="false"
-                           onAction="#play" text="Play" />
-                        <Button fx:id="vetButton" maxHeight="1.7976931348623157E308"
-                           maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#vet"
-                           text="Vet" />
-                        <Button fx:id="exerciseButton" maxHeight="1.7976931348623157E308"
-                           maxWidth="1.7976931348623157E308" mnemonicParsing="false"
-                           onAction="#exercise" text="Exercise" />
+                        <Button fx:id="playButton" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#play" text="Play" />
+                        <Button fx:id="vetButton" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#vet" text="Vet" />
+                        <Button fx:id="exerciseButton" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#exercise" text="Exercise" />
                      </children>
                   </VBox>
                   <VBox alignment="CENTER" spacing="25.0">
                      <children>
-                        <Label fx:id="playCooldownLabel" alignment="CENTER" contentDisplay="CENTER"
-                           text="Label" />
-                        <Label fx:id="vetCooldownLabel" alignment="CENTER" contentDisplay="CENTER"
-                           text="Label" />
-                        <Label fx:id="exerciseCooldownLabel" alignment="CENTER"
-                           contentDisplay="CENTER" text="Label" />
+                        <Label fx:id="playCooldownLabel" alignment="CENTER" contentDisplay="CENTER" text="Label" />
+                        <Label fx:id="vetCooldownLabel" alignment="CENTER" contentDisplay="CENTER" text="Label" />
+                        <Label fx:id="exerciseCooldownLabel" alignment="CENTER" contentDisplay="CENTER" text="Label" />
                      </children>
                   </VBox>
                </children>
             </HBox>
+            <AnchorPane fx:id="deathScreen" disable="true" layoutX="4.0" opacity="0.77" prefHeight="400.0" prefWidth="600.0" style="-fx-background-color: #000;" visible="false">
+               <children>
+                  <Text fx:id="pokeNameDied" fill="WHITE" layoutX="256.0" layoutY="182.0" strokeType="OUTSIDE" strokeWidth="0.0" text="name has died" />
+                  <Button fx:id="switchToMainButton1" alignment="CENTER" contentDisplay="CENTER" layoutX="257.0" layoutY="219.0" mnemonicParsing="false" onAction="#switchToPrimary" text="Main Menu" />
+               </children>
+            </AnchorPane>
          </children>
       </AnchorPane>
    </children>

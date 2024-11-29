@@ -151,6 +151,7 @@ public class SaveFileManager {
 
       // Parse the "Pet" object
       JSONObject petJson = playerJson.getJSONObject("Pet");
+      Pet.getInstance().resetInstance();
       Pet pet = Pet.getInstance(
           petJson.getString("name"),
           petJson.getString("species"),
