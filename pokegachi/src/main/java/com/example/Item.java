@@ -64,9 +64,9 @@ public class Item {
     return Objects.equals(itemName, item.itemName);
   }
 
-  // @Override
-  // public int hashCode() {
-  // return Objects.hash(itemName);
-  // }
+  @Override
+  public int hashCode() {
+  return Objects.hash(itemName);
+  }
 
 }
