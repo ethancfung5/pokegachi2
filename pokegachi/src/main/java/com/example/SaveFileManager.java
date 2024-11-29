@@ -92,6 +92,17 @@ public class SaveFileManager {
     "                    \"quantity\":" + itemsList.get(1).getValue() + "\n" +
     "                },\n" +
     "                {\n" +
+    "                    \"WickedHat\": {\n" +
+    "                        \"healthAddOn\": 0,\n" +
+    "                        \"sleepAddOn\": 0,\n" +
+    "                        \"hungerAddOn\": 0,\n" +
+    "                        \"happyAddOn\": 0,\n" +
+    "                        \"itemName\": \"WickedHat\",\n" +
+    "                        \"itemPrice\": 5\n" +
+    "                    },\n" +
+    "                    \"quantity\":" + itemsList.get(5).getValue() + "\n" +
+    "                },\n" +
+    "                {\n" +
     "                    \"Ball\": {\n" +
     "                        \"healthAddOn\": 0,\n" +
     "                        \"sleepAddOn\": 0,\n" +

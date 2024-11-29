@@ -151,7 +151,8 @@ public class InventoryController implements Initializable {
                 "GoldenEgg", "golden_egg.gif",
                 "Ramen", "ramen-cute-ramen.gif",
                 "Coffee", "coffee.gif",
-                "Ball", "ball.gif"
+                "Ball", "ball.gif",
+                "WickedHat", "wickedhat.gif"
         );
 
         List<Map.Entry<Item, Integer>> itemsList = inventory.getItems()
@@ -161,7 +162,8 @@ public class InventoryController implements Initializable {
                 .sorted(Map.Entry.comparingByKey(Comparator.comparing(Item::getItemName)))
                 .toList();
 
-        for (int i = 0; i < 5; i++) {
+        // size of list up to 6
+        for (int i = 0; i < 6; i++) {
             VBox itemBox = new VBox();
             itemBox.setSpacing(5);
             itemBox.setAlignment(Pos.CENTER);
@@ -254,7 +256,7 @@ public class InventoryController implements Initializable {
                     
                     // Set label of pet
                     CharacterLabel.setText(pet.getName());
-                    
+
                     System.out.println("Pet evolved! Current evolution: " + pet.getEvolution());
                 } else {
                     System.out.println("Pet has already reached maximum evolution.");
