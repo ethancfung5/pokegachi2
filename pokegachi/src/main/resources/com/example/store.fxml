@@ -97,7 +97,7 @@
             </BorderPane>
             <AnchorPane prefHeight="200.0" prefWidth="200.0">
                <children>
-                  <Label fx:id="itemDescriptionLabel" layoutX="179.0" layoutY="31.0" prefHeight="61.0" prefWidth="409.0" text="You currently have ___ [item_name]s in your inventory." />
+                  <Label fx:id="itemDescriptionLabel" layoutX="179.0" layoutY="36.0" prefHeight="56.0" prefWidth="409.0" text="You currently have ___ [item_name]s in your inventory." />
                   <GridPane fx:id="inventoryGrid" layoutY="99.0">
                     <columnConstraints>
                       <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
@@ -112,6 +112,7 @@
                     </rowConstraints>
                   </GridPane>
                   <Label layoutX="59.0" layoutY="53.0" text="Inventory" />
+                  <Label fx:id="itemTypeLabel" layoutX="179.0" layoutY="36.0" prefHeight="17.0" prefWidth="382.0" text="Type: " />
                </children>
             </AnchorPane>
          </children>
