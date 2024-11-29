@@ -192,6 +192,7 @@ public class MainGameController implements Initializable {
         int minutes = pomodoroTimer.getTime() / 60;
         int secondsRemaining = pomodoroTimer.getTime() % 60;
         String timeString = String.format("%02d:%02d", minutes, secondsRemaining);
+
         Time.setText(timeString);
     }
 
@@ -249,6 +250,8 @@ public class MainGameController implements Initializable {
                 timeline.setCycleCount(Timeline.INDEFINITE); // Run indefinitely
             }
 
+            cooldownLoop();
+
             startUpdating();
             startGameLoop();
             pet.startGameTickTimer();
@@ -257,6 +260,40 @@ public class MainGameController implements Initializable {
             // TODO Auto-generated catch block
         }
 
+    }
+
+    private void cooldownLoop() {
+        // TODO Auto-generated method stub
+        // throw new UnsupportedOperationException("Unimplemented method
+        // 'cooldownLoop'");
+        ScheduledExecutorService scheduler = Executors.newSingleThreadScheduledExecutor();
+
+        // Define a task to run every second
+        Runnable tickTask = new Runnable() {
+            // private int secondsElapsed = 0; // Tracks the duration
+
+            @Override
+            public void run() {
+                int playCooldown = Math.max(pomodoroTimer.getPlayCooldown() - 1, 0);
+                int vetCooldown = Math.max(pomodoroTimer.getVetCooldown() - 1, 0);
+                int exerciseCooldown = Math.max(pomodoroTimer.getExerciseCooldown() - 1, 0);
+
+                pomodoroTimer.setPlayCooldown(playCooldown);
+                pomodoroTimer.setVetCooldown(vetCooldown);
+                pomodoroTimer.setExerciseCooldown(exerciseCooldown);
+
+                javafx.application.Platform.runLater(() -> {
+                    playButton.setDisable(playCooldown > 0);
+                    vetButton.setDisable(vetCooldown > 0);
+                    exerciseButton.setDisable(exerciseCooldown > 0);
+                });
+
+            }
+
+        };
+
+        // Schedule the task to run at a fixed rate of 1 second
+        scheduler.scheduleAtFixedRate(tickTask, 0, 1, TimeUnit.SECONDS);
     }
 
     public void stopTimeline() {
@@ -326,6 +363,7 @@ public class MainGameController implements Initializable {
         try {
             System.out.println("timer");
             pomodoroTimer.setTime(pomodoroTimer.getTime() - 1);
+
             updateTime();
             ObservableList<PieChart.Data> data = Timer.getData();
             if (data == null)
@@ -355,35 +393,54 @@ public class MainGameController implements Initializable {
 
     @FXML
     public void play() {
-        pet.setHappiness(min(pet.getHappiness() + 25, 100.0));
-        pet.setSleepiness(max(pet.getSleepiness() - 10, 0.0));
-        updatePetData();
+        if (!playButton.isDisabled()) {
+            // Reset cooldown to 300
+            pomodoroTimer.setPlayCooldown(300);
+
+            // Disable the button
+            playButton.setDisable(true);
+
+            // Perform action related to "play"
+            pet.setHappiness(Math.min(pet.getHappiness() + 25, 100.0));
+            pet.setSleepiness(Math.max(pet.getSleepiness() - 10, 0.0));
+
+            // Update UI and data
+            // updatePetData();
+        }
     }
 
     @FXML
     public void exercise() {
-        pet.setHappiness(min(pet.getHappiness() + 30, 100.0));
-        pet.setHunger(max(pet.getHunger() - 15, 0.0));
-        updatePetData();
+        if (!exerciseButton.isDisabled()) {
+            // Reset cooldown to 300
+            pomodoroTimer.setExerciseCooldown(300);
+
+            // Disable the button
+            exerciseButton.setDisable(true);
+
+            // Perform action related to "exercise"
+            pet.setHappiness(Math.min(pet.getHappiness() + 20, 100.0));
+            pet.setHealth(Math.min(pet.getHealth() + 10, 100.0));
+
+            // Update UI and data
+            // updatePetData();
+        }
     }
 
     @FXML
     public void vet() {
-        pet.setHealth(min(pet.getHealth() + 20, 100.0));
-        pet.setHappiness(min(pet.getHappiness() + 5, 100.0));
-        pet.setSleepiness(min(pet.getSleepiness() + 5, 100.0));
-        pet.setHunger(min(pet.getHunger() + 5, 100.0));
+        if (!vetButton.isDisabled()) {
+            // Reset cooldown to 300
+            pomodoroTimer.setVetCooldown(300);
 
-        updatePetData();
-    }
+            // Disable the button
+            vetButton.setDisable(true);
 
-    private double max(double a, double b) {
-        // TODO Auto-generated method stub
-        return (a > b) ? a : b;
-    }
+            // Perform action related to "visit vet"
+            pet.setHealth(Math.min(pet.getHealth() + 30, 100.0));
 
-    private double min(double a, double b) {
-        // TODO Auto-generated method stub
-        return (a < b) ? a : b;
+            // Update UI and data
+            // updatePetData();
+        }
     }
 }

@@ -116,6 +116,9 @@ public class SaveFileManager {
         "            ]\n" +
         "        },\n" +
         "        \"Timer\": {\n" +
+        "            \"playCooldown\": " + pomodoroTimer.getPlayCooldown() + ",\n" +
+        "            \"vetCooldown\": " + pomodoroTimer.getVetCooldown() + ",\n" +
+        "            \"exerciseCooldown\": " + pomodoroTimer.getExerciseCooldown() + ",\n" +
         "            \"Break\": " + pomodoroTimer.isBreaking() + ",\n" +
         "            \"Time\": " + pomodoroTimer.getTime() + "\n" +
         "        }\n" +
@@ -216,6 +219,9 @@ public class SaveFileManager {
       // Parse the "Timer" object
       JSONObject timerJson = playerJson.getJSONObject("Timer");
       PomodoroTimer timer = PomodoroTimer.getInstance(timerJson.getInt("Time"), timerJson.getBoolean("Break"));
+      timer.setPlayCooldown(timerJson.getInt("playCooldown"));
+      timer.setVetCooldown(timerJson.getInt("vetCooldown"));
+      timer.setExerciseCooldown(timerJson.getInt("exerciseCooldown"));
 
       // Parse the "Balance" object
       // JSONObject balanceJson = playerJson.getJSONObject("Balance");
