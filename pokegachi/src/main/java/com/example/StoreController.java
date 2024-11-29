@@ -173,19 +173,19 @@ public class StoreController {
 
     private void loadStoreItems() {
         // Define metadata for each item with stats
-        storeItems.add(createItem("Pizza", "A delicious slice of pizza which restores health and hunger.", 5, 3,
+        storeItems.add(createItem("Pizza", "Type: Food, About: A delicious slice of pizza which restores health and hunger.", 5, 3,
                 "pizza-slice.gif", 10, 0, 20, 0));
-        storeItems.add(createItem("GoldenEgg", "A rare golden egg which has a cool side effect.", 50, 25,
+        storeItems.add(createItem("GoldenEgg", "Type: Gift, About: A rare golden egg which has a cool side effect.", 50, 25,
                 "golden_egg.gif", 100, 100, 0, 100));
-        storeItems.add(createItem("Ramen", "A warm bowl of ramen which boosts hunger and health.", 5, 3,
+        storeItems.add(createItem("Ramen", "Type: Food, About: A warm bowl of ramen which boosts hunger and health.", 5, 3,
                 "ramen-cute-ramen.gif", 15, 0, 30, 5));
         storeItems.add(createItem("Coffee",
-                "A refreshing cup of coffee which wakes up your pet and reduces hunger and health.", 5, 3, "coffee.gif",
+                "Type: Food, About: A refreshing cup of coffee which wakes up your pet and reduces hunger and health.", 5, 3, "coffee.gif",
                 5, 20, 5, 0));
-        storeItems.add(createItem("Ball", "A ball which greatly increases your pet's happiness.", 5, 3, "ball.gif", 0,
+        storeItems.add(createItem("Ball", "Type: Gift, About: A ball which greatly increases your pet's happiness.", 5, 3, "ball.gif", 0,
                 0, 0, 25));
         storeItems.add(
-                createItem("WickedHat", "A hat found on the ground which is rumoured to make your pet look swaggy!", 5,
+                createItem("WickedHat", "Type: Gift, About: A hat found on the ground which is rumoured to make your pet look swaggy!", 5,
                         3, "wickedhat.gif", 0, 0, 0, 25));
 
         // Load images into metadata
