@@ -6,6 +6,8 @@ import org.json.JSONObject;
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
+import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 
@@ -25,6 +27,7 @@ public class SaveFileManager {
     List<Map.Entry<Item, Integer>> itemsList = Inventory.getInstance().getItems()
             .entrySet()
             .stream()
+            .sorted(Map.Entry.comparingByKey(Comparator.comparing(Item::toString))) // Sort lexicographically by Item's toString()
             .toList();
 
 
@@ -53,7 +56,7 @@ public class SaveFileManager {
     "                        \"itemName\": \"Pizza\",\n" +
     "                        \"itemPrice\": 5\n" +
     "                    },\n" +
-    "                    \"quantity\":" + itemsList.get(0).getValue() + "\n" +
+    "                    \"quantity\":" + itemsList.get(3).getValue() + "\n" +
     "                },\n" +
     "                {\n" +
     "                    \"GoldenEgg\": {\n" +
@@ -64,7 +67,7 @@ public class SaveFileManager {
     "                        \"itemName\": \"GoldenEgg\",\n" +
     "                        \"itemPrice\": 50\n" +
     "                    },\n" +
-    "                    \"quantity\":" + itemsList.get(1).getValue() + "\n" +
+    "                    \"quantity\":" + itemsList.get(2).getValue() + "\n" +
     "                },\n" +
     "                {\n" +
     "                    \"Ramen\": {\n" +
@@ -75,7 +78,7 @@ public class SaveFileManager {
     "                        \"itemName\": \"Ramen\",\n" +
     "                        \"itemPrice\": 5\n" +
     "                    },\n" +
-    "                    \"quantity\":" + itemsList.get(2).getValue() + "\n" +
+    "                    \"quantity\":" + itemsList.get(4).getValue()  + "\n" +
     "                },\n" +
     "                {\n" +
     "                    \"Coffee\": {\n" +
@@ -86,7 +89,7 @@ public class SaveFileManager {
     "                        \"itemName\": \"Coffee\",\n" +
     "                        \"itemPrice\": 5\n" +
     "                    },\n" +
-    "                    \"quantity\":" + itemsList.get(3).getValue() + "\n" +
+    "                    \"quantity\":" + itemsList.get(1).getValue() + "\n" +
     "                },\n" +
     "                {\n" +
     "                    \"Ball\": {\n" +
@@ -97,7 +100,7 @@ public class SaveFileManager {
     "                        \"itemName\": \"Ball\",\n" +
     "                        \"itemPrice\": 5\n" +
     "                    },\n" +
-    "                    \"quantity\":" + itemsList.get(4).getValue() + "\n" +
+    "                    \"quantity\":" + itemsList.get(0).getValue() + "\n" +
     "                }\n" +
     "            ]\n" +
     "        },\n" +
@@ -153,37 +156,50 @@ public class SaveFileManager {
       if (inventoryJson.has("Items")) {
         JSONArray itemsArray = inventoryJson.getJSONArray("Items");
 
-        for (int i = 0; i < itemsArray.length(); i++) {
-          JSONObject itemObject = itemsArray.getJSONObject(i);
-          // Parse the item details
+        // Create a list to hold items and their quantities
+  List<Map.Entry<Item, Integer>> itemEntries = new ArrayList<>();
 
-          JSONObject itemJson = null;
+  for (int i = 0; i < itemsArray.length(); i++) {
+      JSONObject itemObject = itemsArray.getJSONObject(i);
+      
+      // Parse the item details
+      JSONObject itemJson = null;
 
-          // Find the key that is not "quantity"
-          for (String key : itemObject.keySet()) {
-            if (!key.equals("quantity")) {
+      // Find the key that is not "quantity"
+      for (String key : itemObject.keySet()) {
+          if (!key.equals("quantity")) {
               itemJson = itemObject.getJSONObject(key);
               break;
-            }
           }
+      }
+      System.out.println(itemJson.getString("itemName"));
+      if (itemJson != null) {
+          Item item = new Item(
+              itemJson.getString("itemName"),
+              itemJson.getInt("healthAddOn"),
+              itemJson.getInt("sleepAddOn"),
+              itemJson.getInt("hungerAddOn"),
+              itemJson.getInt("happyAddOn")
+          );
 
-          if (itemJson != null) {
-            Item item = new Item(
-                itemJson.getString("itemName"),
-                itemJson.getInt("healthAddOn"),
-                itemJson.getInt("sleepAddOn"),
-                itemJson.getInt("hungerAddOn"),
-                itemJson.getInt("happyAddOn"));
+          // Retrieve the item's quantity
+          int quantity = itemObject.getInt("quantity");
 
-            // Retrieve and add the item's quantity
-            int quantity = itemObject.getInt("quantity");
+          // Add the item and its quantity to the list
+          itemEntries.add(Map.entry(item, quantity));
+      } else {
+          System.err.println("Item JSON not found in object: " + itemObject);
+      }
+  }
 
-            // Add the item and its quantity to the inventory
-            inventory.addItem(item, quantity);
-          } else {
-            System.err.println("Item JSON not found in object: " + itemObject);
-          }
-        }
+  // Sort the items lexicographically by the item's name
+  itemEntries.sort(Comparator.comparing(entry -> entry.getKey().getItemName()));
+  // Add the sorted items to the inventory
+  for (Map.Entry<Item, Integer> entry : itemEntries) {
+      System.out.println(entry.getKey());
+      System.out.println(entry.getValue());
+      inventory.addItem(entry.getKey(), entry.getValue());
+  }
       }
 
       // Parse the "Timer" object

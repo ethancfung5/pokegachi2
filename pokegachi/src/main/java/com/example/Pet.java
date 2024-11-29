@@ -148,6 +148,10 @@ public class Pet {
   }
 
   public void startGameTickTimer() {
+    if(gameTickExecutor != null) {
+      return;
+     }
+
     gameTickExecutor = Executors.newScheduledThreadPool(1);
     gameTickExecutor.scheduleAtFixedRate(() -> {
       try {
@@ -177,7 +181,7 @@ public class Pet {
       sleepiness += .07; 
     } 
     else if(resting == false && sleepiness > 0){
-      sleepiness -= 1;//.33;
+      sleepiness -= 1/300; //(1/7200)
     }
     //if their hunger and happiness is 0, decrease over time
     if(hunger <= 0 && sleepiness <= 0 && happiness <= 0){
