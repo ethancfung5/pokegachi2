@@ -20,8 +20,8 @@
                text="Main Game" />
             <Button fx:id="tutorialButton" mnemonicParsing="false" onAction="#switchToThird"
                text="Tutorial" />
-            <Button fx:id="settingButton" mnemonicParsing="false" onAction="#switchToSettings"
-               text="Settings" />
+            <!-- <Button fx:id="settingButton" mnemonicParsing="false" onAction="#switchToSettings"
+               text="Settings" /> -->
             <Button fx:id="parentalControlButton" mnemonicParsing="false" onAction="#switchToLogIn"
                text="Parental Controls" />
             <Button fx:id="closeButton" mnemonicParsing="false" onAction="#exit" text="Exit" />
