@@ -56,7 +56,7 @@ public class SaveFileManager {
     "                        \"itemName\": \"Pizza\",\n" +
     "                        \"itemPrice\": 5\n" +
     "                    },\n" +
-    "                    \"quantity\":" + itemsList.get(0).getValue() + "\n" +
+    "                    \"quantity\":" + itemsList.get(3).getValue() + "\n" +
     "                },\n" +
     "                {\n" +
     "                    \"GoldenEgg\": {\n" +
@@ -67,7 +67,7 @@ public class SaveFileManager {
     "                        \"itemName\": \"GoldenEgg\",\n" +
     "                        \"itemPrice\": 50\n" +
     "                    },\n" +
-    "                    \"quantity\":" + itemsList.get(1).getValue() + "\n" +
+    "                    \"quantity\":" + itemsList.get(2).getValue() + "\n" +
     "                },\n" +
     "                {\n" +
     "                    \"Ramen\": {\n" +
@@ -78,7 +78,7 @@ public class SaveFileManager {
     "                        \"itemName\": \"Ramen\",\n" +
     "                        \"itemPrice\": 5\n" +
     "                    },\n" +
-    "                    \"quantity\":" + itemsList.get(2).getValue() + "\n" +
+    "                    \"quantity\":" + itemsList.get(4).getValue()  + "\n" +
     "                },\n" +
     "                {\n" +
     "                    \"Coffee\": {\n" +
@@ -89,7 +89,7 @@ public class SaveFileManager {
     "                        \"itemName\": \"Coffee\",\n" +
     "                        \"itemPrice\": 5\n" +
     "                    },\n" +
-    "                    \"quantity\":" + itemsList.get(3).getValue() + "\n" +
+    "                    \"quantity\":" + itemsList.get(1).getValue() + "\n" +
     "                },\n" +
     "                {\n" +
     "                    \"Ball\": {\n" +
@@ -100,7 +100,7 @@ public class SaveFileManager {
     "                        \"itemName\": \"Ball\",\n" +
     "                        \"itemPrice\": 5\n" +
     "                    },\n" +
-    "                    \"quantity\":" + itemsList.get(4).getValue() + "\n" +
+    "                    \"quantity\":" + itemsList.get(0).getValue() + "\n" +
     "                }\n" +
     "            ]\n" +
     "        },\n" +
@@ -157,7 +157,7 @@ public class SaveFileManager {
         JSONArray itemsArray = inventoryJson.getJSONArray("Items");
 
         // Create a list to hold items and their quantities
-List<Map.Entry<Item, Integer>> itemEntries = new ArrayList<>();
+  List<Map.Entry<Item, Integer>> itemEntries = new ArrayList<>();
 
   for (int i = 0; i < itemsArray.length(); i++) {
       JSONObject itemObject = itemsArray.getJSONObject(i);
@@ -172,7 +172,7 @@ List<Map.Entry<Item, Integer>> itemEntries = new ArrayList<>();
               break;
           }
       }
-
+      System.out.println(itemJson.getString("itemName"));
       if (itemJson != null) {
           Item item = new Item(
               itemJson.getString("itemName"),
@@ -194,9 +194,10 @@ List<Map.Entry<Item, Integer>> itemEntries = new ArrayList<>();
 
   // Sort the items lexicographically by the item's name
   itemEntries.sort(Comparator.comparing(entry -> entry.getKey().getItemName()));
-
   // Add the sorted items to the inventory
   for (Map.Entry<Item, Integer> entry : itemEntries) {
+      System.out.println(entry.getKey());
+      System.out.println(entry.getValue());
       inventory.addItem(entry.getKey(), entry.getValue());
   }
       }
