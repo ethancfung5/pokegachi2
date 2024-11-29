@@ -128,7 +128,8 @@ public class StoreController {
         storeItems.add(createItem("Ramen", "A warm bowl of ramen which boosts hunger and health.", 5, 3, "ramen-cute-ramen.gif", 15, 0, 30, 5));
         storeItems.add(createItem("Coffee", "A refreshing cup of coffee which wakes up your pet and reduces hunger and health.", 5, 3, "coffee.gif", 5, 20, 5, 0));
         storeItems.add(createItem("Ball", "A ball which greatly increases your pet's happiness.", 5, 3, "ball.gif", 0, 0, 0, 25));
-    
+        storeItems.add(createItem("WickedHat", "A hat found on the ground which is rumoured to make your pet look swaggy!",5,3,"wickedhat.gif", 0,0,0,25));
+
         // Load images into metadata
         for (Map<String, Object> item : storeItems) {
             String imagePath = "src/main/resources/com/example/StoreItems/" + item.get("image");
@@ -222,7 +223,9 @@ public class StoreController {
             "GoldenEgg", "golden_egg.gif",
             "Ramen", "ramen-cute-ramen.gif",
             "Coffee", "coffee.gif",
-            "Ball", "ball.gif"
+            "Ball", "ball.gif",
+            "WickedHat", "wickedhat.gif"
+
         );
 
         List<Map.Entry<Item, Integer>> itemsList = inventory.getItems()
@@ -232,7 +235,7 @@ public class StoreController {
             .sorted(Map.Entry.comparingByKey(Comparator.comparing(Item::getItemName)))
             .toList();
 
-        for (int i = 0; i < 5; i++) { // Limit to 5 slots
+        for (int i = 0; i < 6; i++) { // Limit to 6 slots
             VBox itemBox = new VBox();
             itemBox.setSpacing(5);
             itemBox.setAlignment(Pos.CENTER);

@@ -183,7 +183,7 @@ public class NewGameController extends Application {
                 "                    \"GoldenEgg\": {\n" +
                 "                        \"healthAddOn\": 100,\n" +
                 "                        \"sleepAddOn\": 100,\n" +
-                "                        \"hungerAddOn\": 100,\n" +
+                "                        \"hungerAddOn\": 0,\n" +
                 "                        \"happyAddOn\": 100,\n" +
                 "                        \"itemName\": \"GoldenEgg\",\n" +
                 "                        \"itemPrice\": 50\n" +
@@ -208,6 +208,17 @@ public class NewGameController extends Application {
                 "                        \"hungerAddOn\": 10,\n" +
                 "                        \"happyAddOn\": 3,\n" +
                 "                        \"itemName\": \"Coffee\",\n" +
+                "                        \"itemPrice\": 5\n" +
+                "                    },\n" +
+                "                    \"quantity\": 0\n" +
+                "                },\n" +
+                "                {\n" +
+                "                    \"WickedHat\": {\n" +
+                "                        \"healthAddOn\": 0,\n" +
+                "                        \"sleepAddOn\": 00,\n" +
+                "                        \"hungerAddOn\": 0,\n" +
+                "                        \"happyAddOn\": 25,\n" +
+                "                        \"itemName\": \"Hat\",\n" +
                 "                        \"itemPrice\": 5\n" +
                 "                    },\n" +
                 "                    \"quantity\": 0\n" +
