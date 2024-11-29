@@ -19,6 +19,7 @@ import javafx.util.Duration;
 import javafx.collections.FXCollections;
 import javafx.event.ActionEvent;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.text.Text;
@@ -42,6 +43,13 @@ public class MainGameController implements Initializable {
     private Button vetButton;
     @FXML
     private Button exerciseButton;
+
+    @FXML
+    private Label playCooldownLabel;
+    @FXML
+    private Label vetCooldownLabel;
+    @FXML
+    private Label exerciseCooldownLabel;
 
     @FXML
     private ImageView Character;
@@ -286,6 +294,16 @@ public class MainGameController implements Initializable {
                     playButton.setDisable(playCooldown > 0);
                     vetButton.setDisable(vetCooldown > 0);
                     exerciseButton.setDisable(exerciseCooldown > 0);
+
+                    playCooldownLabel.setText(String.valueOf(playCooldown) + "s");
+                    playCooldownLabel.setStyle("-fx-text-fill: red; -fx-font-weight: bold;");
+
+                    vetCooldownLabel.setText(String.valueOf(vetCooldown) + "s");
+                    vetCooldownLabel.setStyle("-fx-text-fill: red; -fx-font-weight: bold;");
+
+                    exerciseCooldownLabel.setText(String.valueOf(exerciseCooldown) + "s");
+                    exerciseCooldownLabel.setStyle("-fx-text-fill: red;-fx-font-weight: bold;");
+
                 });
 
             }
