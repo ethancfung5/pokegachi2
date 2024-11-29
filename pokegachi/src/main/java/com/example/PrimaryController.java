@@ -86,7 +86,9 @@ public class PrimaryController {
      */
     private void updateUIBasedOnCondition() {
         canPlay = LocalTime.now().isAfter(start) && LocalTime.now().isBefore(end);
-
+        if (start == end){
+            canPlay = true;
+        }
         if (!canPlay) {
             // Disable all elements in the main UI except the Parental Controls button
             for (var node : mainVBox.getChildren()) {
