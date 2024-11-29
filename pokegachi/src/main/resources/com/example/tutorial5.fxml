@@ -1,12 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.TextArea?>
 <?import javafx.scene.layout.AnchorPane?>
-
 
 <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.Transistions">
    <children>
-      <Button layoutX="527.0" layoutY="187.0" mnemonicParsing="false" text="Home"  onAction="#goHome" />
-      <Button layoutX="23.0" layoutY="187.0" mnemonicParsing="false" text="Prev"  onAction="#switchToTutorialFour" />
+      <Button layoutX="527.0" layoutY="187.0" mnemonicParsing="false" onAction="#goHome" text="Home" />
+      <Button layoutX="23.0" layoutY="187.0" mnemonicParsing="false" onAction="#switchToTutorialFour" text="Prev" />
+      <TextArea editable="false" layoutX="175.0" layoutY="50.0" prefHeight="200.0" prefWidth="200.0" text="Pokegachi Study Timer goes&#10;by an honour system. &#10;&#10;You should be studying if the&#10;study timer is going for best&#10;results !&#10;&#10;Hope you have fun." />
    </children>
 </AnchorPane>

@@ -211,10 +211,10 @@ public class NewGameController extends Application {
                 "                {\n" +
                 "                    \"WickedHat\": {\n" +
                 "                        \"healthAddOn\": 0,\n" +
-                "                        \"sleepAddOn\": 00,\n" +
+                "                        \"sleepAddOn\": 0,\n" +
                 "                        \"hungerAddOn\": 0,\n" +
                 "                        \"happyAddOn\": 25,\n" +
-                "                        \"itemName\": \"Hat\",\n" +
+                "                        \"itemName\": \"WickedHat\",\n" +
                 "                        \"itemPrice\": 5\n" +
                 "                    },\n" +
                 "                    \"quantity\": 0\n" +

@@ -26,6 +26,7 @@ import javafx.scene.control.ProgressBar;
 import java.util.Timer;
 import java.util.TimerTask;
 import java.io.IOException;
+import javafx.scene.layout.AnchorPane;
 
 public class MainGameController implements Initializable {
 
@@ -45,6 +46,8 @@ public class MainGameController implements Initializable {
     private boolean resting = false;
 
     @FXML
+    private ProgressBar health;
+    @FXML
     private ProgressBar hunger;
 
     @FXML
@@ -56,12 +59,15 @@ public class MainGameController implements Initializable {
     @FXML
     private Text balance;
 
+    @FXML
+    private AnchorPane Background;
     Pet pet;
 
     private Timeline timeline; // Store a reference to the timeline
     private PomodoroTimer pomodoroTimer = PomodoroTimer.getInstance();
 
     private SaveFileManager saveFileManager = new SaveFileManager();
+
     @FXML
     private void switchToPrimary() throws IOException {
         stopTimeline();
@@ -72,18 +78,32 @@ public class MainGameController implements Initializable {
         // Get the current scene
         Scene scene = App.getScene();
         // Add an event handler for key presses
-        scene.addEventHandler(KeyEvent.KEY_PRESSED, event -> {
-            if (event.getCode() == KeyCode.ESCAPE) { // Detect Esc key press
-                try {
+        scene.setOnKeyPressed(event -> {
+            try {
+                if (event.getCode() == KeyCode.P) { // Detect Esc key press
+                    startStop();
+                } else if (event.getCode() == KeyCode.I) { // Detect Esc key press
+                    switchToInventory();
+                } else if (event.getCode() == KeyCode.S) { // Detect Esc key press
+                    switchToStore();
+                } else if (event.getCode() == KeyCode.ESCAPE) { // Detect Esc key press
+                    removeKeybinds();
                     Transistions.switchToPrimary();
-                } catch (IOException e) {
-                    e.printStackTrace();
                 }
+            } catch (Exception e) {
+                e.printStackTrace();
             }
         });
+
     }
+    private void removeKeybinds() {
+        Scene scene = App.getScene();
+        scene.setOnKeyPressed(null);
+    }
+
     public void gameLoop() {
         Image image = null;
+    
         if (!pet.isResting() && pet.getHappiness() == 0) {
             image = new Image(getClass().getResourceAsStream(
                     "sprites/" + pet.getSpecies().toLowerCase() + pet.getEvolution() + "_angry" + ".gif"));
@@ -97,8 +117,17 @@ public class MainGameController implements Initializable {
             image = new Image(getClass().getResourceAsStream(
                     "sprites/" + pet.getSpecies().toLowerCase() + pet.getEvolution() + "_sleep.gif"));
         }
+        
         Character.setImage(image);
 
+        if(pet.getHappiness() < 25) {
+            Background.setStyle("-fx-background-color: #8B0000;"); 
+        }
+        else if(pet.getHunger() < 25) {
+            Background.setStyle("-fx-background-color: #8B8000;"); 
+        } else if(pet.getSleepiness() < 25) {
+            Background.setStyle("-fx-background-color: #00008B;");
+        }
     }
 
     public void startGameLoop() {
@@ -161,11 +190,13 @@ public class MainGameController implements Initializable {
 
     public void switchToStore() throws IOException {
         stopTimeline();
+        removeKeybinds();
         Transistions.switchToStore();
     }
 
     public void switchToInventory() throws IOException {
         stopTimeline();
+        removeKeybinds();
         Transistions.switchToInventory();
     }
 
@@ -194,6 +225,7 @@ public class MainGameController implements Initializable {
             pet = Pet.getInstance();
             pet.setResting(false);
             name.setText(pet.getName());
+            health.setProgress((double) pet.getHealth() / 100);
             hunger.setProgress((double) pet.getHunger() / 100);
             sleepiness.setProgress((double) pet.getSleepiness() / 100);
             happiness.setProgress((double) pet.getHappiness() / 100);
@@ -205,7 +237,7 @@ public class MainGameController implements Initializable {
             Timer.setRotate(-90);
 
             // Create Timeline to update the chart every second
-            if(timeline == null) {
+            if (timeline == null) {
                 timeline = new Timeline(new KeyFrame(Duration.seconds(1), e -> changeTime()));
                 timeline.setCycleCount(Timeline.INDEFINITE); // Run indefinitely
             }
@@ -213,12 +245,13 @@ public class MainGameController implements Initializable {
             startUpdating();
             startGameLoop();
             pet.startGameTickTimer();
-            
+
         } catch (Exception e) {
             // TODO Auto-generated catch block
         }
 
     }
+
     public void stopTimeline() {
         if (timeline != null) {
             timeline.stop();
@@ -236,6 +269,7 @@ public class MainGameController implements Initializable {
     }
 
     public void updatePetData() {
+        health.setProgress((double) pet.getHealth() / 100);
         hunger.setProgress((double) pet.getHunger() / 100);
         sleepiness.setProgress((double) pet.getSleepiness() / 100);
         happiness.setProgress((double) pet.getHappiness() / 100);

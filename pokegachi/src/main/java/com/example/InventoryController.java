@@ -6,8 +6,10 @@ import javafx.scene.control.ProgressBar;
 import javafx.scene.image.Image;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
-
+import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyEvent;
 import java.io.IOException;
+import javafx.scene.Scene;
 import java.net.URL;
 import java.util.Comparator;
 import java.util.List;
@@ -75,9 +77,32 @@ public class InventoryController implements Initializable {
     private Item selectedItem = null;   // Item corresponding to the selected inventory slot
 
 
+   private void setupKeybinds() {
+    Scene scene = App.getScene();
+    scene.setOnKeyPressed(event -> {
+        try {
+            if (event.getCode() == KeyCode.U) {
+                consumeItem();
+            } else if (event.getCode() == KeyCode.G) {
+                switchToMain();
+            } else if (event.getCode() == KeyCode.S) {
+                switchToStore();
+            } else if (event.getCode() == KeyCode.ESCAPE) {
+                Transistions.switchToPrimary();
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    });
+}
+private void removeKeybinds() {
+    Scene scene = App.getScene();
+    scene.setOnKeyPressed(null);
+}
     @Override
     public void initialize(URL url, ResourceBundle resources) {
         // Load the Player instance
+        setupKeybinds();
         this.player = Player.getInstance();
         this.inventory = Inventory.getInstance();
         inventoryBalanceLabel.setText(String.valueOf(this.player.getBalance()));
@@ -154,7 +179,6 @@ public class InventoryController implements Initializable {
                 "Ball", "ball.gif",
                 "WickedHat", "wickedhat.gif"
         );
-
         List<Map.Entry<Item, Integer>> itemsList = inventory.getItems()
                 .entrySet()
                 .stream()
@@ -273,11 +297,15 @@ public class InventoryController implements Initializable {
         updateProgressBars();
     }
 
-    public void switchToStore() throws IOException {
+    @FXML
+    private void switchToStore() throws IOException {
+        removeKeybinds();
         Transistions.switchToStore();
     }
-
-    public void switchToMain() throws IOException {
+    
+    @FXML
+    private void switchToMain() throws IOException {
+        removeKeybinds();
         Transistions.switchToMain();
     }
 }

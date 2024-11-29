@@ -62,7 +62,7 @@ public class SaveFileManager {
     "                    \"GoldenEgg\": {\n" +
     "                        \"healthAddOn\": 100,\n" +
     "                        \"sleepAddOn\": 100,\n" +
-    "                        \"hungerAddOn\": 100,\n" +
+    "                        \"hungerAddOn\": 0,\n" +
     "                        \"happyAddOn\": 100,\n" +
     "                        \"itemName\": \"GoldenEgg\",\n" +
     "                        \"itemPrice\": 50\n" +
@@ -96,7 +96,7 @@ public class SaveFileManager {
     "                        \"healthAddOn\": 0,\n" +
     "                        \"sleepAddOn\": 0,\n" +
     "                        \"hungerAddOn\": 0,\n" +
-    "                        \"happyAddOn\": 0,\n" +
+    "                        \"happyAddOn\": 25,\n" +
     "                        \"itemName\": \"WickedHat\",\n" +
     "                        \"itemPrice\": 5\n" +
     "                    },\n" +

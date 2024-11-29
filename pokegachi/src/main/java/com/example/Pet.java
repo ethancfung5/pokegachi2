@@ -4,7 +4,6 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 
-
 public class Pet {
   private String name;
   private String species;
@@ -106,7 +105,6 @@ public class Pet {
     this.evolution = evolution;
   }
 
-
   public void setDead(boolean isDead) {
     this.isDead = isDead;
   }
@@ -148,9 +146,9 @@ public class Pet {
   }
 
   public void startGameTickTimer() {
-    if(gameTickExecutor != null) {
+    if (gameTickExecutor != null) {
       return;
-     }
+    }
 
     gameTickExecutor = Executors.newScheduledThreadPool(1);
     gameTickExecutor.scheduleAtFixedRate(() -> {
@@ -161,40 +159,48 @@ public class Pet {
       }
     }, 0, 1, TimeUnit.SECONDS); // Run every 1 minute
   }
+
   private void stopGameTickTimer() {
     if (gameTickExecutor != null && !gameTickExecutor.isShutdown()) {
-        gameTickExecutor.shutdown(); // Initiates an orderly shutdown
+      gameTickExecutor.shutdown(); // Initiates an orderly shutdown
     }
-}
+  }
 
   // Logic to update pet's attributes
   private void updateAttributes() {
     if (isDead)
       return;
 
-    if(this.getSpecies().equals("Chad")) {
+    if (this.getSpecies().equals("Chad")) {
       happiness -= 0.03;
-    }
-    else if(this.getSpecies().equals("Bulb")) {
+    } else if (this.getSpecies().equals("Bulb")) {
       hunger -= 0.03;
-    }
-    else if(this.getSpecies().equals("Squirt") && this.isResting() == false) {
+    } else if (this.getSpecies().equals("Squirt") && this.isResting() == false) {
       sleepiness -= 0.03;
     }
     // Decrease hunger, sleepiness, and happiness over time
-    if(hunger > 0 && happiness > 0){
+    if (hunger > 0 && happiness > 0) {
       hunger -= 0.03; // Increases hunger (caps at 100)
       happiness -= 0.03; // Decreases happiness (minimum 0)
     }
-    if(resting == true && sleepiness < 100){
-      sleepiness += .07; 
-    } 
-    else if(resting == false && sleepiness > 0){
-      sleepiness -= .33; //(1/7200)
+    if (resting == true && sleepiness < 100) {
+      sleepiness += .07;
+    } else if (resting == false && sleepiness > 0) {
+      sleepiness -= .33; // (1/7200)
     }
-    //if their hunger and happiness is 0, decrease over time
-    if(hunger <= 0 && sleepiness <= 0 && happiness <= 0){
-      health -= 0.05; // Increases hunger (caps at 100)
+    // if their hunger and happiness is 0, decrease over time
+    if (hunger <= 0) {
+      hunger = 0;
+      health -= 0.05;
+    }
+    if (happiness <= 0) {
+      happiness = 0;
+      health -= 0.05;
+
+    }
+    if (sleepiness <= 0) {
+      sleepiness = 0;
+      health -= 0.05;
     }
 
     // Check if pet is dead
