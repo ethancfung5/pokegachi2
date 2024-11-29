@@ -4,15 +4,23 @@ import java.io.IOException;
 import java.io.File;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.TimeUnit;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.HashMap;
 
 import javafx.fxml.FXML;
+import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.ProgressBar;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.GridPane;
+import javafx.scene.layout.VBox;
 
 public class StoreController {
 
@@ -34,6 +42,40 @@ public class StoreController {
     @FXML
     private Label itemDescriptionLabel;
 
+    @FXML
+    private ImageView Character;
+
+    @FXML
+    private Label healthStat;
+
+    @FXML
+    private Label foodStat;
+
+    @FXML
+    private Label sleepStat;
+
+    @FXML
+    private Label happyStat;
+
+    @FXML
+    private ProgressBar health;
+
+    @FXML
+    private ProgressBar hunger;
+
+    @FXML
+    private ProgressBar sleepiness;
+
+    @FXML
+    private ProgressBar happiness;
+
+
+    @FXML
+    private GridPane inventoryGrid;
+
+    private Pet pet;
+
+
     private List<Map<String, Object>> storeItems = new ArrayList<>(); // Store item metadata
     private int currentIndex = 0; // Track current image index
 
@@ -47,6 +89,16 @@ public class StoreController {
         this.inventory = Inventory.getInstance();
         storeBalanceLabel.setText(String.valueOf(this.player.getBalance()));
 
+        // Get the pet instance
+        pet = Pet.getInstance();
+        
+        Image image = new Image(getClass().getResourceAsStream("sprites/" + pet.getSpecies().toLowerCase() + pet.getEvolution() + ".gif"));
+        Character.setImage(image);
+        pet.setResting(false);
+
+        // Initialize progress bars
+        updateProgressBars();
+
         // Initialize store items
         loadStoreItems();
 
@@ -54,53 +106,155 @@ public class StoreController {
         if (!storeItems.isEmpty()) {
             updateStoreUI();
         }
+
+        // Populate inventory at the bottom
+        populateInventoryGrid();
+
+        startGameLoop();
     }
 
+
     private void loadStoreItems() {
-        // Define metadata for each item
-        storeItems.add(createItem("Pizza", "A delicious slice of pizza which restores health and hunger.", 5, 3, "pizza-slice.gif"));
-        storeItems.add(createItem("GoldenEgg", "A rare golden egg which has a cool side effect.", 50, 25, "golden_egg.gif"));
-        storeItems.add(createItem("Ramen", "A warm bowl of ramen which boosts hunger and health.", 5, 3, "ramen-cute-ramen.gif"));
-        storeItems.add(createItem("Coffee", "A refreshing cup of coffee which wakes up your pet and reduces hunger and health.", 5, 3, "coffee.gif"));
-        storeItems.add(createItem("Ball", "A ball which greatly increases your pets happiness.", 5, 3, "ball.gif"));
+        // Define metadata for each item with stats
+        storeItems.add(createItem("Pizza", "A delicious slice of pizza which restores health and hunger.", 5, 3, "pizza-slice.gif", 10, 0, 20, 0));
+        storeItems.add(createItem("GoldenEgg", "A rare golden egg which has a cool side effect.", 50, 25, "golden_egg.gif", 100, 100, 0, 100));
+        storeItems.add(createItem("Ramen", "A warm bowl of ramen which boosts hunger and health.", 5, 3, "ramen-cute-ramen.gif", 15, 0, 30, 5));
+        storeItems.add(createItem("Coffee", "A refreshing cup of coffee which wakes up your pet and reduces hunger and health.", 5, 3, "coffee.gif", 5, 20, 5, 0));
+        storeItems.add(createItem("Ball", "A ball which greatly increases your pet's happiness.", 5, 3, "ball.gif", 0, 0, 0, 25));
+    
         // Load images into metadata
         for (Map<String, Object> item : storeItems) {
             String imagePath = "src/main/resources/com/example/StoreItems/" + item.get("image");
             File file = new File(imagePath);
             if (file.exists()) {
                 System.out.println("Loading image from: " + file.toURI().toString());
-
+    
                 item.put("imageObject", new Image(file.toURI().toString()));
             }
         }
     }
+    
 
-    private Map<String, Object> createItem(String name, String description, int buyPrice, int sellPrice, String image) {
+    private Map<String, Object> createItem(String name, String description, int buyPrice, int sellPrice, String image, int healthAddOn, int sleepAddOn, int hungerAddOn, int happyAddOn) {
         Map<String, Object> item = new HashMap<>();
         item.put("name", name);
         item.put("description", description);
         item.put("buyPrice", buyPrice);
         item.put("sellPrice", sellPrice);
         item.put("image", image);
-
-        // Add missing keys with default values
-        item.put("healthAddOn", 0); // Default health add-on value
-        item.put("sleepAddOn", 0);  // Default sleep add-on value
-        item.put("hungerAddOn", 0); // Default hunger add-on value
-        item.put("happyAddOn", 0);  // Default happy add-on value
+        item.put("healthAddOn", healthAddOn);
+        item.put("sleepAddOn", sleepAddOn);
+        item.put("hungerAddOn", hungerAddOn);
+        item.put("happyAddOn", happyAddOn);
         return item;
     }
+    
+    private void updateProgressBars() {
+        health.setProgress(pet.getHealth() / 100.0);
+        hunger.setProgress(pet.getHunger() / 100.0);
+        sleepiness.setProgress(pet.getSleepiness() / 100.0);
+        happiness.setProgress(pet.getHappiness() / 100.0);
+    }    
 
     private void updateStoreUI() {
         // Get current item data
         Map<String, Object> currentItem = storeItems.get(currentIndex);
-
+    
         // Update UI elements
         itemNameLabel.setText((String) currentItem.get("name"));
         itemDescriptionLabel.setText((String) currentItem.get("description"));
         buyButton.setText("Buy ($" + currentItem.get("buyPrice") + ")");
         sellButton.setText("Sell ($" + currentItem.get("sellPrice") + ")");
         currentItemDisplay.setImage((Image) currentItem.get("imageObject"));
+    
+        // Update stats labels
+        updateStatsLabels(currentItem);
+    }
+    
+    // Add this helper method to update stats labels
+    private void updateStatsLabels(Map<String, Object> item) {
+        healthStat.setText("+" + item.get("healthAddOn"));
+        foodStat.setText("+" + item.get("hungerAddOn"));
+        sleepStat.setText("+" + item.get("sleepAddOn"));
+        happyStat.setText("+" + item.get("happyAddOn"));
+    }
+    
+    public void gameLoop() {
+        Image image = null;
+        updateProgressBars();
+        if(!pet.isResting() && pet.getHappiness() == 0) {
+            image = new Image(getClass().getResourceAsStream("sprites/"+pet.getSpecies().toLowerCase()+pet.getEvolution()+"_angry"+".gif"));
+        } else if (!pet.isResting() && pet.getHunger() < 50) {
+            image = new Image(getClass().getResourceAsStream("sprites/"+pet.getSpecies().toLowerCase()+pet.getEvolution()+"_hungry"+".gif"));
+        } else if(!pet.isResting()) {
+            image = new Image(getClass().getResourceAsStream("sprites/"+pet.getSpecies().toLowerCase()+pet.getEvolution()+".gif"));
+        } 
+        Character.setImage(image);
+
+    }
+    
+    public void startGameLoop()  {
+        ScheduledExecutorService executor = Executors.newScheduledThreadPool(1);
+        SaveFileManager saveFileManager = new SaveFileManager();
+        executor.scheduleAtFixedRate(() -> {
+            try {
+                gameLoop();
+                saveFileManager.writeSaveFile();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }, 0, 1, TimeUnit.SECONDS);
+    }
+
+    private void populateInventoryGrid() {
+        inventoryGrid.getChildren().clear(); // Clear existing nodes
+        int column = 0;
+
+        Map<String, String> itemToImageMap = Map.of(
+            "Pizza", "pizza-slice.gif",
+            "GoldenEgg", "golden_egg.gif",
+            "Ramen", "ramen-cute-ramen.gif",
+            "Coffee", "coffee.gif",
+            "Ball", "ball.gif"
+        );
+
+        List<Map.Entry<Item, Integer>> itemsList = inventory.getItems()
+            .entrySet()
+            .stream()
+            .filter(entry -> entry.getValue() > 0) // Only show items with quantity > 0
+            .sorted(Map.Entry.comparingByKey(Comparator.comparing(Item::getItemName)))
+            .toList();
+
+        for (int i = 0; i < 5; i++) { // Limit to 5 slots
+            VBox itemBox = new VBox();
+            itemBox.setSpacing(5);
+            itemBox.setAlignment(Pos.CENTER);
+
+            ImageView itemImage;
+            Label quantityLabel;
+
+            if (i < itemsList.size()) {
+                Item item = itemsList.get(i).getKey();
+                int quantity = itemsList.get(i).getValue();
+
+                String imageName = itemToImageMap.getOrDefault(item.getItemName(), "box.png");
+                itemImage = new ImageView(new Image(getClass().getResourceAsStream("/com/example/StoreItems/" + imageName)));
+                quantityLabel = new Label("x" + quantity);
+                quantityLabel.setStyle("-fx-font-size: 14px; -fx-font-weight: bold;");
+            } else {
+                itemImage = new ImageView(new Image(getClass().getResourceAsStream("/com/example/StoreItems/box.png")));
+                quantityLabel = new Label("");
+            }
+
+            itemImage.setFitWidth(50);
+            itemImage.setFitHeight(50);
+            itemImage.setPreserveRatio(true);
+
+            itemBox.getChildren().addAll(itemImage, quantityLabel);
+            inventoryGrid.add(itemBox, column, 0);
+
+            column++;
+        }
     }
 
     @FXML
@@ -130,10 +284,14 @@ public class StoreController {
 
             System.out.println("Bought: " + itemName);
             System.out.println("Inventory: " + inventory);
+
+            // Refresh inventory display
+            populateInventoryGrid();
         } else {
             System.out.println("Not enough balance to buy " + currentItem.get("name"));
         }
     }
+
 
     @FXML
     public void sellItem(MouseEvent event) {
@@ -157,11 +315,15 @@ public class StoreController {
 
             System.out.println("Sold: " + itemName);
             System.out.println("Inventory: " + inventory);
+
+            // Refresh inventory display
+            populateInventoryGrid();
         } else {
             System.out.println("No " + itemName + " left to sell.");
         }
     }
 
+    
 
     @FXML
     void nextItem(MouseEvent event) {
@@ -178,6 +340,7 @@ public class StoreController {
             updateStoreUI();
         }
     }
+
 
     @FXML
     void returnToGame(MouseEvent event) throws IOException {

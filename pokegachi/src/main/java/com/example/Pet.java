@@ -173,7 +173,7 @@ public class Pet {
       return;
 
     // Decrease hunger, sleepiness, and happiness over time
-    if(hunger > 0 && sleepiness > 0 && happiness > 0){
+    if(hunger > 0 && happiness > 0){
       hunger -= 0.03; // Increases hunger (caps at 100)
       happiness -= 0.03; // Decreases happiness (minimum 0)
     }
@@ -181,16 +181,11 @@ public class Pet {
       sleepiness += .07; 
     } 
     else if(resting == false && sleepiness > 0){
-      sleepiness -= 1/300; //(1/7200)
+      sleepiness -= .33; //(1/7200)
     }
     //if their hunger and happiness is 0, decrease over time
     if(hunger <= 0 && sleepiness <= 0 && happiness <= 0){
       health -= 0.05; // Increases hunger (caps at 100)
-    }
-
-    // Check if pet needs rest or food
-    if (hunger >= 100 || sleepiness >= 100) {
-      health = Math.max(0, health - 10); // Decrease health if too hungry or tired
     }
 
     // Check if pet is dead

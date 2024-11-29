@@ -26,6 +26,8 @@ import java.util.concurrent.TimeUnit;
 
 public class InventoryController implements Initializable {
     
+    @FXML
+    private ProgressBar health;
 
     @FXML
     private ProgressBar hunger;
@@ -47,6 +49,18 @@ public class InventoryController implements Initializable {
 
     @FXML
     private GridPane inventoryGrid;
+
+    @FXML
+    private Label healthStat;
+
+    @FXML
+    private Label hungryStat;
+
+    @FXML
+    private Label sleepStat;
+
+    @FXML
+    private Label happyStat;
 
     private Pet pet;
 
@@ -79,9 +93,6 @@ public class InventoryController implements Initializable {
         populateInventoryGrid();
         startGameLoop();
         
-        
-        
-        
     }
     public void gameLoop() {
         Image image = null;
@@ -109,120 +120,155 @@ public class InventoryController implements Initializable {
         }, 0, 1, TimeUnit.SECONDS);
     }
     
+    // Add this helper method to update stats labels
+    private void updateStatsLabels(Item item) {
+        healthStat.setText("+" + item.getHealthAddOn());
+        hungryStat.setText("+" + item.getHungerAddOn());
+        sleepStat.setText("+" + item.getSleepAddOn());
+        happyStat.setText("+" + item.getHappyAddOn());
+    }
+    /** 
+    private void clearStatsLabels() {
+        healthStat.setText("");
+        hungryStat.setText("");
+        sleepStat.setText("");
+        happyStat.setText("");
+    }
+    */
+
     public void updateProgressBars(){
+        health.setProgress(pet.getHealth() /100.0);
         hunger.setProgress(pet.getHunger() / 100.0);
         sleepiness.setProgress(pet.getSleepiness() / 100.0);
         happiness.setProgress(pet.getHappiness() / 100.0);
     }
 
     private void populateInventoryGrid() {
-        inventoryGrid.getChildren().clear(); // Clear existing nodes
-        int column = 0; // Start at the first column
-    
+        inventoryGrid.getChildren().clear();
+        int column = 0;
+
         Map<String, String> itemToImageMap = Map.of(
-            "Pizza", "pizza-slice.gif",
-            "GoldenEgg", "golden_egg.gif",
-            "Ramen", "ramen-cute-ramen.gif",
-            "Coffee", "coffee.gif",
-            "Ball", "ball.gif"
+                "Pizza", "pizza-slice.gif",
+                "GoldenEgg", "golden_egg.gif",
+                "Ramen", "ramen-cute-ramen.gif",
+                "Coffee", "coffee.gif",
+                "Ball", "ball.gif"
         );
-    
-        // Create a list of inventory items and their quantities
+
         List<Map.Entry<Item, Integer>> itemsList = inventory.getItems()
-        .entrySet()
-        .stream()
-        .sorted(Map.Entry.comparingByKey(Comparator.comparing(Item::toString))) // Sort lexicographically by Item's toString()
-        .toList();
-    
-        for (int i = 0; i < 5; i++) { // Only 5 slots
+                .entrySet()
+                .stream()
+                .filter(entry -> entry.getValue() > 0)
+                .sorted(Map.Entry.comparingByKey(Comparator.comparing(Item::getItemName)))
+                .toList();
+
+        for (int i = 0; i < 5; i++) {
             VBox itemBox = new VBox();
             itemBox.setSpacing(5);
             itemBox.setAlignment(Pos.CENTER);
-    
+
             ImageView itemImage;
             Label quantityLabel;
-    
+
             if (i < itemsList.size()) {
                 Item item = itemsList.get(i).getKey();
                 int quantity = itemsList.get(i).getValue();
-    
+
                 String imageName = itemToImageMap.getOrDefault(item.getItemName(), "box.png");
                 itemImage = new ImageView(new Image(getClass().getResourceAsStream("/com/example/StoreItems/" + imageName)));
                 quantityLabel = new Label("x" + quantity);
                 quantityLabel.setStyle("-fx-font-size: 14px; -fx-font-weight: bold;");
-    
-                // Handle item selection on click
+
                 itemBox.setOnMouseClicked(event -> selectItem(itemBox, item));
             } else {
                 itemImage = new ImageView(new Image(getClass().getResourceAsStream("/com/example/StoreItems/box.png")));
                 quantityLabel = new Label("");
             }
-    
+
             itemImage.setFitWidth(50);
             itemImage.setFitHeight(50);
             itemImage.setPreserveRatio(true);
-    
+
             itemBox.getChildren().addAll(itemImage, quantityLabel);
             inventoryGrid.add(itemBox, column, 0);
-    
+
             column++;
         }
+
+        // Re-highlight the selected item after grid refresh
+        maintainSelection();
     }
-    
+
     private void selectItem(VBox itemBox, Item item) {
-        // Remove highlight from previously selected item
         if (selectedItemBox != null) {
             selectedItemBox.setStyle("");
         }
-    
-        // Highlight the new selection
+
         selectedItemBox = itemBox;
         selectedItem = item;
         selectedItemBox.setStyle("-fx-border-color: blue; -fx-border-width: 2px;");
-    
+        updateStatsLabels(item);
+
         System.out.println("Selected item: " + item.getItemName());
+    }
+
+    private void maintainSelection() {
+        if (selectedItem != null) {
+            List<Map.Entry<Item, Integer>> itemsList = inventory.getItems()
+                    .entrySet()
+                    .stream()
+                    .filter(entry -> entry.getValue() > 0)
+                    .sorted(Map.Entry.comparingByKey(Comparator.comparing(Item::getItemName)))
+                    .toList();
+
+            int column = 0;
+            for (Map.Entry<Item, Integer> entry : itemsList) {
+                if (entry.getKey().equals(selectedItem)) {
+                    VBox itemBox = (VBox) inventoryGrid.getChildren().get(column);
+                    selectItem(itemBox, selectedItem);
+                    break;
+                }
+                column++;
+            }
+        }
     }
 
     @FXML
     private void consumeItem() {
-        System.out.println("Button clicked");
-
         if (selectedItem == null) {
             System.out.println("No item selected.");
             return;
         }
 
-        // Check if the item is available in the inventory
         int quantity = inventory.getItems().getOrDefault(selectedItem, 0);
         if (quantity > 0) {
-            // Apply item effects to pet stats
             pet.setHealth(Math.min(100, pet.getHealth() + selectedItem.getHealthAddOn()));
             pet.setHunger(Math.min(100, pet.getHunger() + selectedItem.getHungerAddOn()));
             pet.setSleepiness(Math.min(100, pet.getSleepiness() + selectedItem.getSleepAddOn()));
             pet.setHappiness(Math.min(100, pet.getHappiness() + selectedItem.getHappyAddOn()));
 
-            // Consume the item
+            // Special behavior for GoldenEgg
+            if ("GoldenEgg".equals(selectedItem.getItemName())) {
+                int currentEvolution = pet.getEvolution();
+                if (currentEvolution < 3) { // Maximum evolution is 3
+                    pet.setEvolution(currentEvolution + 1); // Increment evolution
+                    System.out.println("Pet evolved! Current evolution: " + pet.getEvolution());
+                } else {
+                    System.out.println("Pet has already reached maximum evolution.");
+                }
+            }
+
+            // consume item
             inventory.removeItem(selectedItem, 1);
             System.out.println("Consumed 1 " + selectedItem.getItemName());
-            System.out.println("Updated stats: Health=" + pet.getHealth() +
-                            ", Hunger=" + pet.getHunger() +
-                            ", Sleepiness=" + pet.getSleepiness() +
-                            ", Happiness=" + pet.getHappiness());
         } else {
             System.out.println("No more " + selectedItem.getItemName() + " to consume.");
         }
 
-        // Reset selection
-        selectedItemBox = null;
-        selectedItem = null;
-
-        // Refresh inventory display and progress bars
         populateInventoryGrid();
         updateProgressBars();
     }
 
-
-    
     public void switchToStore() throws IOException {
         Transistions.switchToStore();
     }
