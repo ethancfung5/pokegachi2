@@ -46,6 +46,9 @@ public class StoreController {
     private ImageView Character;
 
     @FXML
+    private Label CharacterLabel;
+
+    @FXML
     private Label healthStat;
 
     @FXML
@@ -92,9 +95,13 @@ public class StoreController {
         // Get the pet instance
         pet = Pet.getInstance();
         
+        // Set image of pet
         Image image = new Image(getClass().getResourceAsStream("sprites/" + pet.getSpecies().toLowerCase() + pet.getEvolution() + ".gif"));
         Character.setImage(image);
         pet.setResting(false);
+
+        // Set label of pet
+        CharacterLabel.setText(pet.getName());
 
         // Initialize progress bars
         updateProgressBars();

@@ -12,19 +12,19 @@
 <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.MainGameController">
    <children>
       <Button fx:id="switchToMainButton" alignment="CENTER" contentDisplay="CENTER" layoutX="14.0" layoutY="18.0" mnemonicParsing="false" onAction="#switchToPrimary" text="Main Menu" />
-      <PieChart fx:id="Timer" clockwise="false" labelsVisible="false" layoutX="292.0" layoutY="81.0" legendVisible="false" prefHeight="237.0" prefWidth="262.0" />
+      <PieChart fx:id="Timer" clockwise="false" labelsVisible="false" layoutX="264.0" layoutY="81.0" legendVisible="false" prefHeight="237.0" prefWidth="262.0" />
       <ProgressBar fx:id="health" layoutX="32.0" layoutY="280.0" prefHeight="26.0" prefWidth="144.0" progress="1.0" style="-fx-accent: #ff0000;" />
       <ProgressBar fx:id="happiness" layoutX="32.0" layoutY="337.0" prefHeight="23.0" prefWidth="144.0" progress="1.0" style="-fx-accent: #FFFF99;" />
       <ProgressBar fx:id="sleepiness" layoutX="32.0" layoutY="366.0" prefHeight="26.0" prefWidth="144.0" progress="1.0" style="-fx-accent: #aaaaff;" />
-      <ImageView fx:id="Character" fitHeight="129.0" fitWidth="138.0" layoutX="57.0" layoutY="78.0" pickOnBounds="true" preserveRatio="true">
+      <ImageView fx:id="Character" fitHeight="129.0" fitWidth="138.0" layoutX="29.0" layoutY="119.0" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@sprites/chad1.gif" />
          </image>
       </ImageView>
-      <Button fx:id="start_stop" layoutX="401.0" layoutY="337.0" mnemonicParsing="false" onAction="#startStop" text="Start" />
+      <Button fx:id="start_stop" layoutX="373.0" layoutY="337.0" mnemonicParsing="false" onAction="#startStop" text="Start" />
       <Button layoutX="448.0" layoutY="14.0" mnemonicParsing="false" onAction="#switchToInventory" text="Inventory" />
       <Button layoutX="535.0" layoutY="14.0" mnemonicParsing="false" onAction="#switchToStore" text="Store" />
-      <Text fx:id="Time" layoutX="389.0" layoutY="209.0" strokeType="OUTSIDE" strokeWidth="0.0" text="25:00">
+      <Text fx:id="Time" layoutX="361.0" layoutY="209.0" strokeType="OUTSIDE" strokeWidth="0.0" text="25:00">
          <font>
             <Font size="26.0" />
          </font>
@@ -51,6 +51,6 @@
             <Image url="@statisticImages/sleepy.png" />
          </image>
       </ImageView>
-      <Text fx:id="name" layoutX="103.0" layoutY="227.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Text" />
+      <Text fx:id="name" layoutX="80.0" layoutY="277.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Text" />
    </children>
 </AnchorPane>

@@ -86,7 +86,7 @@
                               <Image url="@statisticImages/sleepy.png" />
                            </image>
                         </ImageView>
-                        <Label fx:id="name" layoutX="222.0" layoutY="169.0" text="Character" />
+                        <Label fx:id="CharacterLabel" layoutX="222.0" layoutY="169.0" text="Character" />
                         <Label fx:id="healthStat" layoutX="133.0" layoutY="49.0" text="+" />
                         <Label fx:id="foodStat" layoutX="133.0" layoutY="77.0" text="+" />
                         <Label fx:id="happyStat" layoutX="133.0" layoutY="105.0" text="+" />

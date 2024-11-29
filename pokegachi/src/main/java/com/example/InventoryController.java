@@ -27,6 +27,9 @@ import java.util.concurrent.TimeUnit;
 public class InventoryController implements Initializable {
     
     @FXML
+    private Label CharacterLabel;
+
+    @FXML
     private ProgressBar health;
 
     @FXML
@@ -84,10 +87,14 @@ public class InventoryController implements Initializable {
 
         // Set initial progress
         updateProgressBars();
+        
+        // Set image of pet
         Image image = new Image(getClass().getResourceAsStream("sprites/" + pet.getSpecies().toLowerCase() + pet.getEvolution() + ".gif"));
         Character.setImage(image);
         pet.setResting(false);
 
+        // Set label of pet
+        CharacterLabel.setText(pet.getName());
 
         // Populate the inventory grid
         populateInventoryGrid();
@@ -127,14 +134,6 @@ public class InventoryController implements Initializable {
         sleepStat.setText("+" + item.getSleepAddOn());
         happyStat.setText("+" + item.getHappyAddOn());
     }
-    /** 
-    private void clearStatsLabels() {
-        healthStat.setText("");
-        hungryStat.setText("");
-        sleepStat.setText("");
-        happyStat.setText("");
-    }
-    */
 
     public void updateProgressBars(){
         health.setProgress(pet.getHealth() /100.0);
@@ -252,6 +251,10 @@ public class InventoryController implements Initializable {
                 int currentEvolution = pet.getEvolution();
                 if (currentEvolution < 3) { // Maximum evolution is 3
                     pet.setEvolution(currentEvolution + 1); // Increment evolution
+                    
+                    // Set label of pet
+                    CharacterLabel.setText(pet.getName());
+                    
                     System.out.println("Pet evolved! Current evolution: " + pet.getEvolution());
                 } else {
                     System.out.println("Pet has already reached maximum evolution.");
