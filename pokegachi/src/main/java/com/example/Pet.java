@@ -175,10 +175,10 @@ public class Pet {
     if(this.getSpecies().equals("Chad")) {
       happiness -= 0.03;
     }
-    else if(this.getSpecies().equals("Squirt")) {
+    else if(this.getSpecies().equals("Bulb")) {
       hunger -= 0.03;
     }
-    else if(this.getSpecies().equals("Bulb") && this.isResting() == false) {
+    else if(this.getSpecies().equals("Squirt") && this.isResting() == false) {
       sleepiness -= 0.03;
     }
     // Decrease hunger, sleepiness, and happiness over time

@@ -8,6 +8,6 @@
    <children>
       <Button layoutX="528.0" layoutY="175.0" mnemonicParsing="false" onAction="#switchToTutorialTwo" text="Next" />
       <Button layoutX="23.0" layoutY="175.0" mnemonicParsing="false" onAction="#goHome" text="Home" />
-      <TextArea editable="false" layoutX="100.0" layoutY="26.0" prefHeight="315.0" prefWidth="341.0" text="&#10;&#10;Chad loses happiness quicker&#10;Squirt loses hunger quicker&#10;Bulb loses sleepiness quicker&#10;&#10;Golden Egg will refill your characters happiness, sleepiness&#10;health and will evolve your pokegachi&#10;&#10;" />
+      <TextArea editable="false" layoutX="100.0" layoutY="26.0" prefHeight="315.0" prefWidth="341.0" text="&#10;&#10;Chad loses happiness quicker&#10;Squirt loses sleepiness quicker&#10;Bulb loses hunger quicker&#10;&#10;Golden Egg will refill your characters happiness, sleepiness&#10;health and will evolve your pokegachi&#10;&#10;" />
    </children>
 </AnchorPane>
