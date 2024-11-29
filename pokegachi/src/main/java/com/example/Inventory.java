@@ -49,13 +49,13 @@ public class Inventory {
   // Remove an item from the inventory
   public void removeItem(Item item, int quantity) {
     if (items.containsKey(item)) {
-        int currentQuantity = items.get(item);
-        if (currentQuantity <= quantity) {
-            // Set quantity to 0 instead of removing the item
-            items.put(item, 0); // Ensure the item remains in the inventory
-        } else {
-            items.put(item, currentQuantity - quantity); // Decrease the quantity
-        }
+      int currentQuantity = items.get(item);
+      if (currentQuantity <= quantity) {
+        // Set quantity to 0 instead of removing the item
+        items.put(item, 0); // Ensure the item remains in the inventory
+      } else {
+        items.put(item, currentQuantity - quantity); // Decrease the quantity
+      }
     }
   }
 

@@ -3,13 +3,14 @@ package com.example;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.fail;
 
+import java.util.concurrent.ScheduledExecutorService;
+
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInfo;
-
 
 public class PetTest {
   private static Pet pet;
@@ -195,10 +196,6 @@ public class PetTest {
     }
   }
 
-
-
-  
-
   @Test
   public void testGetPetIsDead() {
     try {
@@ -303,7 +300,7 @@ public class PetTest {
     } catch (AssertionError e) {
       testStatus = "FAILED";
       testStatus = "ASSERTION ERROR";
-        throw e;
+      throw e;
     } catch (Exception e) {
       testStatus = "ERROR";
       throw e;
@@ -388,6 +385,28 @@ public class PetTest {
     }
   }
 
- 
+  @Test
+  public void testPetToString() {
+    try {
+      String str = "Pet{\n" +
+          "name=" + name + ",\n" +
+          "\tspecies=" + species + ",\n" +
+          "\tevolution=" + evolution + ",\n" +
+          "\tisDead=" + isDead + ",\n" +
+          "\thealth=" + health + ",\n" +
+          "\thunger=" + hunger + ",\n" +
+          "\tsleepiness=" + sleepiness + ",\n" +
+          "\thappiness=" + happiness + ",\n" +
+          "\tresting=" + resting + ",\n" +
+          "},\n";
+      assertEquals(pet.toString(), str);
+    } catch (AssertionError e) {
+      testStatus = "FAILED";
+      throw e;
+    } catch (Exception e) {
+      testStatus = "ERROR";
+      throw e;
+    }
+  }
 
 }

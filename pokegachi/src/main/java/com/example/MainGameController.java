@@ -37,6 +37,13 @@ public class MainGameController implements Initializable {
     @FXML
     private Button switchToMainButton;
     @FXML
+    private Button playButton;
+    @FXML
+    private Button vetButton;
+    @FXML
+    private Button exerciseButton;
+
+    @FXML
     private ImageView Character;
     @FXML
     private Text Time;
@@ -96,6 +103,7 @@ public class MainGameController implements Initializable {
         });
 
     }
+
     private void removeKeybinds() {
         Scene scene = App.getScene();
         scene.setOnKeyPressed(null);
@@ -103,7 +111,7 @@ public class MainGameController implements Initializable {
 
     public void gameLoop() {
         Image image = null;
-    
+
         if (!pet.isResting() && pet.getHappiness() == 0) {
             image = new Image(getClass().getResourceAsStream(
                     "sprites/" + pet.getSpecies().toLowerCase() + pet.getEvolution() + "_angry" + ".gif"));
@@ -117,15 +125,14 @@ public class MainGameController implements Initializable {
             image = new Image(getClass().getResourceAsStream(
                     "sprites/" + pet.getSpecies().toLowerCase() + pet.getEvolution() + "_sleep.gif"));
         }
-        
+
         Character.setImage(image);
 
-        if(pet.getHappiness() < 25) {
-            Background.setStyle("-fx-background-color: #8B0000;"); 
-        }
-        else if(pet.getHunger() < 25) {
-            Background.setStyle("-fx-background-color: #8B8000;"); 
-        } else if(pet.getSleepiness() < 25) {
+        if (pet.getHappiness() < 25) {
+            Background.setStyle("-fx-background-color: #8B0000;");
+        } else if (pet.getHunger() < 25) {
+            Background.setStyle("-fx-background-color: #8B8000;");
+        } else if (pet.getSleepiness() < 25) {
             Background.setStyle("-fx-background-color: #00008B;");
         }
     }
@@ -344,5 +351,39 @@ public class MainGameController implements Initializable {
         } catch (Exception e) {
             e.printStackTrace();
         }
+    }
+
+    @FXML
+    public void play() {
+        pet.setHappiness(min(pet.getHappiness() + 35, 100.0));
+        pet.setSleepiness(max(pet.getSleepiness() - 15, 0.0));
+        updatePetData();
+    }
+
+    @FXML
+    public void exercise() {
+        pet.setHappiness(min(pet.getHappiness() + 40, 100.0));
+        pet.setHunger(max(pet.getHunger() - 20, 0.0));
+        updatePetData();
+    }
+
+    @FXML
+    public void vet() {
+        pet.setHealth(min(pet.getHealth() + 20, 100.0));
+        pet.setHappiness(min(pet.getHappiness() + 5, 100.0));
+        pet.setSleepiness(min(pet.getSleepiness() + 5, 100.0));
+        pet.setHunger(min(pet.getHunger() + 5, 100.0));
+
+        updatePetData();
+    }
+
+    private double max(double a, double b) {
+        // TODO Auto-generated method stub
+        return (a > b) ? a : b;
+    }
+
+    private double min(double a, double b) {
+        // TODO Auto-generated method stub
+        return (a < b) ? a : b;
     }
 }

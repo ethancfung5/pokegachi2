@@ -129,6 +129,10 @@ public class Pet {
     this.resting = resting;
   }
 
+  public ScheduledExecutorService getGameTickExecutor() {
+    return gameTickExecutor;
+  }
+
   // toString Method
   @Override
   public String toString() {

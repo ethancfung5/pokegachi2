@@ -49,6 +49,10 @@ public class Player {
     return instance;
   }
 
+  public static void resetInstance() {
+    instance = null;
+  }
+
   // Getter for pet
   public Pet getPet() {
     return pet;
