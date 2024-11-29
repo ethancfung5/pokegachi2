@@ -70,6 +70,9 @@ public class LogInController implements Initializable {
         errorMessageLabel.setVisible(false);
     }
 
+    public void switchToPrimary() throws IOException {
+        Transistions.switchToPrimary();
+    }
     @FXML
     private void logIn() throws IOException {
         try {

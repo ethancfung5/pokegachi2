@@ -18,7 +18,7 @@
          </image>
       </ImageView>
 
-                        <!-- Overlay -->
+                              <!-- Overlay -->
       <VBox fx:id="overlayVBox" alignment="CENTER" layoutX="52.0" layoutY="14.0" prefHeight="372.0" prefWidth="508.0" spacing="10.0" style="-fx-background-color: rgba(0, 0, 0, 0.7);">
          <children>
             <Label style="-fx-font-size: 24; -fx-text-fill: white;" text="Cannot Play" />
@@ -40,8 +40,7 @@
             </ImageView>
             <Button fx:id="primaryButton" onAction="#switchToNewGame" text="New Game" />
             <Button fx:id="loadButton" mnemonicParsing="false" onAction="#switchToLoadGame" text="Load Game" />
-            <Button fx:id="mainButton" mnemonicParsing="false" onAction="#switchToMain" text="Main Game" />
-            <Button fx:id="tutorialButton" mnemonicParsing="false" onAction="#switchToThird" text="Tutorial" />
+            <Button fx:id="tutorialButton" mnemonicParsing="false" onAction="#switchToTutorialOne" text="Tutorial" />
             <!-- <Button fx:id="settingButton" mnemonicParsing="false" onAction="#switchToSettings"
                text="Settings" /> -->
             <Button fx:id="parentalControlButton" mnemonicParsing="false" onAction="#switchToLogIn" text="Parental Controls" />

@@ -3,6 +3,10 @@ package com.example;
 import java.io.IOException;
 
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.stage.Stage;
 
 
 public class Transistions {
@@ -45,6 +49,10 @@ public class Transistions {
     public static void switchToPrimary() throws IOException {
         App.setRoot("primary");
     }
+    @FXML
+    public void goHome() throws IOException {
+        App.setRoot("primary");
+    }
 
     @FXML
     public static void switchToInventory() throws IOException {
@@ -75,4 +83,29 @@ public class Transistions {
     public static void switchToLogIn() throws IOException {
         App.setRoot("logIn");
     }
+    @FXML
+    public void switchToTutorialOne() throws IOException {
+        App.setRoot("tutorial1");
+    }
+    @FXML
+    public static void startTutorial() throws IOException {
+        App.setRoot("tutorial1");
+    }
+    @FXML
+    public void switchToTutorialTwo() throws IOException {
+        App.setRoot("tutorial2");
+    }
+    @FXML
+    public void switchToTutorialThree() throws IOException {
+        App.setRoot("tutorial3");
+    }
+    @FXML
+    public void switchToTutorialFour() throws IOException {
+        App.setRoot("tutorial4");
+    }
+    @FXML
+    public void switchToTutorialFive() throws IOException {
+        App.setRoot("tutorial5");
+    }
+
 }

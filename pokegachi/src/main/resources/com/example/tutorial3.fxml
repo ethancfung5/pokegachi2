@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.Group?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Text?>
+
+<Group xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.Transistions">
+   <children>
+      <BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0">
+         <center>
+            <VBox alignment="TOP_CENTER" prefHeight="229.0" prefWidth="600.0" BorderPane.alignment="CENTER">
+               <children>
+                  <AnchorPane />
+                  <AnchorPane prefHeight="200.0" prefWidth="200.0">
+                     <children>
+                        <ProgressBar fx:id="health" layoutX="60.0" layoutY="55.0" prefHeight="20.0" prefWidth="122.0" progress="1.0" style="-fx-accent: #ff0000;" />
+                        <ProgressBar fx:id="hunger" layoutX="60.0" layoutY="82.0" prefHeight="20.0" prefWidth="122.0" progress="1.0" style="-fx-accent: #fe2fff;" />
+                        <ProgressBar fx:id="happiness" layoutX="59.0" layoutY="112.0" prefHeight="20.0" prefWidth="124.0" progress="1.0" style="-fx-accent: #FFFF99;" />
+                        <ProgressBar fx:id="sleepiness" layoutX="59.0" layoutY="144.0" prefHeight="20.0" prefWidth="125.0" progress="1.0" style="-fx-accent: #aaaaff;" />
+                        <ImageView fitHeight="23.0" fitWidth="23.0" layoutX="29.0" layoutY="54.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@statisticImages/health.png" />
+                           </image>
+                        </ImageView>
+                        <ImageView fitHeight="55.0" fitWidth="56.0" layoutX="23.0" layoutY="73.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@statisticImages/hunger.png" />
+                           </image>
+                        </ImageView>
+                        <ImageView fitHeight="24.0" fitWidth="24.0" layoutX="29.0" layoutY="111.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@statisticImages/happiness.png" />
+                           </image>
+                        </ImageView>
+                        <ImageView fitHeight="31.0" fitWidth="28.0" layoutX="26.0" layoutY="135.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@statisticImages/sleepy.png" />
+                           </image>
+                        </ImageView>
+                        <ImageView fx:id="Character" fitHeight="93.0" fitWidth="131.0" layoutX="294.0" layoutY="54.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@sprites/bulb1.gif" />
+                           </image>
+                        </ImageView>
+                        <Label layoutX="-15.0" layoutY="178.0" prefHeight="17.0" prefWidth="149.0" text="Inventory">
+                           <padding>
+                              <Insets left="50.0" />
+                           </padding>
+                        </Label>
+                        <Label fx:id="healthStat" layoutX="184.0" layoutY="57.0" />
+                        <Label fx:id="hungryStat" layoutX="184.0" layoutY="84.0" />
+                        <Label fx:id="happyStat" layoutX="184.0" layoutY="114.0" />
+                        <Label fx:id="sleepStat" layoutX="184.0" layoutY="146.0" />
+                        <TextArea editable="false" layoutX="355.0" layoutY="39.0" prefHeight="52.0" prefWidth="213.0" text="Navigate to the main game or&#10;the store" />
+                        <TextArea editable="false" layoutX="73.0" layoutY="13.0" prefHeight="28.0" prefWidth="96.0" text="Your balance" />
+                        <Button layoutX="525.0" layoutY="123.0" mnemonicParsing="false" onAction="#switchToTutorialFour" text="Next" />
+                        <Button layoutX="14.0" layoutY="115.0" mnemonicParsing="false" onAction="#switchToTutorialTwo" text="Prev" />
+                        <Button layoutX="441.0" layoutY="13.0" mnemonicParsing="false" onAction="#switchToTutorialTwo" prefHeight="26.0" prefWidth="56.0" text="Game" />
+                        <Button layoutX="512.0" layoutY="13.0" mnemonicParsing="false" onAction="#switchToTutorialFour" prefHeight="26.0" prefWidth="56.0" text="Store" />
+                        <Text layoutX="23.0" layoutY="31.0" strokeType="OUTSIDE" strokeWidth="0.0" text="\$0" />
+                        <TextArea layoutX="175.0" layoutY="143.0" prefHeight="41.0" prefWidth="149.0" text="Pokegachi and it's stats" />
+                     </children>
+                  </AnchorPane>
+               </children>
+            </VBox>
+         </center>
+         <bottom>
+            <VBox prefHeight="149.0" prefWidth="600.0" BorderPane.alignment="CENTER">
+               <children>
+                  <AnchorPane prefHeight="200.0" prefWidth="200.0">
+                     <children>
+                        <Button fx:id="consumeButton" layoutX="42.0" layoutY="99.0" mnemonicParsing="false" text="Use Item" />
+                        <TextArea editable="false" layoutX="369.0" layoutY="-46.0" prefHeight="92.0" prefWidth="213.0" text="This is your inventory,&#10;where you can feed and nourish&#10;your pokegachi" />
+                        <TextArea editable="false" layoutX="352.0" layoutY="25.0" prefHeight="44.0" prefWidth="213.0" text="Purchase Items from the store&#10;to feed it" />
+                        <ImageView fitHeight="65.0" fitWidth="72.0" layoutX="42.0" layoutY="14.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@StoreItems/ball.gif" />
+                           </image>
+                        </ImageView>
+                        <ImageView fitHeight="65.0" fitWidth="72.0" layoutX="123.0" layoutY="14.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@StoreItems/coffee.gif" />
+                           </image>
+                        </ImageView>
+                        <ImageView fitHeight="65.0" fitWidth="72.0" layoutX="205.0" layoutY="14.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@StoreItems/golden_egg.gif" />
+                           </image>
+                        </ImageView>
+                        <TextArea layoutX="164.0" layoutY="75.0" prefHeight="63.0" prefWidth="188.0" text="To use an item&#10;&#10;Click on it and click &quot;Use Item&quot;" />
+                     </children>
+                  </AnchorPane>
+               </children>
+            </VBox>
+         </bottom>
+      </BorderPane>
+   </children>
+</Group>

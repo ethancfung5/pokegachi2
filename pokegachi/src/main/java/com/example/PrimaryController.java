@@ -148,6 +148,10 @@ public class PrimaryController {
     private void switchToMain() throws IOException {
         Transistions.switchToMain();
     }
+    @FXML
+    private void switchToTutorialOne() throws IOException {
+        Transistions.startTutorial();
+    }
 
     /**
      * Switch to the "Third Screen" screen.
