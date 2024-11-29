@@ -95,9 +95,9 @@ public class SettingsController implements Initializable {
         try {
             // Read file content
             JSONObject savedGameData;
-            URL url = getClass().getResource("./parentControls.json");
-            System.out.println("Directory of ./ is: " + url.getPath());
-            File file = new File(url.getPath());
+            String relativePath = "src/main/resources/com/example/parentControls.json";
+            Path resourcePath = Path.of(relativePath).toAbsolutePath();
+            File file = resourcePath.toFile();
             String fileContent = Files.readString(file.toPath());
             // Parse JSON content using org.json.JSONObject
             savedGameData = new JSONObject(fileContent);
