@@ -430,7 +430,7 @@ public class MainGameController implements Initializable {
             pet.setSleepiness(Math.max(pet.getSleepiness() - 10, 0.0));
 
             // Update UI and data
-            // updatePetData();
+            updatePetData();
         }
     }
 
@@ -446,9 +446,10 @@ public class MainGameController implements Initializable {
             // Perform action related to "exercise"
             pet.setHappiness(Math.min(pet.getHappiness() + 20, 100.0));
             pet.setHealth(Math.min(pet.getHealth() + 10, 100.0));
+            pet.setHunger(Math.max(pet.getHealth() - 25, 0.0));
 
             // Update UI and data
-            // updatePetData();
+            updatePetData();
         }
     }
 
@@ -462,10 +463,13 @@ public class MainGameController implements Initializable {
             vetButton.setDisable(true);
 
             // Perform action related to "visit vet"
-            pet.setHealth(Math.min(pet.getHealth() + 30, 100.0));
+            pet.setHealth(Math.min(pet.getHealth() + 10, 100.0));
+            pet.setHappiness(Math.min(pet.getHappiness() + 5, 100.0));
+            pet.setHunger(Math.min(pet.getHunger() + 5, 100.0));
+            pet.setSleepiness(Math.min(pet.getSleepiness() + 5, 100.0));
 
             // Update UI and data
-            // updatePetData();
+            updatePetData();
         }
     }
 }

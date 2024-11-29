@@ -93,6 +93,7 @@ public class NewGameController extends Application {
         // Example: App.setRoot("mainGame"); (Ensure App handles this properly)
         System.out.println("Navigating to the main game...");
     }
+
     // Method to handle the submit button click
     @FXML
     private void handleSubmit() {
@@ -233,6 +234,9 @@ public class NewGameController extends Application {
                 "            ]\n" +
                 "        },\n" +
                 "        \"Timer\": {\n" +
+                "            \"playCooldown\": 0,\n" +
+                "            \"vetCooldown\": 0,\n" +
+                "            \"exerciseCooldown\": 0,\n" +
                 "            \"Break\": false,\n" +
                 "            \"Time\": 1500 \n" +
                 "        }\n" +
