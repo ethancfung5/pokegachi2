@@ -9,7 +9,9 @@ import java.util.TimerTask;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
-
+import javafx.scene.Scene;
+import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyEvent;
 import javafx.collections.ObservableList;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
@@ -60,12 +62,27 @@ public class MainGameController implements Initializable {
     private PomodoroTimer pomodoroTimer = PomodoroTimer.getInstance();
 
     private SaveFileManager saveFileManager = new SaveFileManager();
-
+    private Transistions transistions = new Transistions();
     @FXML
     private void switchToPrimary() throws IOException {
+        stopTimeline();
         Transistions.switchToPrimary();
     }
 
+    private void setupKeybinds() {
+        // Get the current scene
+        Scene scene = App.getScene();
+        // Add an event handler for key presses
+        scene.addEventHandler(KeyEvent.KEY_PRESSED, event -> {
+            if (event.getCode() == KeyCode.ESCAPE) { // Detect Esc key press
+                try {
+                    Transistions.switchToPrimary();
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+            }
+        });
+    }
     public void gameLoop() {
         Image image = null;
         if (!pet.isResting() && pet.getHappiness() == 0) {
@@ -144,10 +161,12 @@ public class MainGameController implements Initializable {
     }
 
     public void switchToStore() throws IOException {
+        stopTimeline();
         Transistions.switchToStore();
     }
 
     public void switchToInventory() throws IOException {
+        stopTimeline();
         Transistions.switchToInventory();
     }
 
@@ -155,6 +174,7 @@ public class MainGameController implements Initializable {
     public void initialize(URL url, ResourceBundle resources) {
         // Initialize data
         System.out.println(pomodoroTimer.getTime());
+        setupKeybinds();
         updateTime();
         ObservableList<PieChart.Data> data;
         if (!pomodoroTimer.isBreaking()) {
@@ -186,15 +206,24 @@ public class MainGameController implements Initializable {
             Timer.setRotate(-90);
 
             // Create Timeline to update the chart every second
-            timeline = new Timeline(new KeyFrame(Duration.seconds(1), e -> changeTime()));
-            timeline.setCycleCount(Timeline.INDEFINITE); // Run indefinitely
+            if(timeline == null) {
+                timeline = new Timeline(new KeyFrame(Duration.seconds(1), e -> changeTime()));
+                timeline.setCycleCount(Timeline.INDEFINITE); // Run indefinitely
+            }
+
             startUpdating();
             startGameLoop();
             pet.startGameTickTimer();
+            
         } catch (Exception e) {
             // TODO Auto-generated catch block
         }
 
+    }
+    public void stopTimeline() {
+        if (timeline != null) {
+            timeline.stop();
+        }
     }
 
     public void startUpdating() {
@@ -255,7 +284,7 @@ public class MainGameController implements Initializable {
 
     public void changeTime() {
         try {
-
+            System.out.println("timer");
             pomodoroTimer.setTime(pomodoroTimer.getTime() - 1);
             updateTime();
             ObservableList<PieChart.Data> data = Timer.getData();
