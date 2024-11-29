@@ -355,15 +355,15 @@ public class MainGameController implements Initializable {
 
     @FXML
     public void play() {
-        pet.setHappiness(min(pet.getHappiness() + 35, 100.0));
-        pet.setSleepiness(max(pet.getSleepiness() - 15, 0.0));
+        pet.setHappiness(min(pet.getHappiness() + 25, 100.0));
+        pet.setSleepiness(max(pet.getSleepiness() - 10, 0.0));
         updatePetData();
     }
 
     @FXML
     public void exercise() {
-        pet.setHappiness(min(pet.getHappiness() + 40, 100.0));
-        pet.setHunger(max(pet.getHunger() - 20, 0.0));
+        pet.setHappiness(min(pet.getHappiness() + 30, 100.0));
+        pet.setHunger(max(pet.getHunger() - 15, 0.0));
         updatePetData();
     }
 
