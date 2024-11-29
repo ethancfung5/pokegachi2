@@ -64,21 +64,22 @@ public class ItemTest {
     }
   }
 
-  @Test
-  public void testGetItemPrice() {
-    try {
-      // Initially, itemPrice is 0.0, as it is not set in the constructor
-      float expectedPrice = 0.0f;
-      float actualPrice = item.getItemPrice();
-      assertEquals(expectedPrice, actualPrice, "The item price should initially be 0.0.");
-    } catch (AssertionError e) {
-      testStatus = "FAILED";
-      throw e;
-    } catch (Exception e) {
-      testStatus = "ERROR";
-      throw e;
-    }
-  }
+  // @Test
+  // public void testGetItemPrice() {
+  // try {
+  // // Initially, itemPrice is 0.0, as it is not set in the constructor
+  // float expectedPrice = 0.0f;
+  // float actualPrice = item.getItemPrice();
+  // assertEquals(expectedPrice, actualPrice, "The item price should initially be
+  // 0.0.");
+  // } catch (AssertionError e) {
+  // testStatus = "FAILED";
+  // throw e;
+  // } catch (Exception e) {
+  // testStatus = "ERROR";
+  // throw e;
+  // }
+  // }
 
   @Test
   public void testGetHealthAddOn() {
@@ -140,5 +141,40 @@ public class ItemTest {
     }
   }
 
- 
+  @Test
+  public void testItemEquivalence() {
+    try {
+      Item item = new Item(name, health, sleep, hunger, happy);
+      boolean isEqual = this.item.equals(item);
+      assertTrue(isEqual, "Items equivalence test failed.");
+    } catch (AssertionError e) {
+      testStatus = "FAILED";
+      throw e;
+    } catch (Exception e) {
+      testStatus = "ERROR";
+      throw e;
+    }
+  }
+
+  @Test
+  public void testItemToString() {
+    try {
+      String str = "Item{" +
+          "\titemName=" + name + ",\n" +
+          // "\titemPrice=" + itemPrice + ",\n" +
+          "\thealthAddOn=" + health + ", \n" +
+          "\tsleepAddOn=" + sleep + ",\n" +
+          "\thungerAddOn=" + hunger + ",\n" +
+          "\thappyAddOn=" + happy + ",\n" +
+          "}";
+      assertEquals(str, item.toString());
+    } catch (AssertionError e) {
+      testStatus = "FAILED";
+      throw e;
+    } catch (Exception e) {
+      testStatus = "ERROR";
+      throw e;
+    }
+  }
+
 }

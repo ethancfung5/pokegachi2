@@ -25,103 +25,103 @@ public class SaveFileManager {
     Pet pet = Pet.getInstance();
     PomodoroTimer pomodoroTimer = PomodoroTimer.getInstance();
     List<Map.Entry<Item, Integer>> itemsList = Inventory.getInstance().getItems()
-            .entrySet()
-            .stream()
-            .sorted(Map.Entry.comparingByKey(Comparator.comparing(Item::toString))) // Sort lexicographically by Item's toString()
-            .toList();
-
+        .entrySet()
+        .stream()
+        .sorted(Map.Entry.comparingByKey(Comparator.comparing(Item::toString))) // Sort lexicographically by Item's
+                                                                                // toString()
+        .toList();
 
     return "{\n" +
-    "    \"Player\": {\n" +
-    "       \"Balance\":" + Player.getInstance().getBalance() + ",\n" +
-    "        \"Pet\": {\n" +
-    "            \"name\": \"" + pet.getName() + "\",\n" +
-    "            \"species\": \"" + pet.getSpecies() + "\",\n" +
-    "            \"Evolution\": " + pet.getEvolution() + ",\n" +
-    "            \"isDead\": " + pet.isDead() + ",\n" +
-    "            \"Health\": " + pet.getHealth() + ",\n" +
-    "            \"Hunger\": " + pet.getHunger() + ",\n" +
-    "            \"Sleepiness\": " + pet.getSleepiness() + ",\n" +
-    "            \"Happiness\": " + pet.getHappiness() + ",\n" +
-    "            \"resting\": " + pet.isResting() + "\n" +
-    "        },\n" +
-    "        \"Inventory\": {\n" +
-    "            \"Items\": [\n" +
-    "                {\n" +
-    "                    \"Pizza\": {\n" +
-    "                        \"healthAddOn\": 10,\n" +
-    "                        \"sleepAddOn\": 0,\n" +
-    "                        \"hungerAddOn\": 20,\n" +
-    "                        \"happyAddOn\": 10,\n" +
-    "                        \"itemName\": \"Pizza\",\n" +
-    "                        \"itemPrice\": 5\n" +
-    "                    },\n" +
-    "                    \"quantity\":" + itemsList.get(3).getValue() + "\n" +
-    "                },\n" +
-    "                {\n" +
-    "                    \"GoldenEgg\": {\n" +
-    "                        \"healthAddOn\": 100,\n" +
-    "                        \"sleepAddOn\": 100,\n" +
-    "                        \"hungerAddOn\": 0,\n" +
-    "                        \"happyAddOn\": 100,\n" +
-    "                        \"itemName\": \"GoldenEgg\",\n" +
-    "                        \"itemPrice\": 50\n" +
-    "                    },\n" +
-    "                    \"quantity\":" + itemsList.get(2).getValue() + "\n" +
-    "                },\n" +
-    "                {\n" +
-    "                    \"Ramen\": {\n" +
-    "                        \"healthAddOn\": 15,\n" +
-    "                        \"sleepAddOn\": 0,\n" +
-    "                        \"hungerAddOn\": 30,\n" +
-    "                        \"happyAddOn\": 3,\n" +
-    "                        \"itemName\": \"Ramen\",\n" +
-    "                        \"itemPrice\": 5\n" +
-    "                    },\n" +
-    "                    \"quantity\":" + itemsList.get(4).getValue()  + "\n" +
-    "                },\n" +
-    "                {\n" +
-    "                    \"Coffee\": {\n" +
-    "                        \"healthAddOn\": 5,\n" +
-    "                        \"sleepAddOn\": 20,\n" +
-    "                        \"hungerAddOn\": 10,\n" +
-    "                        \"happyAddOn\": 3,\n" +
-    "                        \"itemName\": \"Coffee\",\n" +
-    "                        \"itemPrice\": 5\n" +
-    "                    },\n" +
-    "                    \"quantity\":" + itemsList.get(1).getValue() + "\n" +
-    "                },\n" +
-    "                {\n" +
-    "                    \"WickedHat\": {\n" +
-    "                        \"healthAddOn\": 0,\n" +
-    "                        \"sleepAddOn\": 0,\n" +
-    "                        \"hungerAddOn\": 0,\n" +
-    "                        \"happyAddOn\": 25,\n" +
-    "                        \"itemName\": \"WickedHat\",\n" +
-    "                        \"itemPrice\": 5\n" +
-    "                    },\n" +
-    "                    \"quantity\":" + itemsList.get(5).getValue() + "\n" +
-    "                },\n" +
-    "                {\n" +
-    "                    \"Ball\": {\n" +
-    "                        \"healthAddOn\": 0,\n" +
-    "                        \"sleepAddOn\": 0,\n" +
-    "                        \"hungerAddOn\": 0,\n" +
-    "                        \"happyAddOn\": 25,\n" +
-    "                        \"itemName\": \"Ball\",\n" +
-    "                        \"itemPrice\": 5\n" +
-    "                    },\n" +
-    "                    \"quantity\":" + itemsList.get(0).getValue() + "\n" +
-    "                }\n" +
-    "            ]\n" +
-    "        },\n" +
-    "        \"Timer\": {\n" +
-    "            \"Break\": " + pomodoroTimer.isBreaking() + ",\n" +
-    "            \"Time\": " + pomodoroTimer.getTime() + "\n" +
-    "        }\n" +
-    "    }\n" +
-    "}";
-}
+        "    \"Player\": {\n" +
+        "       \"Balance\":" + Player.getInstance().getBalance() + ",\n" +
+        "        \"Pet\": {\n" +
+        "            \"name\": \"" + pet.getName() + "\",\n" +
+        "            \"species\": \"" + pet.getSpecies() + "\",\n" +
+        "            \"Evolution\": " + pet.getEvolution() + ",\n" +
+        "            \"isDead\": " + pet.isDead() + ",\n" +
+        "            \"Health\": " + pet.getHealth() + ",\n" +
+        "            \"Hunger\": " + pet.getHunger() + ",\n" +
+        "            \"Sleepiness\": " + pet.getSleepiness() + ",\n" +
+        "            \"Happiness\": " + pet.getHappiness() + ",\n" +
+        "            \"resting\": " + pet.isResting() + "\n" +
+        "        },\n" +
+        "        \"Inventory\": {\n" +
+        "            \"Items\": [\n" +
+        "                {\n" +
+        "                    \"Pizza\": {\n" +
+        "                        \"healthAddOn\": 10,\n" +
+        "                        \"sleepAddOn\": 0,\n" +
+        "                        \"hungerAddOn\": 20,\n" +
+        "                        \"happyAddOn\": 10,\n" +
+        "                        \"itemName\": \"Pizza\",\n" +
+        "                        \"itemPrice\": 5\n" +
+        "                    },\n" +
+        "                    \"quantity\":" + itemsList.get(3).getValue() + "\n" +
+        "                },\n" +
+        "                {\n" +
+        "                    \"GoldenEgg\": {\n" +
+        "                        \"healthAddOn\": 100,\n" +
+        "                        \"sleepAddOn\": 100,\n" +
+        "                        \"hungerAddOn\": 0,\n" +
+        "                        \"happyAddOn\": 100,\n" +
+        "                        \"itemName\": \"GoldenEgg\",\n" +
+        "                        \"itemPrice\": 50\n" +
+        "                    },\n" +
+        "                    \"quantity\":" + itemsList.get(2).getValue() + "\n" +
+        "                },\n" +
+        "                {\n" +
+        "                    \"Ramen\": {\n" +
+        "                        \"healthAddOn\": 15,\n" +
+        "                        \"sleepAddOn\": 0,\n" +
+        "                        \"hungerAddOn\": 30,\n" +
+        "                        \"happyAddOn\": 3,\n" +
+        "                        \"itemName\": \"Ramen\",\n" +
+        "                        \"itemPrice\": 5\n" +
+        "                    },\n" +
+        "                    \"quantity\":" + itemsList.get(4).getValue() + "\n" +
+        "                },\n" +
+        "                {\n" +
+        "                    \"Coffee\": {\n" +
+        "                        \"healthAddOn\": 5,\n" +
+        "                        \"sleepAddOn\": 20,\n" +
+        "                        \"hungerAddOn\": 10,\n" +
+        "                        \"happyAddOn\": 3,\n" +
+        "                        \"itemName\": \"Coffee\",\n" +
+        "                        \"itemPrice\": 5\n" +
+        "                    },\n" +
+        "                    \"quantity\":" + itemsList.get(1).getValue() + "\n" +
+        "                },\n" +
+        "                {\n" +
+        "                    \"WickedHat\": {\n" +
+        "                        \"healthAddOn\": 0,\n" +
+        "                        \"sleepAddOn\": 0,\n" +
+        "                        \"hungerAddOn\": 0,\n" +
+        "                        \"happyAddOn\": 25,\n" +
+        "                        \"itemName\": \"WickedHat\",\n" +
+        "                        \"itemPrice\": 5\n" +
+        "                    },\n" +
+        "                    \"quantity\":" + itemsList.get(5).getValue() + "\n" +
+        "                },\n" +
+        "                {\n" +
+        "                    \"Ball\": {\n" +
+        "                        \"healthAddOn\": 0,\n" +
+        "                        \"sleepAddOn\": 0,\n" +
+        "                        \"hungerAddOn\": 0,\n" +
+        "                        \"happyAddOn\": 25,\n" +
+        "                        \"itemName\": \"Ball\",\n" +
+        "                        \"itemPrice\": 5\n" +
+        "                    },\n" +
+        "                    \"quantity\":" + itemsList.get(0).getValue() + "\n" +
+        "                }\n" +
+        "            ]\n" +
+        "        },\n" +
+        "        \"Timer\": {\n" +
+        "            \"Break\": " + pomodoroTimer.isBreaking() + ",\n" +
+        "            \"Time\": " + pomodoroTimer.getTime() + "\n" +
+        "        }\n" +
+        "    }\n" +
+        "}";
+  }
 
   public void writeSaveFile() throws IOException {
     String jsonString = saveGameData();
@@ -168,49 +168,49 @@ public class SaveFileManager {
         JSONArray itemsArray = inventoryJson.getJSONArray("Items");
 
         // Create a list to hold items and their quantities
-  List<Map.Entry<Item, Integer>> itemEntries = new ArrayList<>();
+        List<Map.Entry<Item, Integer>> itemEntries = new ArrayList<>();
 
-  for (int i = 0; i < itemsArray.length(); i++) {
-      JSONObject itemObject = itemsArray.getJSONObject(i);
-      
-      // Parse the item details
-      JSONObject itemJson = null;
+        for (int i = 0; i < itemsArray.length(); i++) {
+          JSONObject itemObject = itemsArray.getJSONObject(i);
 
-      // Find the key that is not "quantity"
-      for (String key : itemObject.keySet()) {
-          if (!key.equals("quantity")) {
+          // Parse the item details
+          JSONObject itemJson = null;
+
+          // Find the key that is not "quantity"
+          for (String key : itemObject.keySet()) {
+            if (!key.equals("quantity")) {
               itemJson = itemObject.getJSONObject(key);
               break;
+            }
           }
-      }
-      System.out.println(itemJson.getString("itemName"));
-      if (itemJson != null) {
-          Item item = new Item(
-              itemJson.getString("itemName"),
-              itemJson.getInt("healthAddOn"),
-              itemJson.getInt("sleepAddOn"),
-              itemJson.getInt("hungerAddOn"),
-              itemJson.getInt("happyAddOn")
-          );
+          System.out.println(itemJson.getString("itemName"));
+          if (itemJson != null) {
+            Item item = new Item(
+                itemJson.getString("itemName"),
+                // itemJson.getInt("itemPrice"),
+                itemJson.getInt("healthAddOn"),
+                itemJson.getInt("sleepAddOn"),
+                itemJson.getInt("hungerAddOn"),
+                itemJson.getInt("happyAddOn"));
 
-          // Retrieve the item's quantity
-          int quantity = itemObject.getInt("quantity");
+            // Retrieve the item's quantity
+            int quantity = itemObject.getInt("quantity");
 
-          // Add the item and its quantity to the list
-          itemEntries.add(Map.entry(item, quantity));
-      } else {
-          System.err.println("Item JSON not found in object: " + itemObject);
-      }
-  }
+            // Add the item and its quantity to the list
+            itemEntries.add(Map.entry(item, quantity));
+          } else {
+            System.err.println("Item JSON not found in object: " + itemObject);
+          }
+        }
 
-  // Sort the items lexicographically by the item's name
-  itemEntries.sort(Comparator.comparing(entry -> entry.getKey().getItemName()));
-  // Add the sorted items to the inventory
-  for (Map.Entry<Item, Integer> entry : itemEntries) {
-      System.out.println(entry.getKey());
-      System.out.println(entry.getValue());
-      inventory.addItem(entry.getKey(), entry.getValue());
-  }
+        // Sort the items lexicographically by the item's name
+        itemEntries.sort(Comparator.comparing(entry -> entry.getKey().getItemName()));
+        // Add the sorted items to the inventory
+        for (Map.Entry<Item, Integer> entry : itemEntries) {
+          System.out.println(entry.getKey());
+          System.out.println(entry.getValue());
+          inventory.addItem(entry.getKey(), entry.getValue());
+        }
       }
 
       // Parse the "Timer" object
