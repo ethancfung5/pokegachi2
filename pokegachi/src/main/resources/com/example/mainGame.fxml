@@ -11,11 +11,12 @@
 
 <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.MainGameController">
    <children>
-      <PieChart fx:id="Timer" clockwise="false" labelsVisible="false" layoutX="292.0" layoutY="81.0" legendVisible="false" prefHeight="237.0" prefWidth="262.0" />
-      <ProgressBar fx:id="health" layoutX="32.0" layoutY="280.0" prefHeight="26.0" prefWidth="150.0" progress="1.0" style="-fx-accent: #ff0000;" />
-      <ProgressBar fx:id="happiness" layoutX="32.0" layoutY="337.0" prefHeight="23.0" prefWidth="150.0" progress="1.0" style="-fx-accent: #FFFF99;" />
-      <ProgressBar fx:id="sleepiness" layoutX="32.0" layoutY="366.0" prefHeight="26.0" prefWidth="150.0" progress="1.0" style="-fx-accent: #aaaaff;" />
-      <ImageView fx:id="Character" fitHeight="141.0" fitWidth="135.0" layoutX="41.0" layoutY="106.0" pickOnBounds="true" preserveRatio="true">
+      <Button fx:id="switchToMainButton" alignment="CENTER" contentDisplay="CENTER" layoutX="14.0" layoutY="18.0" mnemonicParsing="false" text="Main Menu" onAction="#switchToPrimary"/>
+      <PieChart fx:id="Timer" clockwise="false" labelsVisible="false" layoutX="186.0" layoutY="48.0" legendVisible="false" prefHeight="237.0" prefWidth="262.0" />
+      <ProgressBar fx:id="health" layoutX="32.0" layoutY="286.0" prefHeight="20.0" prefWidth="120.0" progress="1.0" style="-fx-accent: #ff0000;" />
+      <ProgressBar fx:id="happiness" layoutX="32.0" layoutY="340.0" prefHeight="20.0" prefWidth="120.0" progress="1.0" style="-fx-accent: #FFFF99;" />
+      <ProgressBar fx:id="sleepiness" layoutX="32.0" layoutY="372.0" prefHeight="20.0" prefWidth="120.0" progress="1.0" style="-fx-accent: #aaaaff;" />
+      <ImageView fx:id="Character" fitHeight="87.0" fitWidth="93.0" layoutX="50.0" layoutY="160.0" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@sprites/chad1.gif" />
          </image>
@@ -28,8 +29,8 @@
             <Font size="26.0" />
          </font>
       </Text>
-      <Text fx:id="balance" layoutX="14.0" layoutY="32.0" strokeType="OUTSIDE" strokeWidth="0.0" text="\$0" />
-      <ProgressBar fx:id="hunger" layoutX="32.0" layoutY="306.0" prefHeight="26.0" prefWidth="150.0" progress="1.0" style="-fx-accent: #fe2fff;" />
+      <Text fx:id="balance" layoutX="120.0" layoutY="36.0" strokeType="OUTSIDE" strokeWidth="0.0" text="\$0" />
+      <ProgressBar fx:id="hunger" layoutX="32.0" layoutY="312.0" prefHeight="20.0" prefWidth="120.0" progress="1.0" style="-fx-accent: #fe2fff;" />
       <ImageView fitHeight="24.0" fitWidth="23.0" layoutX="3.0" layoutY="285.0" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@statisticImages/health.png" />
