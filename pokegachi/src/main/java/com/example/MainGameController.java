@@ -62,7 +62,6 @@ public class MainGameController implements Initializable {
     private PomodoroTimer pomodoroTimer = PomodoroTimer.getInstance();
 
     private SaveFileManager saveFileManager = new SaveFileManager();
-    private Transistions transistions = new Transistions();
     @FXML
     private void switchToPrimary() throws IOException {
         stopTimeline();

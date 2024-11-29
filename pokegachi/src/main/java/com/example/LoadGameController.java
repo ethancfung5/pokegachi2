@@ -242,7 +242,4 @@ public class LoadGameController extends Application {
     processFile(file);
   }
 
-  public static void main(String[] args) {
-    launch();
-  }
 }

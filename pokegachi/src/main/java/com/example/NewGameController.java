@@ -49,10 +49,6 @@ public class NewGameController extends Application {
 
     private SaveFileManager saveFileManager = new SaveFileManager();
 
-    public static void main(String[] args) {
-        launch(args); // Launch the JavaFX application
-    }
-
     @Override
     public void start(Stage primaryStage) throws Exception {
         // Create and show the initial scene (with a placeholder label)
