@@ -142,11 +142,53 @@ public class ItemTest {
   }
 
   @Test
+  public void testItemEqual() {
+    try {
+      Item newItem = new Item(name, health, sleep, hunger, happy);
+      boolean isEqual = this.item.equals(newItem);
+      assertTrue(isEqual, "Items equal test failed.");
+    } catch (AssertionError e) {
+      testStatus = "FAILED";
+      throw e;
+    } catch (Exception e) {
+      testStatus = "ERROR";
+      throw e;
+    }
+  }
+
+  @Test
   public void testItemEquivalence() {
     try {
-      Item item = new Item(name, health, sleep, hunger, happy);
-      boolean isEqual = this.item.equals(item);
-      assertTrue(isEqual, "Items equivalence test failed.");
+      Item newItem = new Item(name, health, sleep, hunger, happy);
+      assertEquals(item, newItem, "Items equivalence test failed.");
+    } catch (AssertionError e) {
+      testStatus = "FAILED";
+      throw e;
+    } catch (Exception e) {
+      testStatus = "ERROR";
+      throw e;
+    }
+  }
+
+  @Test
+  public void testItemNull() {
+    try {
+      boolean isEqual = this.item.equals(null);
+      assertTrue(!isEqual, "Items null test failed.");
+    } catch (AssertionError e) {
+      testStatus = "FAILED";
+      throw e;
+    } catch (Exception e) {
+      testStatus = "ERROR";
+      throw e;
+    }
+  }
+
+  @Test
+  public void testItemNotEqual() {
+    try {
+      Item newItem = new Item(name + "Hi", health + 1, sleep + 1, hunger + 1, happy + 1);
+      assertNotEquals(item, newItem, "Item not equal test failed.");
     } catch (AssertionError e) {
       testStatus = "FAILED";
       throw e;
