@@ -158,7 +158,6 @@ public class InventoryController implements Initializable {
         List<Map.Entry<Item, Integer>> itemsList = inventory.getItems()
                 .entrySet()
                 .stream()
-                .filter(entry -> entry.getValue() > 0)
                 .sorted(Map.Entry.comparingByKey(Comparator.comparing(Item::getItemName)))
                 .toList();
 

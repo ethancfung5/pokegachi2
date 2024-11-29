@@ -66,6 +66,7 @@ public class LoadGameController extends Application {
 
   public void initialize() {
     try {
+
       loadImage();
       okayButton.setOnAction(event -> handleOkayButtonAction(event));
       cancelButton.setOnAction(event -> handleCancelButtonAction(event));
