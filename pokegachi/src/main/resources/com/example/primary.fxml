@@ -3,47 +3,79 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Text?>
 
-<StackPane alignment="CENTER" xmlns="http://javafx.com/javafx/23.0.1"
-   xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.PrimaryController">
+<AnchorPane prefHeight="480.0" prefWidth="640.0" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.PrimaryController">
    <children>
-      <!-- Main UI -->
-      <VBox fx:id="mainVBox" alignment="CENTER" spacing="20.0">
-         <children>
-            <Label text="Pokegachi" />
-            <Button fx:id="primaryButton" onAction="#switchToNewGame" text="New Game" />
-            <Button fx:id="loadButton" mnemonicParsing="false" onAction="#switchToLoadGame"
-               text="Load Game" />
-            <Button fx:id="mainButton" mnemonicParsing="false" onAction="#switchToMain"
-               text="Main Game" />
-            <Button fx:id="tutorialButton" mnemonicParsing="false" onAction="#switchToThird"
-               text="Tutorial" />
-            <!-- <Button fx:id="settingButton" mnemonicParsing="false" onAction="#switchToSettings"
-               text="Settings" /> -->
-            <Button fx:id="parentalControlButton" mnemonicParsing="false" onAction="#switchToLogIn"
-               text="Parental Controls" />
-            <Button fx:id="closeButton" mnemonicParsing="false" onAction="#exit" text="Exit" />
-         </children>
-         <padding>
-            <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
-         </padding>
-      </VBox>
+      <ImageView fitHeight="705.0" fitWidth="1053.0" layoutX="-107.0" layoutY="-149.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@sprites/background.png" />
+         </image>
+      </ImageView>
 
-      <!-- Overlay -->
-      <VBox fx:id="overlayVBox" alignment="CENTER" prefHeight="279.0" prefWidth="175.0"
-         spacing="10.0" style="-fx-background-color: rgba(0, 0, 0, 0.7);"
-         StackPane.alignment="TOP_CENTER">
+                        <!-- Overlay -->
+      <VBox fx:id="overlayVBox" alignment="CENTER" layoutX="52.0" layoutY="14.0" prefHeight="372.0" prefWidth="508.0" spacing="10.0" style="-fx-background-color: rgba(0, 0, 0, 0.7);">
          <children>
             <Label style="-fx-font-size: 24; -fx-text-fill: white;" text="Cannot Play" />
-            <Button fx:id="parentalControlButton1" mnemonicParsing="false" onAction="#switchToLogIn"
-               text="Parental Controls" />
+            <Button fx:id="parentalControlButton1" mnemonicParsing="false" onAction="#switchToLogIn" text="Parental Controls" />
             <Button fx:id="closeButton1" mnemonicParsing="false" onAction="#exit" text="Exit" />
          </children>
          <padding>
             <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
          </padding>
       </VBox>
+      <StackPane alignment="CENTER" layoutX="14.0" layoutY="8.0" />
+      <!-- Main UI -->
+      <VBox fx:id="mainVBox" alignment="CENTER" layoutX="196.0" layoutY="27.0" spacing="20.0">
+         <children>
+            <ImageView fitHeight="150.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@sprites/file.png" />
+               </image>
+            </ImageView>
+            <Button fx:id="primaryButton" onAction="#switchToNewGame" text="New Game" />
+            <Button fx:id="loadButton" mnemonicParsing="false" onAction="#switchToLoadGame" text="Load Game" />
+            <Button fx:id="mainButton" mnemonicParsing="false" onAction="#switchToMain" text="Main Game" />
+            <Button fx:id="tutorialButton" mnemonicParsing="false" onAction="#switchToThird" text="Tutorial" />
+            <!-- <Button fx:id="settingButton" mnemonicParsing="false" onAction="#switchToSettings"
+               text="Settings" /> -->
+            <Button fx:id="parentalControlButton" mnemonicParsing="false" onAction="#switchToLogIn" text="Parental Controls" />
+            <Button fx:id="closeButton" mnemonicParsing="false" onAction="#exit" text="Exit" />
+         </children>
+         <padding>
+            <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+         </padding>
+      </VBox>
+      <ImageView fitHeight="94.0" fitWidth="98.0" layoutX="60.0" layoutY="62.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@sprites/bulb1.gif" />
+         </image>
+      </ImageView>
+      <ImageView fitHeight="92.0" fitWidth="100.0" layoutX="467.0" layoutY="138.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@sprites/squirt1.gif" />
+         </image>
+      </ImageView>
+      <ImageView fitHeight="82.0" fitWidth="90.0" layoutX="121.0" layoutY="236.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@sprites/chad1.gif" />
+         </image>
+      </ImageView>
+      <VBox layoutX="411.0" layoutY="246.0" prefHeight="129.0" prefWidth="151.0">
+         <children>
+            <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Made By Group 9" />
+            <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Alex Nham" />
+            <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Ethan Fung" />
+            <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Thomas Vu" />
+            <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Rolex Brabander" />
+            <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Qingyue Chen" />
+            <Text strokeType="OUTSIDE" strokeWidth="0.0" text="CS2212 Western University" />
+         </children>
+      </VBox>
    </children>
-</StackPane>
+</AnchorPane>
