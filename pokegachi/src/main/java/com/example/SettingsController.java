@@ -38,11 +38,28 @@ public class SettingsController implements Initializable {
                 jsonRead = true;
             }
             if (totalStudyTime != null) {
-                totalStudyTime.setText(String.valueOf(totalTime));
-            }
-            if (averageStudyTime != null) {
-                averageStudyTime.setText(String.valueOf(totalTime / totalSessions));
-            }
+                int minutes = totalTime / 60;
+                int seconds = totalTime % 60;
+        
+                // Format the time as "minutes:seconds"
+                String formattedTime = String.format("%d minutes %02d seconds ", minutes, seconds);
+                System.out.println("test");
+                // Set the formatted time to the TextView
+                totalStudyTime.setText(formattedTime);
+              }
+              if (averageStudyTime != null && totalSessions > 0) {
+                int averageTimeInSeconds = totalTime / totalSessions;
+        
+                // Convert averageTimeInSeconds to minutes and seconds
+                int minutes = averageTimeInSeconds / 60;
+                int seconds = averageTimeInSeconds % 60;
+        
+                // Format the time as "minutes:seconds"
+                String formattedAverageTime = String.format("%d minutes %02d seconds", minutes, seconds);
+        
+                // Set the formatted time to the TextView
+                averageStudyTime.setText(formattedAverageTime);
+              }
         } catch (IOException e) {
             System.err.println("Error reading file: " + e.getMessage());
         }

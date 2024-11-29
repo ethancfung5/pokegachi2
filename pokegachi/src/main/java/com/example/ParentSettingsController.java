@@ -89,10 +89,27 @@ public class ParentSettingsController implements Initializable {
       }
 
       if (totalStudyTime != null) {
-        totalStudyTime.setText(String.valueOf(totalTime));
+        int minutes = totalTime / 60;
+        int seconds = totalTime % 60;
+
+        // Format the time as "minutes:seconds"
+        String formattedTime = String.format("%d:%02d", minutes, seconds);
+        System.out.println("test");
+        // Set the formatted time to the TextView
+        totalStudyTime.setText(formattedTime);
       }
-      if (averageStudyTime != null) {
-        averageStudyTime.setText(String.valueOf(totalTime / totalSessions));
+      if (averageStudyTime != null && totalSessions > 0) {
+        int averageTimeInSeconds = totalTime / totalSessions;
+
+        // Convert averageTimeInSeconds to minutes and seconds
+        int minutes = averageTimeInSeconds / 60;
+        int seconds = averageTimeInSeconds % 60;
+
+        // Format the time as "minutes:seconds"
+        String formattedAverageTime = String.format("%d:%02d", minutes, seconds);
+
+        // Set the formatted time to the TextView
+        averageStudyTime.setText(formattedAverageTime);
       }
 
     } catch (IOException e) {
@@ -194,6 +211,7 @@ public class ParentSettingsController implements Initializable {
       savedGameData = new JSONObject(fileContent);
       totalSessions = savedGameData.getInt("totalSessions");
       totalTime = savedGameData.getInt("totalTime");
+
       setEndTime(LocalTime.parse(savedGameData.getString("timeEnd")));
       setStartTime(LocalTime.parse(savedGameData.getString("timeStart")));
 
