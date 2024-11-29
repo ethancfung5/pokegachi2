@@ -170,7 +170,7 @@ private void removeKeybinds() {
     private void populateInventoryGrid() {
         inventoryGrid.getChildren().clear();
         int column = 0;
-
+    
         Map<String, String> itemToImageMap = Map.of(
                 "Pizza", "pizza-slice.gif",
                 "GoldenEgg", "golden_egg.gif",
@@ -179,49 +179,51 @@ private void removeKeybinds() {
                 "Ball", "ball.gif",
                 "WickedHat", "wickedhat.gif"
         );
+    
         List<Map.Entry<Item, Integer>> itemsList = inventory.getItems()
                 .entrySet()
                 .stream()
                 .sorted(Map.Entry.comparingByKey(Comparator.comparing(Item::getItemName)))
                 .toList();
-
-        // size of list up to 6
+    
         for (int i = 0; i < 6; i++) {
             VBox itemBox = new VBox();
             itemBox.setSpacing(5);
             itemBox.setAlignment(Pos.CENTER);
-
+    
             ImageView itemImage;
             Label quantityLabel;
-
+    
             if (i < itemsList.size()) {
                 Item item = itemsList.get(i).getKey();
                 int quantity = itemsList.get(i).getValue();
-
+    
                 String imageName = itemToImageMap.getOrDefault(item.getItemName(), "box.png");
                 itemImage = new ImageView(new Image(getClass().getResourceAsStream("/com/example/StoreItems/" + imageName)));
                 quantityLabel = new Label("x" + quantity);
                 quantityLabel.setStyle("-fx-font-size: 14px; -fx-font-weight: bold;");
-
+    
+                itemBox.setUserData(item); // Associate the item with the VBox
                 itemBox.setOnMouseClicked(event -> selectItem(itemBox, item));
             } else {
                 itemImage = new ImageView(new Image(getClass().getResourceAsStream("/com/example/StoreItems/box.png")));
                 quantityLabel = new Label("");
             }
-
+    
             itemImage.setFitWidth(50);
             itemImage.setFitHeight(50);
             itemImage.setPreserveRatio(true);
-
+    
             itemBox.getChildren().addAll(itemImage, quantityLabel);
             inventoryGrid.add(itemBox, column, 0);
-
+    
             column++;
         }
-
+    
         // Re-highlight the selected item after grid refresh
         maintainSelection();
     }
+    
 
     private void selectItem(VBox itemBox, Item item) {
         if (selectedItemBox != null) {
@@ -238,24 +240,19 @@ private void removeKeybinds() {
 
     private void maintainSelection() {
         if (selectedItem != null) {
-            List<Map.Entry<Item, Integer>> itemsList = inventory.getItems()
-                    .entrySet()
-                    .stream()
-                    .filter(entry -> entry.getValue() > 0)
-                    .sorted(Map.Entry.comparingByKey(Comparator.comparing(Item::getItemName)))
-                    .toList();
-
-            int column = 0;
-            for (Map.Entry<Item, Integer> entry : itemsList) {
-                if (entry.getKey().equals(selectedItem)) {
-                    VBox itemBox = (VBox) inventoryGrid.getChildren().get(column);
-                    selectItem(itemBox, selectedItem);
-                    break;
+            for (javafx.scene.Node node : inventoryGrid.getChildren()) {
+                if (node instanceof VBox itemBox) {
+                    Item associatedItem = (Item) itemBox.getUserData();
+                    if (selectedItem.equals(associatedItem)) {
+                        selectItem(itemBox, selectedItem);
+                        return; // Exit after finding and selecting the item
+                    }
                 }
-                column++;
             }
+            
         }
     }
+    
 
     @FXML
     private void consumeItem() {

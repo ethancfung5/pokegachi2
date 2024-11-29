@@ -10,7 +10,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Text?>
 
-<AnchorPane prefHeight="480.0" prefWidth="640.0" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.PrimaryController">
+<AnchorPane prefHeight="480.0" prefWidth="640.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.PrimaryController">
    <children>
       <ImageView fitHeight="705.0" fitWidth="1053.0" layoutX="-107.0" layoutY="-149.0" pickOnBounds="true" preserveRatio="true">
          <image>
@@ -65,7 +65,7 @@
             <Image url="@sprites/chad1.gif" />
          </image>
       </ImageView>
-      <VBox layoutX="411.0" layoutY="246.0" prefHeight="129.0" prefWidth="151.0">
+      <VBox layoutX="411.0" layoutY="246.0" prefHeight="129.0" prefWidth="151.0" style="-fx-background-color: #FFFFFF;">
          <children>
             <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Made By Group 9" />
             <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Alex Nham" />
