@@ -295,13 +295,13 @@ public class MainGameController implements Initializable {
                     vetButton.setDisable(vetCooldown > 0);
                     exerciseButton.setDisable(exerciseCooldown > 0);
 
-                    playCooldownLabel.setText(String.valueOf(playCooldown) + "s");
+                    playCooldownLabel.setText(formatTime(playCooldown));
                     playCooldownLabel.setStyle("-fx-text-fill: red; -fx-font-weight: bold;");
 
-                    vetCooldownLabel.setText(String.valueOf(vetCooldown) + "s");
+                    vetCooldownLabel.setText(formatTime(vetCooldown));
                     vetCooldownLabel.setStyle("-fx-text-fill: red; -fx-font-weight: bold;");
 
-                    exerciseCooldownLabel.setText(String.valueOf(exerciseCooldown) + "s");
+                    exerciseCooldownLabel.setText(formatTime(exerciseCooldown));
                     exerciseCooldownLabel.setStyle("-fx-text-fill: red;-fx-font-weight: bold;");
 
                 });
@@ -312,6 +312,13 @@ public class MainGameController implements Initializable {
 
         // Schedule the task to run at a fixed rate of 1 second
         scheduler.scheduleAtFixedRate(tickTask, 0, 1, TimeUnit.SECONDS);
+    }
+
+    // Convert seconds to mm:ss format
+    private String formatTime(int seconds) {
+        int minutes = seconds / 60; // Calculate minutes
+        int remainingSeconds = seconds % 60; // Calculate remaining seconds
+        return String.format("%02d:%02d", minutes, remainingSeconds); // Format as mm:ss
     }
 
     public void stopTimeline() {
