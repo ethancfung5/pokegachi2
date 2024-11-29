@@ -47,7 +47,7 @@ public class PrimaryController {
     private LocalTime start;        // earliest allowable play time
     private LocalTime end;          // latest allowable play time
     private int totalSessions;      // number of sessions played
-    private int totalTimePlayed;    // total time this game has been played, in minutes (NOTE: maybe we want seconds?)
+    private int totalTimePlayed;    // total time this game has been played, in seconds
 
     // for playtime
     private LocalTime sessionStartTime;
@@ -233,7 +233,7 @@ public class PrimaryController {
         // Debug output
         // System.out.printf("Start time: %s\nEnd time: %s\nDuration: %s\n", sessionStartTime.toString(), sessionEndTime.toString(), playDuration.toString());
         
-        savedGameData.put("totalTime", totalTimePlayed += playDuration.toMinutes());
+        savedGameData.put("totalTime", totalTimePlayed += playDuration.toSeconds());
         savedGameData.put("totalSessions", ++totalSessions);
 
         // Write the updated JSON object back to the file
