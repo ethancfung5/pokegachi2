@@ -67,6 +67,9 @@ public class StoreController {
     private Label happyStat;
 
     @FXML
+    private Label errorMessageLabel;
+
+    @FXML
     private ProgressBar health;
 
     @FXML
@@ -107,31 +110,32 @@ public class StoreController {
                     null // Pick result
             );
             try {
-            if (event.getCode() == KeyCode.B) { // Detect Esc key press
-                buyItem(dummyEvent);
+                if (event.getCode() == KeyCode.B) { // Detect Esc key press
+                    buyItem(dummyEvent);
 
-            } else if (event.getCode() == KeyCode.S) { // Detect Esc key press
-                sellItem(dummyEvent);
+                } else if (event.getCode() == KeyCode.S) { // Detect Esc key press
+                    sellItem(dummyEvent);
 
-            } else if (event.getCode() == KeyCode.G) { // Detect Esc key press
-                removeKeybinds();
-                Transistions.switchToMain();
+                } else if (event.getCode() == KeyCode.G) { // Detect Esc key press
+                    removeKeybinds();
+                    Transistions.switchToMain();
 
-            } else if (event.getCode() == KeyCode.I) { // Detect Esc key press
-                removeKeybinds();
-                Transistions.switchToInventory();
+                } else if (event.getCode() == KeyCode.I) { // Detect Esc key press
+                    removeKeybinds();
+                    Transistions.switchToInventory();
 
-            } else if (event.getCode() == KeyCode.ESCAPE) { // Detect Esc key press
-                removeKeybinds();
-                Transistions.switchToPrimary();
+                } else if (event.getCode() == KeyCode.ESCAPE) { // Detect Esc key press
+                    removeKeybinds();
+                    Transistions.switchToPrimary();
 
+                }
+            } catch (Exception e) {
+                e.printStackTrace();
             }
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
         });
 
     }
+
     private void removeKeybinds() {
         Scene scene = App.getScene();
         scene.setOnKeyPressed(null);
@@ -176,19 +180,26 @@ public class StoreController {
 
     private void loadStoreItems() {
         // Define metadata for each item with stats
-        storeItems.add(createItem("Pizza","Type: Food", "About: A delicious slice of pizza which restores health and hunger.", 5, 3,
+        storeItems.add(createItem("Pizza", "Type: Food",
+                "About: A delicious slice of pizza which restores health and hunger.", 5, 3,
                 "pizza-slice.gif", 10, 0, 20, 0));
-        storeItems.add(createItem("GoldenEgg", "Type: Gift", "About: A rare golden egg which has a cool side effect.", 50, 25,
-                "golden_egg.gif", 100, 100, 0, 100));
-        storeItems.add(createItem("Ramen", "Type: Food", "About: A warm bowl of ramen which boosts hunger and health.", 5, 3,
-                "ramen-cute-ramen.gif", 15, 0, 30, 5));
+        storeItems.add(
+                createItem("GoldenEgg", "Type: Gift", "About: A rare golden egg which has a cool side effect.", 50, 25,
+                        "golden_egg.gif", 100, 100, 0, 100));
+        storeItems.add(
+                createItem("Ramen", "Type: Food", "About: A warm bowl of ramen which boosts hunger and health.", 5, 3,
+                        "ramen-cute-ramen.gif", 15, 0, 30, 5));
         storeItems.add(createItem("Coffee",
-                "Type: Food", "About: A refreshing cup of coffee which wakes up your pet and reduces hunger and health.", 5, 3, "coffee.gif",
+                "Type: Food",
+                "About: A refreshing cup of coffee which wakes up your pet and reduces hunger and health.", 5, 3,
+                "coffee.gif",
                 5, 20, 5, 0));
-        storeItems.add(createItem("Ball", "Type: Gift", "About: A ball which greatly increases your pet's happiness.", 5, 3, "ball.gif", 0,
+        storeItems.add(createItem("Ball", "Type: Gift", "About: A ball which greatly increases your pet's happiness.",
+                5, 3, "ball.gif", 0,
                 0, 0, 25));
         storeItems.add(
-                createItem("WickedHat", "Type: Gift", "About: A hat found on the ground which is rumoured to make your pet look swaggy!", 5,
+                createItem("WickedHat", "Type: Gift",
+                        "About: A hat found on the ground which is rumoured to make your pet look swaggy!", 5,
                         3, "wickedhat.gif", 0, 0, 0, 25));
 
         // Load images into metadata
@@ -203,7 +214,8 @@ public class StoreController {
         }
     }
 
-    private Map<String, Object> createItem(String name, String type, String description, int buyPrice, int sellPrice, String image,
+    private Map<String, Object> createItem(String name, String type, String description, int buyPrice, int sellPrice,
+            String image,
             int healthAddOn, int sleepAddOn, int hungerAddOn, int happyAddOn) {
         Map<String, Object> item = new HashMap<>();
         item.put("name", name);
@@ -363,8 +375,12 @@ public class StoreController {
 
             // Refresh inventory display
             populateInventoryGrid();
+            errorMessageLabel.setVisible(false);
         } else {
             System.out.println("Not enough balance to buy " + currentItem.get("name"));
+            errorMessageLabel.setText("Not enough balance to buy " + currentItem.get("name"));
+            errorMessageLabel.setVisible(true); // Make the label visible
+            errorMessageLabel.setStyle("-fx-text-fill: red;"); // Set red col
         }
     }
 
@@ -393,8 +409,12 @@ public class StoreController {
 
             // Refresh inventory display
             populateInventoryGrid();
+            errorMessageLabel.setVisible(false);
         } else {
             System.out.println("No " + itemName + " left to sell.");
+            errorMessageLabel.setText("No " + itemName + " left to sell.");
+            errorMessageLabel.setVisible(true); // Make the label visible
+            errorMessageLabel.setStyle("-fx-text-fill: red;"); // Set red col
         }
     }
 
