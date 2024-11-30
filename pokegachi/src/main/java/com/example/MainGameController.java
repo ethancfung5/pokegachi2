@@ -88,6 +88,11 @@ public class MainGameController implements Initializable {
 
     private SaveFileManager saveFileManager = new SaveFileManager();
 
+    // Flags for allowing commands based on states
+    private boolean stateAllowsPlayButton;
+    private boolean stateAllowsVetButton;
+    private boolean stateAllowsExerciseButton;
+
     @FXML
     private void switchToPrimary() throws IOException {
         stopTimeline();
@@ -123,32 +128,61 @@ public class MainGameController implements Initializable {
     }
 
     public void gameLoop() {
-        Image image = null;
+        Image  image = null;
+        String imageResourcePath;
+
         if(pet.getHealth() <= 0) {
             pokeNameDied.setText(pet.getName() + "has died");
             deathScreen.setVisible(true);
             deathScreen.setDisable(false);
         }
-        if (!pet.isResting() && pet.getHappiness() == 0) {
-            image = new Image(getClass().getResourceAsStream(
-                    "sprites/" + pet.getSpecies().toLowerCase() + pet.getEvolution() + "_angry" + ".gif"));
-        } else if (!pet.isResting() && pet.getHunger() < 50) {
-            image = new Image(getClass().getResourceAsStream(
-                    "sprites/" + pet.getSpecies().toLowerCase() + pet.getEvolution() + "_hungry" + ".gif"));
-        } else if (!pet.isResting()) {
-            image = new Image(getClass()
-                    .getResourceAsStream("sprites/" + pet.getSpecies().toLowerCase() + pet.getEvolution() + ".gif"));
-        } else {
-            image = new Image(getClass().getResourceAsStream(
-                    "sprites/" + pet.getSpecies().toLowerCase() + pet.getEvolution() + "_sleep.gif"));
+
+        if (!pet.isResting() && pet.getHappiness() == 0) { // Angry state
+            System.out.println("Not resting, happiness at 0.");
+            imageResourcePath = "sprites/" + pet.getSpecies().toLowerCase() + pet.getEvolution() + "_angry" + ".gif";
+            // Can't do anything but play
+            stateAllowsExerciseButton = false;
+            stateAllowsVetButton      = false;
+            stateAllowsPlayButton     = true;
+        } else if (!pet.isResting() && pet.getHunger() < 50) { // Hungry state
+            System.out.println("Not resting, hunger less than 50.");
+            imageResourcePath = "sprites/" + pet.getSpecies().toLowerCase() + pet.getEvolution() + "_hungry" + ".gif";
+            
+            if (pet.getHunger() >= 25) { // so that it doesn't conflict with super hungry below
+                // all commands are allowed
+                stateAllowsExerciseButton = true;
+                stateAllowsVetButton      = true;
+                stateAllowsPlayButton     = true;
+            }
+        } else if (!pet.isResting()) { // Default state
+            System.out.println("Not resting, default.");
+            imageResourcePath = "sprites/" + pet.getSpecies().toLowerCase() + pet.getEvolution() + ".gif";
+            // all commands are allowed
+            stateAllowsExerciseButton = true;
+            stateAllowsVetButton      = true;
+            stateAllowsPlayButton     = true;
+        } else { // Sleeping state
+            System.out.println("Sleeping!");
+            imageResourcePath = "sprites/" + pet.getSpecies().toLowerCase() + pet.getEvolution() + "_sleep.gif";
+            stateAllowsExerciseButton = false;
+            stateAllowsVetButton      = false;
+            stateAllowsPlayButton     = false;
         }
 
+        image = new Image(getClass().getResourceAsStream(imageResourcePath));
         Character.setImage(image);
 
-        if (pet.getHappiness() < 25) {
+        // change colours based on low happiness, low hunger, or low sleep
+        if (pet.getHappiness() < 25) { // getting angry!
+            System.out.println("Happiness less than 25.");
             Background.setStyle("-fx-background-color: #8B0000;");
-        } else if (pet.getHunger() < 25) {
+        } else if (pet.getHunger() < 25) { // super hungry!
+            System.out.println("Hunger less than 25.");
             Background.setStyle("-fx-background-color: #8B8000;");
+            // can't do anything! Must go to inventory and feed!
+            stateAllowsExerciseButton = false;
+            stateAllowsVetButton      = false;
+            stateAllowsPlayButton     = false;
         } else if (pet.getSleepiness() < 25) {
             Background.setStyle("-fx-background-color: #00008B;");
         }
@@ -300,9 +334,14 @@ public class MainGameController implements Initializable {
                 pomodoroTimer.setExerciseCooldown(exerciseCooldown);
 
                 javafx.application.Platform.runLater(() -> {
-                    playButton.setDisable(playCooldown > 0);
-                    vetButton.setDisable(vetCooldown > 0);
-                    exerciseButton.setDisable(exerciseCooldown > 0);
+                    if (playCooldown > 0 || !stateAllowsPlayButton) { playButton.setDisable(true); }
+                    else { playButton.setDisable(false); }
+                    
+                    if (vetCooldown > 0 || !stateAllowsVetButton) { vetButton.setDisable(true); }
+                    else { vetButton.setDisable(false); }
+
+                    if (exerciseCooldown > 0 || !stateAllowsExerciseButton) { exerciseButton.setDisable(true); }
+                    else { exerciseButton.setDisable(false); }
 
                     playCooldownLabel.setText(formatTime(playCooldown));
                     playCooldownLabel.setStyle("-fx-text-fill: red; -fx-font-weight: bold;");

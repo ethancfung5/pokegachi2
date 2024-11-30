@@ -5,6 +5,8 @@ import java.time.LocalTime; // import the LocalTime class
 
 import org.json.JSONObject;
 
+import javafx.application.Platform;
+
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -274,6 +276,10 @@ public class PrimaryController {
             // close the scene
             Stage stage = (Stage) closeButton.getScene().getWindow();
             stage.close();
+
+            // ensures the application closes all running threads and fully closes in the background (solves rolex's issues)
+            Platform.exit();
+            System.exit(0);
         }
     }
 
