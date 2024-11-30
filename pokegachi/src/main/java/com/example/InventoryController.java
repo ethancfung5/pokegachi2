@@ -25,9 +25,8 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 
-
 public class InventoryController implements Initializable {
-    
+
     @FXML
     private Label CharacterLabel;
 
@@ -67,6 +66,9 @@ public class InventoryController implements Initializable {
     @FXML
     private Label happyStat;
 
+    @FXML
+    private Label errorMessageLabel;
+
     private Pet pet;
 
     private Player player; // Reference to player instance
@@ -74,31 +76,32 @@ public class InventoryController implements Initializable {
     private Inventory inventory; // Reference to inventory instance
 
     private VBox selectedItemBox = null; // Currently selected inventory item
-    private Item selectedItem = null;   // Item corresponding to the selected inventory slot
+    private Item selectedItem = null; // Item corresponding to the selected inventory slot
 
-
-   private void setupKeybinds() {
-    Scene scene = App.getScene();
-    scene.setOnKeyPressed(event -> {
-        try {
-            if (event.getCode() == KeyCode.U) {
-                consumeItem();
-            } else if (event.getCode() == KeyCode.G) {
-                switchToMain();
-            } else if (event.getCode() == KeyCode.S) {
-                switchToStore();
-            } else if (event.getCode() == KeyCode.ESCAPE) {
-                Transistions.switchToPrimary();
+    private void setupKeybinds() {
+        Scene scene = App.getScene();
+        scene.setOnKeyPressed(event -> {
+            try {
+                if (event.getCode() == KeyCode.U) {
+                    consumeItem();
+                } else if (event.getCode() == KeyCode.G) {
+                    switchToMain();
+                } else if (event.getCode() == KeyCode.S) {
+                    switchToStore();
+                } else if (event.getCode() == KeyCode.ESCAPE) {
+                    Transistions.switchToPrimary();
+                }
+            } catch (Exception e) {
+                e.printStackTrace();
             }
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-    });
-}
-private void removeKeybinds() {
-    Scene scene = App.getScene();
-    scene.setOnKeyPressed(null);
-}
+        });
+    }
+
+    private void removeKeybinds() {
+        Scene scene = App.getScene();
+        scene.setOnKeyPressed(null);
+    }
+
     @Override
     public void initialize(URL url, ResourceBundle resources) {
         // Load the Player instance
@@ -112,9 +115,10 @@ private void removeKeybinds() {
 
         // Set initial progress
         updateProgressBars();
-        
+
         // Set image of pet
-        Image image = new Image(getClass().getResourceAsStream("sprites/" + pet.getSpecies().toLowerCase() + pet.getEvolution() + ".gif"));
+        Image image = new Image(getClass()
+                .getResourceAsStream("sprites/" + pet.getSpecies().toLowerCase() + pet.getEvolution() + ".gif"));
         Character.setImage(image);
         pet.setResting(false);
 
@@ -124,22 +128,27 @@ private void removeKeybinds() {
         // Populate the inventory grid
         populateInventoryGrid();
         startGameLoop();
-        
+
     }
+
     public void gameLoop() {
         Image image = null;
         updateProgressBars();
-        if(!pet.isResting() && pet.getHappiness() == 0) {
-            image = new Image(getClass().getResourceAsStream("sprites/"+pet.getSpecies().toLowerCase()+pet.getEvolution()+"_angry"+".gif"));
+        if (!pet.isResting() && pet.getHappiness() == 0) {
+            image = new Image(getClass().getResourceAsStream(
+                    "sprites/" + pet.getSpecies().toLowerCase() + pet.getEvolution() + "_angry" + ".gif"));
         } else if (!pet.isResting() && pet.getHunger() < 50) {
-            image = new Image(getClass().getResourceAsStream("sprites/"+pet.getSpecies().toLowerCase()+pet.getEvolution()+"_hungry"+".gif"));
-        } else if(!pet.isResting()) {
-            image = new Image(getClass().getResourceAsStream("sprites/"+pet.getSpecies().toLowerCase()+pet.getEvolution()+".gif"));
-        } 
+            image = new Image(getClass().getResourceAsStream(
+                    "sprites/" + pet.getSpecies().toLowerCase() + pet.getEvolution() + "_hungry" + ".gif"));
+        } else if (!pet.isResting()) {
+            image = new Image(getClass()
+                    .getResourceAsStream("sprites/" + pet.getSpecies().toLowerCase() + pet.getEvolution() + ".gif"));
+        }
         Character.setImage(image);
 
     }
-    public void startGameLoop()  {
+
+    public void startGameLoop() {
         ScheduledExecutorService executor = Executors.newScheduledThreadPool(1);
         SaveFileManager saveFileManager = new SaveFileManager();
         executor.scheduleAtFixedRate(() -> {
@@ -151,7 +160,7 @@ private void removeKeybinds() {
             }
         }, 0, 1, TimeUnit.SECONDS);
     }
-    
+
     // Add this helper method to update stats labels
     private void updateStatsLabels(Item item) {
         healthStat.setText("+" + item.getHealthAddOn());
@@ -160,8 +169,8 @@ private void removeKeybinds() {
         happyStat.setText("+" + item.getHappyAddOn());
     }
 
-    public void updateProgressBars(){
-        health.setProgress(pet.getHealth() /100.0);
+    public void updateProgressBars() {
+        health.setProgress(pet.getHealth() / 100.0);
         hunger.setProgress(pet.getHunger() / 100.0);
         sleepiness.setProgress(pet.getSleepiness() / 100.0);
         happiness.setProgress(pet.getHappiness() / 100.0);
@@ -170,60 +179,59 @@ private void removeKeybinds() {
     private void populateInventoryGrid() {
         inventoryGrid.getChildren().clear();
         int column = 0;
-    
+
         Map<String, String> itemToImageMap = Map.of(
                 "Pizza", "pizza-slice.gif",
                 "GoldenEgg", "golden_egg.gif",
                 "Ramen", "ramen-cute-ramen.gif",
                 "Coffee", "coffee.gif",
                 "Ball", "ball.gif",
-                "WickedHat", "wickedhat.gif"
-        );
-    
+                "WickedHat", "wickedhat.gif");
+
         List<Map.Entry<Item, Integer>> itemsList = inventory.getItems()
                 .entrySet()
                 .stream()
                 .sorted(Map.Entry.comparingByKey(Comparator.comparing(Item::getItemName)))
                 .toList();
-    
+
         for (int i = 0; i < 6; i++) {
             VBox itemBox = new VBox();
             itemBox.setSpacing(5);
             itemBox.setAlignment(Pos.CENTER);
-    
+
             ImageView itemImage;
             Label quantityLabel;
-    
+
             if (i < itemsList.size()) {
                 Item item = itemsList.get(i).getKey();
                 int quantity = itemsList.get(i).getValue();
-    
+
                 String imageName = itemToImageMap.getOrDefault(item.getItemName(), "box.png");
-                itemImage = new ImageView(new Image(getClass().getResourceAsStream("/com/example/StoreItems/" + imageName)));
+                itemImage = new ImageView(
+                        new Image(getClass().getResourceAsStream("/com/example/StoreItems/" + imageName)));
                 quantityLabel = new Label("x" + quantity);
                 quantityLabel.setStyle("-fx-font-size: 14px; -fx-font-weight: bold;");
-    
+
                 itemBox.setUserData(item); // Associate the item with the VBox
                 itemBox.setOnMouseClicked(event -> selectItem(itemBox, item));
             } else {
                 itemImage = new ImageView(new Image(getClass().getResourceAsStream("/com/example/StoreItems/box.png")));
                 quantityLabel = new Label("");
             }
-    
+
             itemImage.setFitWidth(50);
             itemImage.setFitHeight(50);
             itemImage.setPreserveRatio(true);
-    
+
             itemBox.getChildren().addAll(itemImage, quantityLabel);
             inventoryGrid.add(itemBox, column, 0);
-    
+
             column++;
         }
-    
+
         // Re-highlight the selected item after grid refresh
         maintainSelection();
     }
-    
 
     private void selectItem(VBox itemBox, Item item) {
         if (selectedItemBox != null) {
@@ -249,15 +257,17 @@ private void removeKeybinds() {
                     }
                 }
             }
-            
+
         }
     }
-    
 
     @FXML
     private void consumeItem() {
         if (selectedItem == null) {
             System.out.println("No item selected.");
+            errorMessageLabel.setText("No item selected.");
+            errorMessageLabel.setVisible(true); // Make the label visible
+            errorMessageLabel.setStyle("-fx-text-fill: red;"); // Set red color
             return;
         }
 
@@ -273,7 +283,7 @@ private void removeKeybinds() {
                 int currentEvolution = pet.getEvolution();
                 if (currentEvolution < 3) { // Maximum evolution is 3
                     pet.setEvolution(currentEvolution + 1); // Increment evolution
-                    
+
                     // Set label of pet
                     CharacterLabel.setText(pet.getName());
 
@@ -286,8 +296,12 @@ private void removeKeybinds() {
             // consume item
             inventory.removeItem(selectedItem, 1);
             System.out.println("Consumed 1 " + selectedItem.getItemName());
+            errorMessageLabel.setVisible(false);
         } else {
             System.out.println("No more " + selectedItem.getItemName() + " to consume.");
+            errorMessageLabel.setText("No more " + selectedItem.getItemName() + " to consume.");
+            errorMessageLabel.setVisible(true); // Make the label visible
+            errorMessageLabel.setStyle("-fx-text-fill: red;"); // Set red color
         }
 
         populateInventoryGrid();
@@ -299,7 +313,7 @@ private void removeKeybinds() {
         removeKeybinds();
         Transistions.switchToStore();
     }
-    
+
     @FXML
     private void switchToMain() throws IOException {
         removeKeybinds();

@@ -16,7 +16,6 @@
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
 
-
 <HBox alignment="CENTER" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.InventoryController">
    <children>
       <Group>
@@ -105,6 +104,7 @@
                                 </rowConstraints>
                               </GridPane>
                               <Button fx:id="consumeButton" layoutX="42.0" layoutY="99.0" mnemonicParsing="false" onAction="#consumeItem" text="Use Item" />
+                              <Label fx:id="errorMessageLabel" alignment="CENTER" contentDisplay="CENTER" layoutX="139.0" layoutY="103.0" visible="false"/>
                            </children>
                         </AnchorPane>
                      </children>
