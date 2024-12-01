@@ -30,6 +30,9 @@ public class SettingsController implements Initializable {
     @FXML
     private Text averageStudyTime;
 
+    @FXML
+    private Text totalSessionsText;
+
     @Override
     public void initialize(URL url, ResourceBundle resources) {
         try {
@@ -46,6 +49,8 @@ public class SettingsController implements Initializable {
                 System.out.println("test");
                 // Set the formatted time to the TextView
                 totalStudyTime.setText(formattedTime);
+
+                totalSessionsText.setText(String.valueOf(totalSessions));
               }
               if (averageStudyTime != null && totalSessions > 0) {
                 int averageTimeInSeconds = totalTime / totalSessions;
