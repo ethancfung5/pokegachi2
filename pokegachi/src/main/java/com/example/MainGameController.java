@@ -144,7 +144,13 @@ public class MainGameController implements Initializable {
             stateAllowsExerciseButton = false;
             stateAllowsVetButton      = false;
             stateAllowsPlayButton     = true;
-        } else if (!pet.isResting() && pet.getHunger() < 50) { // Hungry state
+
+        } 
+        else if(!pet.isResting() && pet.getHappiness() < 50) { 
+            imageResourcePath = "sprites/" + pet.getSpecies().toLowerCase() + pet.getEvolution() + "_angry" + ".gif";
+
+        }// Sleepy state
+        else if (!pet.isResting() && pet.getHunger() < 50) { // Hungry state
             System.out.println("Not resting, hunger less than 50.");
             imageResourcePath = "sprites/" + pet.getSpecies().toLowerCase() + pet.getEvolution() + "_hungry" + ".gif";
             
