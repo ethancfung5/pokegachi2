@@ -492,9 +492,10 @@ public class MainGameController implements Initializable {
             exerciseButton.setDisable(true);
 
             // Perform action related to "exercise"
-            pet.setHappiness(Math.min(pet.getHappiness() + 20, 100.0));
-            pet.setHealth(Math.min(pet.getHealth() + 10, 100.0));
-            pet.setHunger(Math.max(pet.getHealth() - 25, 0.0));
+            pet.setHappiness(Math.min(pet.getHappiness() + 20, 100.0)); // moderately increase happiness
+            pet.setHealth(Math.min(pet.getHealth() + 10, 100.0));       // slightly increase health
+            pet.setHunger(Math.max(pet.getHunger() - 25, 0.0));         // moderately reduce hunger
+            pet.setSleepiness(Math.max(pet.getSleepiness() - 40, 0.0)); // greatly reduce sleep <-- might be a bit imbalanced
 
             // Update UI and data
             updatePetData();
@@ -512,7 +513,7 @@ public class MainGameController implements Initializable {
 
             // Perform action related to "visit vet"
             pet.setHealth(Math.min(pet.getHealth() + 10, 100.0));
-            pet.setHappiness(Math.min(pet.getHappiness() + 5, 100.0));
+            pet.setHappiness(Math.max(pet.getHappiness() - 30, 0.0));   // greatly reduce happiness
             pet.setHunger(Math.min(pet.getHunger() + 5, 100.0));
             pet.setSleepiness(Math.min(pet.getSleepiness() + 5, 100.0));
 
