@@ -23,6 +23,17 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
 
+/**
+ * Controller for managing the inventory screen in the application.
+ * <p>
+ * This class allows players to interact with their inventory, view and select items,
+ * and consume items to update their pet's statistics. It also provides keybindings
+ * for navigation and gameplay-related actions.
+ * 
+ * @author Group 9
+ * @version 1.0
+ */
+
 public class InventoryController implements Initializable {
 
     @FXML
@@ -76,6 +87,10 @@ public class InventoryController implements Initializable {
     private VBox selectedItemBox = null; // Currently selected inventory item
     private Item selectedItem = null; // Item corresponding to the selected inventory slot
 
+    /**
+     * Sets up keybindings for various actions, such as consuming items,
+     * switching to the main game screen, or accessing the store.
+     */
     private void setupKeybinds() {
         Scene scene = App.getScene();
         scene.setOnKeyPressed(event -> {
@@ -95,15 +110,21 @@ public class InventoryController implements Initializable {
         });
     }
 
+    /**
+     * Removes keybindings when the controller is no longer active.
+     */
     private void removeKeybinds() {
         Scene scene = App.getScene();
         scene.setOnKeyPressed(null);
     }
 
     
-    /** 
-     * @param url
-     * @param resources
+    /**
+     * Initializes the inventory screen, sets up keybindings, and populates the
+     * inventory grid with items.
+     * 
+     * @param url        The location used to resolve relative paths for the root object.
+     * @param resources  The resources used to localize the root object.
      */
     @Override
     public void initialize(URL url, ResourceBundle resources) {
@@ -134,6 +155,9 @@ public class InventoryController implements Initializable {
 
     }
 
+    /**
+     * Updates the game loop which refreshes pet stats and savies the game state.
+     */
     public void gameLoop() {
         Image image = null;
         updateProgressBars();
@@ -151,6 +175,9 @@ public class InventoryController implements Initializable {
 
     }
 
+    /**
+     * Start the game loop to update the game state.
+     */
     public void startGameLoop() {
         ScheduledExecutorService executor = Executors.newScheduledThreadPool(1);
         SaveFileManager saveFileManager = new SaveFileManager();
