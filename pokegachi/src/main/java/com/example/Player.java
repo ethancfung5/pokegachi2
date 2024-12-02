@@ -41,6 +41,10 @@ public class Player {
     this.balance = balance.getInstance();
   }
 
+  
+  /** 
+   * @return Player
+   */
   // Static method to get the single instance
   public static Player getInstance() {
     if (instance == null) {

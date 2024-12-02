@@ -214,6 +214,20 @@ public class StoreController {
         }
     }
 
+    
+    /** 
+     * @param name
+     * @param type
+     * @param description
+     * @param buyPrice
+     * @param sellPrice
+     * @param image
+     * @param healthAddOn
+     * @param sleepAddOn
+     * @param hungerAddOn
+     * @param happyAddOn
+     * @return Map<String, Object>
+     */
     private Map<String, Object> createItem(String name, String type, String description, int buyPrice, int sellPrice,
             String image,
             int healthAddOn, int sleepAddOn, int hungerAddOn, int happyAddOn) {

@@ -1,5 +1,10 @@
 package com.example;
 
+import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.util.Optional;
+
 import org.json.JSONObject;
 
 import javafx.application.Application;
@@ -7,9 +12,6 @@ import javafx.event.ActionEvent;
 import javafx.event.Event;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import javafx.stage.FileChooser;
-import javafx.stage.Stage;
-import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -20,11 +22,8 @@ import javafx.scene.input.Dragboard;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.input.TransferMode;
 import javafx.scene.layout.HBox;
-
-import java.io.File;
-import java.io.IOException;
-import java.nio.file.Files;
-import java.util.Optional;
+import javafx.stage.FileChooser;
+import javafx.stage.Stage;
 
 public class LoadGameController extends Application {
 
@@ -49,6 +48,11 @@ public class LoadGameController extends Application {
   // Variable to store the parsed JSON data
   private JSONObject savedGameData;
 
+  
+  /** 
+   * @param stage
+   * @throws IOException
+   */
   @Override
   public void start(Stage stage) throws IOException {
     FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("loadGame.fxml"));

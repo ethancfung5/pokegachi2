@@ -100,6 +100,11 @@ public class InventoryController implements Initializable {
         scene.setOnKeyPressed(null);
     }
 
+    
+    /** 
+     * @param url
+     * @param resources
+     */
     @Override
     public void initialize(URL url, ResourceBundle resources) {
         // Load the Player instance

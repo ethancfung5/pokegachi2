@@ -55,6 +55,11 @@ public class ParentSettingsController implements Initializable {
 
   private SaveFileManager saveFileManager;
 
+  
+  /** 
+   * @param url
+   * @param resources
+   */
   @Override
   public void initialize(URL url, ResourceBundle resources) {
 

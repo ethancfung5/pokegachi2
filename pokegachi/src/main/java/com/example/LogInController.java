@@ -1,28 +1,20 @@
 package com.example;
 
-import java.io.BufferedReader;
-import java.io.File;
-import java.io.FileReader;
 import java.io.IOException;
-import java.nio.file.Files;
+import java.net.URL;
+import java.security.MessageDigest;
+import java.security.SecureRandom;
+import java.util.Base64;
+import java.util.ResourceBundle;
+
+import javax.crypto.SecretKeyFactory;
+import javax.crypto.spec.PBEKeySpec;
 
 import javafx.fxml.FXML;
-import org.json.JSONObject;
 import javafx.fxml.Initializable;
-import java.net.URL;
-import java.util.ResourceBundle;
-import java.nio.file.Path;
-
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.text.Text;
-
-import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
-import java.security.SecureRandom;
-import java.util.Base64;
-import javax.crypto.SecretKeyFactory;
-import javax.crypto.spec.PBEKeySpec;
 
 public class LogInController implements Initializable {
 
@@ -48,6 +40,11 @@ public class LogInController implements Initializable {
     @FXML
     private Label errorMessageLabel;
 
+    
+    /** 
+     * @param url
+     * @param resources
+     */
     @Override
     public void initialize(URL url, ResourceBundle resources) {
         // try {

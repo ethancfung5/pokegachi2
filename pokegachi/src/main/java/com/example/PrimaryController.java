@@ -68,6 +68,10 @@ public class PrimaryController {
         sessionStartTime = LocalTime.now();
     }
 
+    
+    /** 
+     * @return File
+     */
     private File getParentalControlsJSON() {
         // Read file content
         String relativePath = "src/main/resources/com/example/parentControls.json";

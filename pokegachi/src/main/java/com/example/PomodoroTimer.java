@@ -25,6 +25,10 @@ public class PomodoroTimer {
     this.exerciseCooldown = 0;
   }
 
+  
+  /** 
+   * @return PomodoroTimer
+   */
   // Static method to get the single instance
   public static PomodoroTimer getInstance() {
     if (instance == null) {

@@ -34,6 +34,19 @@ public class Pet {
     // startGameTickTimer();
   }
 
+  
+  /** 
+   * @param name
+   * @param species
+   * @param evolution
+   * @param isDead
+   * @param health
+   * @param hunger
+   * @param sleepiness
+   * @param happiness
+   * @param resting
+   * @return Pet
+   */
   // Static method to get the single instance
   public static Pet getInstance(String name, String species, int evolution,
       boolean isDead, double health, double hunger, double sleepiness, double happiness, boolean resting) {

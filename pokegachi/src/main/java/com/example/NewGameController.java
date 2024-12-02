@@ -4,24 +4,20 @@ import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
-import java.util.Scanner;
 
 import javafx.application.Application;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.RadioButton;
+import javafx.scene.control.TextField;
 import javafx.scene.control.ToggleGroup;
 import javafx.scene.layout.Region;
-import javafx.stage.Stage;
-import javafx.scene.control.TextField;
 import javafx.stage.FileChooser;
-import java.io.Writer;
+import javafx.stage.Stage;
 
 public class NewGameController extends Application {
 
@@ -49,6 +45,11 @@ public class NewGameController extends Application {
 
     private SaveFileManager saveFileManager = new SaveFileManager();
 
+    
+    /** 
+     * @param primaryStage
+     * @throws Exception
+     */
     @Override
     public void start(Stage primaryStage) throws Exception {
         // Create and show the initial scene (with a placeholder label)

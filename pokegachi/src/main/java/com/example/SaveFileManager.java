@@ -1,8 +1,5 @@
 package com.example;
 
-import org.json.JSONArray;
-import org.json.JSONObject;
-
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
@@ -10,6 +7,9 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
+
+import org.json.JSONArray;
+import org.json.JSONObject;
 
 public class SaveFileManager {
 
@@ -21,6 +21,10 @@ public class SaveFileManager {
 
   }
 
+  
+  /** 
+   * @return String
+   */
   private String saveGameData() {
     Pet pet = Pet.getInstance();
     PomodoroTimer pomodoroTimer = PomodoroTimer.getInstance();

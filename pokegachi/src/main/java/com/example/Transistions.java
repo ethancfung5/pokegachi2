@@ -3,13 +3,13 @@ package com.example;
 import java.io.IOException;
 
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
-import javafx.stage.Stage;
 
 
 public class Transistions {
+    
+    /** 
+     * @throws IOException
+     */
     @FXML
     public static void switchToNewGame() throws IOException {
         App.setRoot("newGame");

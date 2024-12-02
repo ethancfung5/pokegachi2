@@ -1,12 +1,8 @@
 package com.example;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.fail;
-
-import java.util.concurrent.ScheduledExecutorService;
-
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.AfterEach;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -62,6 +58,10 @@ public class PetTest {
     pet = Pet.getInstance(name, species, evolution, isDead, health, hunger, sleepiness, happiness, resting);
   }
 
+  
+  /** 
+   * @param testInfo
+   */
   // Runs after each test
   @AfterEach
   public void tearDown(TestInfo testInfo) {
