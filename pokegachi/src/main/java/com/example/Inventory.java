@@ -18,6 +18,10 @@ public class Inventory {
     this.items = items;
   }
 
+  
+  /** 
+   * @return Inventory
+   */
   // Public method to provide access to the singleton instance
   public static Inventory getInstance() {
     if (instance == null) {
@@ -26,6 +30,11 @@ public class Inventory {
     return instance;
   }
 
+  
+  /** 
+   * @param items
+   * @return Inventory
+   */
   public static synchronized Inventory getInstance(Map<Item, Integer> items) {
     if (instance == null) {
       instance = new Inventory(items);
@@ -33,6 +42,10 @@ public class Inventory {
     return instance;
   }
 
+  
+  /** 
+   * @return Map<Item, Integer>
+   */
   public Map<Item, Integer> getItems() {
     return items;
   }

@@ -1,29 +1,27 @@
 package com.example;
 
-import javafx.fxml.FXML;
-import javafx.scene.control.Label;
-import javafx.scene.control.ProgressBar;
-import javafx.scene.image.Image;
-import javafx.scene.layout.GridPane;
-import javafx.scene.layout.VBox;
-import javafx.scene.input.KeyCode;
-import javafx.scene.input.KeyEvent;
 import java.io.IOException;
-import javafx.scene.Scene;
 import java.net.URL;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.ResourceBundle;
-import javafx.fxml.Initializable;
-import javafx.geometry.Pos;
-import javafx.scene.text.Text;
-import javafx.scene.image.ImageView;
-
-import java.util.ResourceBundle;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
+
+import javafx.fxml.FXML;
+import javafx.fxml.Initializable;
+import javafx.geometry.Pos;
+import javafx.scene.Scene;
+import javafx.scene.control.Label;
+import javafx.scene.control.ProgressBar;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import javafx.scene.input.KeyCode;
+import javafx.scene.layout.GridPane;
+import javafx.scene.layout.VBox;
+import javafx.scene.text.Text;
 
 public class InventoryController implements Initializable {
 
@@ -260,7 +258,8 @@ public class InventoryController implements Initializable {
 
         }
     }
-
+    
+    
     @FXML
     private void consumeItem() {
         if (selectedItem == null) {

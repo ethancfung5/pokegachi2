@@ -93,6 +93,10 @@ public class MainGameController implements Initializable {
     private boolean stateAllowsVetButton;
     private boolean stateAllowsExerciseButton;
 
+    
+    /** 
+     * @throws IOException
+     */
     @FXML
     private void switchToPrimary() throws IOException {
         stopTimeline();
