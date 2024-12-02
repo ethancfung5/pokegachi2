@@ -191,7 +191,13 @@ public class InventoryController implements Initializable {
         }, 0, 1, TimeUnit.SECONDS);
     }
 
-    // Add this helper method to update stats labels
+    /**
+     * Update the stat labels displayed in the inventory screen with the effects of the selected item.
+     * <p>
+     * Displays the health, hunger, sleepiness, and happiness bonuses provided by the selected item.
+     * 
+     * @param item The item effects are displayed on the stats labels.
+     */
     private void updateStatsLabels(Item item) {
         healthStat.setText("+" + item.getHealthAddOn());
         hungryStat.setText("+" + item.getHungerAddOn());
@@ -199,6 +205,9 @@ public class InventoryController implements Initializable {
         happyStat.setText("+" + item.getHappyAddOn());
     }
 
+    /**
+     * Updates the progress bars for the pet's health, hunger, sleepiness, and happiness.
+     */
     public void updateProgressBars() {
         health.setProgress(pet.getHealth() / 100.0);
         hunger.setProgress(pet.getHunger() / 100.0);
