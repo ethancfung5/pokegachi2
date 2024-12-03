@@ -74,4 +74,8 @@ Parental controls can be accessed by clicking parent controls on the main menu, 
 
 ### Passwords
 
-To enter the parental controls, the password is >! thomas !<.
+To enter the parental controls, the password is
+<details> 
+  <summary>Reveal Password </summary>
+   thomas
+</details>
