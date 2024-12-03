@@ -9,16 +9,24 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 
 /**
- * JavaFX App
+ * Main entry point for the JavaFX application.
+ * <p>
+ * This class initializes and launches the primary stage of the application.
+ * It handles the loading of FXML files to set up scenes and manages the application's lifecycle.
+ * 
+ * @author YourTeamName
+ * @version 1.0
  */
 public class App extends Application {
 
     private static Scene scene;
 
     
-    /** 
-     * @param stage
-     * @throws IOException
+    /**
+     * Start the JavaFX application by setting the initial scene and showing the primary stage.
+     * 
+     * @param stage The primary stage for this application, onto which the application scene can be set.
+     * @throws IOException If there is an issue loading the FXML file.
      */
     @Override
     public void start(Stage stage) throws IOException {

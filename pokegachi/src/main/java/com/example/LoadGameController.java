@@ -25,6 +25,16 @@ import javafx.scene.layout.HBox;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 
+/**
+ * Controller for handling the load game portion in the game
+ * <p>
+ * This class allows users to load a saved game by selecting a .json file either through
+ * a file chooser or by dragging and dropping a file. It also validates the selected file, 
+ * parses its contents, and loads the game data.
+ * 
+ * @author Group 9
+ * @version 1.0
+ */
 public class LoadGameController extends Application {
 
   @FXML
@@ -49,10 +59,12 @@ public class LoadGameController extends Application {
   private JSONObject savedGameData;
 
   
-  /** 
-   * @param stage
-   * @throws IOException
-   */
+  /**
+     * Starts the JavaFX application and initialize the load game scene.
+     * 
+     * @param stage The primary stage for this application.
+     * @throws IOException If there is an issue loading the FXML file or CSS stylesheet.
+     */
   @Override
   public void start(Stage stage) throws IOException {
     FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("loadGame.fxml"));
@@ -67,7 +79,9 @@ public class LoadGameController extends Application {
     stage.setScene(scene);
     stage.show();
   }
-
+  /**
+     * Initialize the components and event handlers for the load game screen.
+     */
   public void initialize() {
     try {
 
@@ -82,7 +96,9 @@ public class LoadGameController extends Application {
       System.err.println("Error during initialization: " + e.getMessage());
     }
   }
-
+  /**
+     * Loads and sets the upload icon image for the file drop zone.
+     */
   private void loadImage() {
     // Load the image from resources folder
     Image image = new Image(getClass().getResourceAsStream("/com/example/sprites/upload.png"));
@@ -91,6 +107,11 @@ public class LoadGameController extends Application {
     uploadImage.setImage(image);
   }
 
+  /**
+  * Handles the action of the "Choose File" button, allowing the user to select a .json file
+  * 
+  * @param event The action event triggered by the button.
+  */
   @FXML
   private void handleChooseFileButtonAction(ActionEvent event) {
     try {
@@ -101,6 +122,11 @@ public class LoadGameController extends Application {
     }
   }
 
+  /**
+  * Handles a mouse click on the drop region, triggering the file chooser.
+  * 
+  * @param event The mouse event triggered by the click.
+  */
   @FXML
   private void handleHBoxClick(MouseEvent event) {
     try {
@@ -110,6 +136,11 @@ public class LoadGameController extends Application {
     }
   }
 
+  /**
+  * Opens a file chooser dialog for selecting a .json file.
+  * 
+  * @param event The event triggering the file chooser.
+  */
   private void openFileChooser(Event event) {
     try {
       FileChooser fileChooser = new FileChooser();
@@ -126,7 +157,11 @@ public class LoadGameController extends Application {
       System.err.println("Error during file selection: " + e.getMessage());
     }
   }
-
+  /**
+  * Handles the drag-over event for the drop region to allow drag and drop.
+  * 
+  * @param event The drag event.
+  */
   @FXML
   private void handleDragOver(DragEvent event) {
     if (event.getDragboard().hasFiles()) {
@@ -139,13 +174,23 @@ public class LoadGameController extends Application {
     }
     event.consume();
   }
-
+  /**
+  * Handles the drag-exited event for the drop region, removing hover styling.
+  * 
+  * @param event The drag event.
+  */
   @FXML
   private void handleDragExited(DragEvent event) {
     dropRegion.getStyleClass().remove("drop-region-hover");
     event.consume();
   }
 
+  /**
+  * Handles the drag-dropped event for the drop region, processing the dragged file if valid.
+  * 
+  * @param event The drag event.
+  * @throws IOException If there is an error processing the file.
+  */
   @FXML
   private void handleDragDropped(DragEvent event) throws IOException {
     Dragboard dragboard = event.getDragboard();
@@ -168,6 +213,12 @@ public class LoadGameController extends Application {
     event.consume();
   }
 
+  /**
+  * Processes the selected or dragged file then validates its type and parses its content.
+  * 
+  * @param file The file to process.
+  * @throws IOException If there is an error reading the file.
+  */
   private void processFile(File file) throws IOException {
     if (file.getName().endsWith(".json")) {
       try {
@@ -193,6 +244,11 @@ public class LoadGameController extends Application {
     }
   }
 
+  /**
+  * Handles the "Okay" button action to proceed to the main game if a valid save file is loaded.
+  * 
+  * @param event The action event triggered by the button.
+  */
   @FXML
   private void handleOkayButtonAction(ActionEvent event) {
     try {
@@ -211,6 +267,11 @@ public class LoadGameController extends Application {
     }
   }
 
+  /**
+  * Handles the "Cancel" button action to navigate back to the primary scene.
+  * 
+  * @param event The action event triggered by the button.
+  */
   @FXML
   private void handleCancelButtonAction(ActionEvent event) {
     try {
@@ -220,28 +281,41 @@ public class LoadGameController extends Application {
       System.err.println("Error navigating to the primary screen: " + e.getMessage());
     }
   }
-
-  private void switchToPrimary() throws IOException {
-    // Load the menu scene using the correct path
-    Transistions.switchToPrimary();
-
-    // Add the actual logic to switch scenes
-    // Example: App.setRoot("mainGame"); (Ensure App handles this properly)
-    System.out.println("Navigating to the menu screen...");
-  }
-
+  /**
+  * Gets the saved game data as a {@link JSONObject}.
+  * 
+  * @return The saved game data.
+  */
   public JSONObject getSavedGameData() {
     return savedGameData;
   }
 
+  /**
+  * Checks if valid saved game data exists.
+  * 
+  * @return {@code true} if saved game data is present, {@code false} otherwise.
+  */
   public boolean hasSavedGameData() {
     return savedGameData != null;
   }
-
+  /**
+  * Sets the saved game data using a {@link JSONObject}.
+  * 
+  * @param jsonObject The saved game data.
+  */
   public void setSavedGameData(JSONObject jsonObject) {
     savedGameData = jsonObject;
   }
 
+  /**
+ * Sets the saved game data by processing the specified file.
+ * <p>
+ * This method validates and processes the provided file, ensuring it is a valid 
+ * JSON file. The file's content is then parsed and stored as saved game data.
+ * 
+ * @param file The file containing saved game data.
+ * @throws IOException If an error occurs while reading or processing the file.
+ */
   public void setSavedGameData(File file) throws IOException {
     processFile(file);
   }

@@ -13,6 +13,16 @@ import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.text.Text;
 
+/**
+* Controller class for managing the Settings screen.
+* <p>
+* This class is responsible for reading and displaying parental control
+* statistics such as total study time, average study time, and total sessions.
+* It also provides navigation to various screens in the application.
+* 
+* @author Group 9
+* @version 1.0
+*/
 public class SettingsController implements Initializable {
 
     private static boolean jsonRead = false;
@@ -35,10 +45,13 @@ public class SettingsController implements Initializable {
     private Text totalSessionsText;
 
     
-    /** 
-     * @param url
-     * @param resources
-     */
+    /**
+    * Initializes the Settings screen by reading data from the parental controls
+    * JSON file and updating the UI.
+    * 
+    * @param url The location used to resolve relative paths for the root object
+    * @param resources  The resources used to localize the root object
+    */
     @Override
     public void initialize(URL url, ResourceBundle resources) {
         try {
@@ -76,31 +89,65 @@ public class SettingsController implements Initializable {
         }
     }
 
+    /**
+    * Navigates to the Parental Controls screen.
+    * 
+    * @throws IOException If there is an error during navigation.
+    */
     @FXML
     private void logIn() throws IOException {
         Transistions.switchToParentalControls();
     }
 
+    /**
+     * Navigates to the Statistics screen.
+     * 
+     * @throws IOException If there is an error during navigation.
+     */
     @FXML
     private void switchToStatistics() throws IOException {
         Transistions.switchToStatistics();
     }
 
+    /**
+     * Navigates to the Parent Settings screen.
+     * 
+     * @throws IOException If there is an error during navigation.
+     */
     @FXML
     private void switchToParentSettings() throws IOException {
         Transistions.switchToParentSettings();
     }
 
+    /**
+     * Navigates to the Parent Main screen.
+     * 
+     * @throws IOException If there is an error during navigation.
+     */
     @FXML
     private void switchToParentMain() throws IOException {
         Transistions.switchToParentMain();
     }
 
+    /**
+     * Navigates to the Primary screen.
+     * 
+     * @throws IOException If there is an error during navigation.
+     */
     @FXML
     private void switchToPrimary() throws IOException {
         Transistions.switchToPrimary();
     }
 
+    /**
+     * Reads parental control settings from a JSON file and updates internal
+     * variables.
+     * <p>
+     * This method reads the totalSessions, totalTime, timeStart, and
+     * timeEnd values from a JSON file to display on the Settings screen.
+     * 
+     * @throws IOException If there is an error reading the file.
+     */
     @FXML
     private void readParentalControls() throws IOException {
         try {

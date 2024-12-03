@@ -3,6 +3,18 @@ package com.example;
 import java.util.HashMap;
 import java.util.Map;
 
+
+/**
+ * Represents a singleton inventory system to manage items and their quantities in the game.
+ * <p>
+ * The {@code Inventory} class uses a singleton pattern to ensure that only one instance of
+ * the inventory exists throughout the application. It supports adding, removing, and querying
+ * items with their quantities.
+ * 
+ * @author Group 9
+ * @version 1.0
+ */
+
 public class Inventory {
   private static Inventory instance; // Singleton instance
 
@@ -14,15 +26,22 @@ public class Inventory {
     this.items = new HashMap<>();
   }
 
+  /**
+     * Private constructor to initialize the inventory with a predefined set of items.
+     * 
+     * @param items A map of items and their quantities to initialize the inventory.
+     */
   private Inventory(Map<Item, Integer> items) {
     this.items = items;
   }
 
   
-  /** 
-   * @return Inventory
-   */
-  // Public method to provide access to the singleton instance
+  /**
+     * Provides access to the singleton instance of the inventory.
+     * If no instance exists, it creates one with an empty set of items.
+     * 
+     * @return The singleton {@code Inventory} instance.
+     */
   public static Inventory getInstance() {
     if (instance == null) {
       instance = new Inventory();
@@ -31,10 +50,14 @@ public class Inventory {
   }
 
   
-  /** 
-   * @param items
-   * @return Inventory
-   */
+  /**
+     * Provides access to the singleton instance of the inventory, allowing initialization
+     * with a predefined set of items. If no instance exists, it creates one with the provided
+     * items.
+     * 
+     * @param items A map of items and their quantities to initialize the inventory.
+     * @return The singleton {@code Inventory} instance.
+     */
   public static synchronized Inventory getInstance(Map<Item, Integer> items) {
     if (instance == null) {
       instance = new Inventory(items);
@@ -43,14 +66,22 @@ public class Inventory {
   }
 
   
-  /** 
-   * @return Map<Item, Integer>
-   */
+  /**
+     * Retrieves the map of items in the inventory along with their quantities.
+     * 
+     * @return A map containing items as keys and their quantities as values.
+     */
   public Map<Item, Integer> getItems() {
     return items;
   }
 
-  // Add an item to the inventory
+  /**
+     * Adds an item to the inventory with the specified quantity. If the item already exists,
+     * its quantity is increased.
+     * 
+     * @param item The item to add to the inventory.
+     * @param quantity The quantity of the item to add.
+     */
   public void addItem(Item item, int quantity) {
     if (items.containsKey(item)) {
       items.put(item, items.get(item) + quantity);
@@ -59,7 +90,14 @@ public class Inventory {
     }
   }
 
-  // Remove an item from the inventory
+  /**
+     * Removes a specified quantity of an item from the inventory. If the quantity to remove
+     * exceeds or equals the current quantity, the item is set to a quantity of zero but remains
+     * in the inventory.
+     * 
+     * @param item The item to remove from the inventory.
+     * @param quantity The quantity of the item to remove.
+     */
   public void removeItem(Item item, int quantity) {
     if (items.containsKey(item)) {
       int currentQuantity = items.get(item);
@@ -72,7 +110,11 @@ public class Inventory {
     }
   }
 
-  // toString Method
+  /**
+     * Provides a string representation of the inventory, listing all items and their quantities.
+     * 
+     * @return A string representation of the inventory.
+     */
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();

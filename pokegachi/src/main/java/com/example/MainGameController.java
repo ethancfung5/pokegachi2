@@ -29,6 +29,15 @@ import java.util.TimerTask;
 import java.io.IOException;
 import javafx.scene.layout.AnchorPane;
 
+/**
+ * Controller for the main gameplay scene.
+ * <p>
+ * This class handles the game loop, user interactions, and UI updates in the main gameplay scene.
+ * It manages the pet's state, game timers, and user actions like playing, exercising, and visiting the vet.
+ * 
+ * @author Group 9
+ * @version 1.0
+ */
 public class MainGameController implements Initializable {
 
     @FXML
@@ -94,8 +103,10 @@ public class MainGameController implements Initializable {
     private boolean stateAllowsExerciseButton;
 
     
-    /** 
-     * @throws IOException
+    /**
+     * Switches to the primary scene.
+     * 
+     * @throws IOException If an issue occurs while switching to the primary scene.
      */
     @FXML
     private void switchToPrimary() throws IOException {
@@ -103,6 +114,9 @@ public class MainGameController implements Initializable {
         Transistions.switchToPrimary();
     }
 
+    /**
+     * Sets up key bindings for user interactions in the main game scene.
+     */
     private void setupKeybinds() {
         // Get the current scene
         Scene scene = App.getScene();
@@ -126,11 +140,17 @@ public class MainGameController implements Initializable {
 
     }
 
+    /**
+     * Removes all key bindings from the current scene.
+     */
     private void removeKeybinds() {
         Scene scene = App.getScene();
         scene.setOnKeyPressed(null);
     }
 
+    /**
+     * Handles the main game loop, updating the pet's state and visual feedback.
+     */
     public void gameLoop() {
         Image  image = null;
         String imageResourcePath;
@@ -198,6 +218,9 @@ public class MainGameController implements Initializable {
         }
     }
 
+    /**
+     * Starts the main game loop, updating the game state.
+     */
     public void startGameLoop() {
         ScheduledExecutorService executor = Executors.newScheduledThreadPool(1);
         executor.scheduleAtFixedRate(() -> {
@@ -210,6 +233,9 @@ public class MainGameController implements Initializable {
         }, 0, 1, TimeUnit.SECONDS);
     }
 
+    /**
+     * Starts or stops the Pomodoro timer and updates the pet's resting state accordingly.
+     */
     public void startStop() {
         if (timeline.getStatus() == Timeline.Status.RUNNING && pomodoroTimer.getTime() > 0) {
             // waking up poke
@@ -249,6 +275,9 @@ public class MainGameController implements Initializable {
         }
     }
 
+    /**
+     * Updates the displayed time in the game UI.
+     */
     public void updateTime() {
         int minutes = pomodoroTimer.getTime() / 60;
         int secondsRemaining = pomodoroTimer.getTime() % 60;
@@ -257,18 +286,37 @@ public class MainGameController implements Initializable {
         Time.setText(timeString);
     }
 
+    /**
+     * Switches to the store scene.
+     * 
+     * @throws IOException If an issue occurs while switching to the store scene.
+     */
     public void switchToStore() throws IOException {
         stopTimeline();
         removeKeybinds();
         Transistions.switchToStore();
     }
-
+    /**
+     * Switches to the inventory scene.
+     * 
+     * @throws IOException If an issue occurs while switching to the inventory scene.
+     */
     public void switchToInventory() throws IOException {
         stopTimeline();
         removeKeybinds();
         Transistions.switchToInventory();
     }
 
+    /**
+     * Initializes the main game controller.
+     * <p>
+     * This method sets up key bindings, initializes the Pomodoro timer, updates the pet's initial state,
+     * and starts the game loop and cooldown logic. It also configures the UI components, such as progress bars,
+     * balance display, and pet character image, to reflect the current game state.
+     * 
+     * @param url The location used to resolve relative paths for the root object, or null if the location is not known.
+     * @param resources The resources used to localize the root object, or null if the root object is not localized.
+     */
     @Override
     public void initialize(URL url, ResourceBundle resources) {
         // Initialize data
@@ -323,6 +371,12 @@ public class MainGameController implements Initializable {
 
     }
 
+     /**
+     * Handles cooldown timers for game actions like play, vet visits, and exercise.
+     * <p>
+     * Continuously updates cooldown states and modifies UI elements like button states and labels.
+     * </p>
+     */
     private void cooldownLoop() {
         // TODO Auto-generated method stub
         // throw new UnsupportedOperationException("Unimplemented method
@@ -372,19 +426,30 @@ public class MainGameController implements Initializable {
         scheduler.scheduleAtFixedRate(tickTask, 0, 1, TimeUnit.SECONDS);
     }
 
-    // Convert seconds to mm:ss format
+    /**
+     * Converts a time in seconds to a formatted string in the format mm:ss.
+     * 
+     * @param seconds The time in seconds to be formatted.
+     * @return The formatted time string.
+     */
     private String formatTime(int seconds) {
         int minutes = seconds / 60; // Calculate minutes
         int remainingSeconds = seconds % 60; // Calculate remaining seconds
         return String.format("%02d:%02d", minutes, remainingSeconds); // Format as mm:ss
     }
 
+    /**
+     * Stops the timeline for game updates.
+     */
     public void stopTimeline() {
         if (timeline != null) {
             timeline.stop();
         }
     }
 
+    /**
+     * Starts a task to continuously update pet data.
+     */
     public void startUpdating() {
         Timer timer = new Timer();
         timer.scheduleAtFixedRate(new TimerTask() {
@@ -395,6 +460,9 @@ public class MainGameController implements Initializable {
         }, 0, 1000); // 30 seconds in milliseconds
     }
 
+    /**
+     * Updates the pet's progress bars based on its current state.
+     */
     public void updatePetData() {
         health.setProgress((double) pet.getHealth() / 100);
         hunger.setProgress((double) pet.getHunger() / 100);
@@ -402,6 +470,11 @@ public class MainGameController implements Initializable {
         happiness.setProgress((double) pet.getHappiness() / 100);
     }
 
+    /**
+     * Handles the transition to a break mode.
+     * <p>
+     * Updates the timer, increments player balance, and changes UI styles.
+     */
     public void startBreak() {
         // incrementing the players balance
         Player.getInstance().setBalance(Player.getInstance().getBalance() + 10);
@@ -425,6 +498,11 @@ public class MainGameController implements Initializable {
 
     }
 
+    /**
+     * Handles the transition to a study mode.
+     * <p>
+     * Updates the timer and changes UI styles.
+     */
     public void startStudy() {
         pomodoroTimer.setTime(1500);
         updateTime();
@@ -442,6 +520,9 @@ public class MainGameController implements Initializable {
         Timer.getStylesheets().add(getClass().getResource("study.css").toExternalForm());
     }
 
+    /**
+     * Updates the remaining time and handles transitions between study and break modes.
+     */
     public void changeTime() {
         try {
             System.out.println("timer");
@@ -474,6 +555,9 @@ public class MainGameController implements Initializable {
         }
     }
 
+    /**
+     * Performs the play action for the pet, increasing happiness and reducing sleepiness.
+     */
     @FXML
     public void play() {
         if (!playButton.isDisabled()) {
@@ -492,6 +576,9 @@ public class MainGameController implements Initializable {
         }
     }
 
+    /**
+     * Performs the "exercise" action for the pet, modifying various attributes like health and hunger.
+     */
     @FXML
     public void exercise() {
         if (!exerciseButton.isDisabled()) {
@@ -512,6 +599,9 @@ public class MainGameController implements Initializable {
         }
     }
 
+    /**
+     * Performs the "vet" action for the pet, modifying various attributese like health, hunger, happiness, and sleepiness
+     */
     @FXML
     public void vet() {
         if (!vetButton.isDisabled()) {
