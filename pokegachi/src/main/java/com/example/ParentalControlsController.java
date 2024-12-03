@@ -13,6 +13,16 @@ import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.text.Text;
 
+/**
+ * Controller for managing parental controls in the application.
+ * <p>
+ * This class reads data from the parental controls JSON file and displays
+ * the total study time and average study time to the user. It also provides
+ * navigation to various parental control sections, including statistics and settings.
+ * 
+ * @author Group 9
+ * @version 1.0
+ */
 public class ParentalControlsController implements Initializable {
 
     private static boolean jsonRead = false;
@@ -32,9 +42,14 @@ public class ParentalControlsController implements Initializable {
     private Text averageStudyTime;
 
     
-    /** 
-     * @param url
-     * @param resources
+    /**
+     * Initializes the parental controls controller.
+     * <p>
+     * Reads data from the parental controls JSON file and updates the UI components
+     * with total and average study time.
+     * 
+     * @param url The location used to resolve relative paths for the root object, or null if the location is not known.
+     * @param resources The resources used to localize the root object, or null if the root object is not localized.
      */
     @Override
     public void initialize(URL url, ResourceBundle resources) {
@@ -54,26 +69,53 @@ public class ParentalControlsController implements Initializable {
         }
     }
 
+    /**
+     * Switches to the statistics screen.
+     * 
+     * @throws IOException If there is an error during transition.
+     */
     @FXML
     private void switchToStatistics() throws IOException {
         Transistions.switchToStatistics();
     }
-
+    /**
+     * Switches to parent settings
+     * 
+     * @throws IOException If there is an error during transition.
+     */
     @FXML
     private void switchToParentSettings() throws IOException {
         Transistions.switchToParentSettings();
     }
 
+    /**
+     * Switches to  parent main.
+     * 
+     * @throws IOException If there is an error during transition.
+     */
     @FXML
     private void switchToParentMain() throws IOException {
         Transistions.switchToParentMain();
     }
 
+    /**
+     * Switches to primary.
+     * 
+     * @throws IOException If there is an error during transition.
+     */
     @FXML
     private void switchToPrimary() throws IOException {
         Transistions.switchToPrimary();
     }
 
+    /**
+     * Reads and parses the parental controls data from a JSON file.
+     * <p>
+     * This method reads the JSON file containing parental control data, parses the contents,
+     * and updates class variables with the retrieved data.
+     * 
+     * @throws IOException If there is an error reading the file.
+     */
     @FXML
     private void readParentalControls() throws IOException {
         try {

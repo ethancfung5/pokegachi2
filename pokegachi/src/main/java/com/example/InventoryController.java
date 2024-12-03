@@ -215,6 +215,9 @@ public class InventoryController implements Initializable {
         happiness.setProgress(pet.getHappiness() / 100.0);
     }
 
+    /**
+     * Populates the inventory grid with items and their quantities.
+     */
     private void populateInventoryGrid() {
         inventoryGrid.getChildren().clear();
         int column = 0;
@@ -272,6 +275,14 @@ public class InventoryController implements Initializable {
         maintainSelection();
     }
 
+    /**
+     * Handles item selection in the inventory grid, updating the UI to highlight
+     * the selected item.
+     * <p>
+     * 
+     * @param itemBox The container representing the selected item.
+     * @param item The selected item.
+     */
     private void selectItem(VBox itemBox, Item item) {
         if (selectedItemBox != null) {
             selectedItemBox.setStyle("");
@@ -285,6 +296,9 @@ public class InventoryController implements Initializable {
         System.out.println("Selected item: " + item.getItemName());
     }
 
+    /**
+     * Ensures the selected item remains highlighted after refreshing the inventory grid.
+     */
     private void maintainSelection() {
         if (selectedItem != null) {
             for (javafx.scene.Node node : inventoryGrid.getChildren()) {
@@ -301,6 +315,9 @@ public class InventoryController implements Initializable {
     }
     
     
+    /**
+     * Consumes the selected item, updating the pet's stats and inventory quantities.
+     */
     @FXML
     private void consumeItem() {
         if (selectedItem == null) {
@@ -348,12 +365,22 @@ public class InventoryController implements Initializable {
         updateProgressBars();
     }
 
+    /**
+     * Switches to the store screen.
+     * 
+     * @throws IOException If the FXML file for the store cannot be loaded.
+     */
     @FXML
     private void switchToStore() throws IOException {
         removeKeybinds();
         Transistions.switchToStore();
     }
 
+    /**
+     * Switches to the main game screen.
+     * 
+     * @throws IOException If the FXML file for the main screen cannot be loaded.
+     */
     @FXML
     private void switchToMain() throws IOException {
         removeKeybinds();
