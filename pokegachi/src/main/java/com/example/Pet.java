@@ -4,6 +4,15 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 
+/**
+ * Represents a virtual pet with various attributes such as health, hunger, sleepiness, and happiness.
+ * <p>
+ * This class provides functionality to manage a single instance of a pet using the singleton design pattern.
+ * The pet's attributes are updated periodically through a scheduled game tick timer.
+ * 
+ * @author Group 9
+ * @version 1.0
+ */
 public class Pet {
   private String name;
   private String species;
@@ -19,7 +28,19 @@ public class Pet {
   // Static instance
   private static Pet instance;
 
-  // Private constructor
+  /**
+  * Private constructor to initialize the pet's attributes.
+  * 
+  * @param name The name of the pet.
+  * @param species The species of the pet.
+  * @param evolution The evolution level of the pet.
+  * @param isDead Indicates whether the pet is dead.
+  * @param health The health level of the pet.
+  * @param hunger The hunger level of the pet.
+  * @param sleepiness The sleepiness level of the pet.
+  * @param happiness The happiness level of the pet.
+  * @param resting Indicates whether the pet is resting.
+  */
   private Pet(String name, String species, int evolution, boolean isDead,
       double health, double hunger, double sleepiness, double happiness, boolean resting) {
     this.name = name;
@@ -35,19 +56,20 @@ public class Pet {
   }
 
   
-  /** 
-   * @param name
-   * @param species
-   * @param evolution
-   * @param isDead
-   * @param health
-   * @param hunger
-   * @param sleepiness
-   * @param happiness
-   * @param resting
-   * @return Pet
-   */
-  // Static method to get the single instance
+  /**
+  * Returns the single instance of the Pet class, creating it if it does not exist.
+  * 
+  * @param name The name of the pet.
+  * @param species The species of the pet.
+  * @param evolution The evolution level of the pet.
+  * @param isDead Indicates whether the pet is dead.
+  * @param health The health level of the pet.
+  * @param hunger The hunger level of the pet.
+  * @param sleepiness The sleepiness level of the pet.
+  * @param happiness The happiness level of the pet.
+  * @param resting Indicates whether the pet is resting.
+  * @return The single instance of the Pet class.
+  */
   public static Pet getInstance(String name, String species, int evolution,
       boolean isDead, double health, double hunger, double sleepiness, double happiness, boolean resting) {
     if (instance == null) {
@@ -56,6 +78,11 @@ public class Pet {
     return instance;
   }
 
+  /**
+  * Returns existing instance of the pet.
+  *
+  * @return The single instance of the Pet class
+  */
   public static Pet getInstance() {
     if (instance == null) {
       return null;
@@ -63,10 +90,14 @@ public class Pet {
     return instance;
   }
 
-  // Optionally, add a method to reset or clear the instance
+  /**
+  * Resets the Pet instance, allowing a new pet to be created.
+  */
   public static void resetInstance() {
     instance = null;
   }
+
+  // Getter and setter methods
 
   // Getters
   public String getName() {
@@ -146,7 +177,11 @@ public class Pet {
     return gameTickExecutor;
   }
 
-  // toString Method
+  /**
+  * Provides a string representation of the pet's current state.
+  * 
+  * @return A string with the pet's attributes.
+  */
   @Override
   public String toString() {
     return "Pet{\n" +
@@ -162,6 +197,9 @@ public class Pet {
         "},\n";
   }
 
+  /**
+  * Starts the game tick timer, which updates the pet's attributes at regular intervals.
+  */
   public void startGameTickTimer() {
     if (gameTickExecutor != null) {
       return;
@@ -176,14 +214,20 @@ public class Pet {
       }
     }, 0, 1, TimeUnit.SECONDS); // Run every 1 minute
   }
-
+  /**
+   * Stops game tick timer.
+   */
   private void stopGameTickTimer() {
     if (gameTickExecutor != null && !gameTickExecutor.isShutdown()) {
       gameTickExecutor.shutdown(); // Initiates an orderly shutdown
     }
   }
 
-  // Logic to update pet's attributes
+  /**
+  * Updates the pet's attributes such as hunger, sleepiness, happiness, and health.
+  * Adjusts values based on the pet's state (e.g., resting, species-specific behavior).
+  * If attributes reach critical levels, the pet's health decreases and it may die.
+  */
   private void updateAttributes() {
     if (isDead)
       return;

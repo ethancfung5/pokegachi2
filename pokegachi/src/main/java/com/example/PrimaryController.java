@@ -24,6 +24,15 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
+/**
+ * Controller for the primary application interface.
+ * <p>
+ * This class manages the main menu, controls navigation to other screens, enforces parental control restrictions,
+ * and records session play statistics.
+ * 
+ * @author Group 9
+ * @version 1.0
+ */
 public class PrimaryController {
 
     @FXML
@@ -55,7 +64,12 @@ public class PrimaryController {
     private LocalTime sessionStartTime;
     private LocalTime sessionEndTime;
 
-
+    /**
+     * Initializes the primary controller.
+     * <p>
+     * Reads parental controls, updates the UI based on parental control conditions,
+     * and sets the session start time.
+     */
     @FXML
     public void initialize() {
         readParentalControls();
@@ -69,8 +83,10 @@ public class PrimaryController {
     }
 
     
-    /** 
-     * @return File
+    /**
+     * Retrieves the parental controls JSON file.
+     * 
+     * @return The parental controls file object.
      */
     private File getParentalControlsJSON() {
         // Read file content
@@ -81,6 +97,9 @@ public class PrimaryController {
         return file;
     }
 
+    /**
+     * Reads parental controls from the JSON file and updates relevant fields.
+     */
     private void readParentalControls() {
         try {
             // Read file content
@@ -106,7 +125,7 @@ public class PrimaryController {
     }
 
     /**
-     * Update the UI based on the condition.
+     * Updates the UI based on parental control conditions.
      */
     private void updateUIBasedOnCondition() {
         canPlay = LocalTime.now().isAfter(start) && LocalTime.now().isBefore(end);
@@ -145,20 +164,29 @@ public class PrimaryController {
     }
 
     /**
-     * Switch to the "New Game" screen.
+     * Switches to the New Game screen.
+     * 
+     * @throws IOException If the screen transition fails.
      */
     @FXML
     private void switchToNewGame() throws IOException {
         Transistions.switchToNewGame();
     }
 
+    /**
+     * Switches to the Settings screen.
+     * 
+     * @throws IOException If the screen transition fails.
+     */
     @FXML
     private void switchToSettings() throws IOException {
         Transistions.switchToSettings();
     }
 
     /**
-     * Switch to the "Load Game" screen.
+     * Switches to the Load game screen.
+     * 
+     * @throws IOException If the screen transition fails.
      */
     @FXML
     private void switchToLoadGame() throws IOException {
@@ -166,19 +194,29 @@ public class PrimaryController {
     }
 
     /**
-     * Switch to the "Main Game" screen.
+     * Switches to the Main game screen.
+     * 
+     * @throws IOException If the screen transition fails.
      */
     @FXML
     private void switchToMain() throws IOException {
         Transistions.switchToMain();
     }
+
+    /**
+     * Switches to Tutorial one screen.
+     * 
+     * @throws IOException If the screen transition fails.
+     */
     @FXML
     private void switchToTutorialOne() throws IOException {
         Transistions.startTutorial();
     }
 
     /**
-     * Switch to the "Third Screen" screen.
+     * Switch to the Third Screen screen.
+     * 
+     * @throws IOException If the screen transition fails.
      */
     @FXML
     private void switchToThird() throws IOException {
@@ -186,7 +224,9 @@ public class PrimaryController {
     }
 
     /**
-     * Switch to the "Parental Controls Screen" screen.
+     * Switch to the Parental Controls Screen screen.
+     * 
+     * @throws IOException if the screen transition fails.
      */
     @FXML
     private void switchToParentalControls() throws IOException {
@@ -194,7 +234,9 @@ public class PrimaryController {
     }
 
     /**
-     * Switch to the "Parental Controls Screen" screen.
+     * Switch to the Parental Controls Screen screen.
+     * 
+     * @throws IOException if the screen transition fails.
      */
     @FXML
     private void switchToLogIn() throws IOException {
@@ -228,10 +270,9 @@ public class PrimaryController {
      */
 
 
-     /**
-      *  Writing the exit times to parental controls json
-      */
-
+    /**
+    *  Writing the exit times to parental controls json
+    */
     private void writeSessionEndParentalStatistics() {
         File file = getParentalControlsJSON();
 

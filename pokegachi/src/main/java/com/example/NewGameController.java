@@ -19,6 +19,15 @@ import javafx.scene.layout.Region;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 
+/**
+ * Controller for managing the creation of a new game.
+ * <p>
+ * This class handles user input for selecting a character, naming the character, and saving game data.
+ * It validates user inputs, generates a JSON save file for the game state, and transitions to the main game scene.
+ * 
+ * @version 1.0
+ * @author Group 9
+ */
 public class NewGameController extends Application {
 
     Scene scene;
@@ -46,9 +55,11 @@ public class NewGameController extends Application {
     private SaveFileManager saveFileManager = new SaveFileManager();
 
     
-    /** 
-     * @param primaryStage
-     * @throws Exception
+    /**
+     * Starts the New Game scene.
+     * 
+     * @param primaryStage The primary stage for the application.
+     * @throws Exception If there is an error during initialization.
      */
     @Override
     public void start(Stage primaryStage) throws Exception {
@@ -59,10 +70,20 @@ public class NewGameController extends Application {
         primaryStage.show();
     }
 
+    /**
+     * Creates the contents for the New Game scene.
+     * 
+     * @return A placeholder {@link Region} for the UI content.
+     */
     private Region createContents() {
         return new Label("Hello World"); // Placeholder for actual UI
     }
 
+    /**
+     * Initializes the New Game controller.
+     * <p>
+     * Sets up radio buttons, adds event listeners, and initializes the submit button behavior.
+     */
     @FXML
     public void initialize() {
         // Create a ToggleGroup for managing radio buttons
@@ -87,6 +108,11 @@ public class NewGameController extends Application {
         submitButton.setOnAction(event -> handleSubmit());
     }
 
+    /**
+     * Switches to the main game screen.
+     * 
+     * @throws IOException If the FXML file for the main screen cannot be loaded.
+     */
     private void switchToMain() throws IOException {
         // Load the main game scene using the correct path
         Transistions.switchToMain();
@@ -95,7 +121,11 @@ public class NewGameController extends Application {
         System.out.println("Navigating to the main game...");
     }
 
-    // Method to handle the submit button click
+    /**
+     * Handles the submission of the new game form.
+     * <p>
+     * Validates the name and character selection, generates a save file, and transitions to the main game.
+     */
     @FXML
     private void handleSubmit() {
         if (nameChoice.getText().isEmpty()) {
@@ -148,6 +178,11 @@ public class NewGameController extends Application {
         }
     }
 
+    /**
+     * Generates a JSON string for the initial game data.
+     * 
+     * @return A JSON string representing the initial game state.
+     */
     private String generateGameDataJson() {
         return "{\n" +
                 "    \"Player\": {\n" +
@@ -245,7 +280,12 @@ public class NewGameController extends Application {
                 "}";
     }
 
-    // Method to show an alert if no radio button is selected
+    /**
+     * Displays an alert dialog with the provided title and message.
+     * 
+     * @param title   The title of the alert.
+     * @param message The content message of the alert.
+     */
     private void showAlert(String title, String message) {
         Alert alert = new Alert(AlertType.WARNING);
         alert.setTitle(title);
@@ -254,7 +294,11 @@ public class NewGameController extends Application {
         alert.showAndWait();
     }
 
-    // Method to get the selected choice
+    /**
+     * Retrieves the selected character choice.
+     * 
+     * @return The ID of the selected radio button representing the character choice.
+     */
     public String getSelectedChoice() {
         return selectedChoice;
     }

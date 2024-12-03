@@ -16,6 +16,16 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.text.Text;
 
+/**
+ * Controller for managing the login process to access parental controls.
+ * <p>
+ * This class handles user authentication by validating the entered password against a securely hashed password.
+ * It also initializes and manages various UI components, such as error messages and session statistics.
+ * 
+ * @author Group 9
+ * @version 1.0
+ */
+
 public class LogInController implements Initializable {
 
     private static boolean jsonRead = false;
@@ -40,36 +50,33 @@ public class LogInController implements Initializable {
     @FXML
     private Label errorMessageLabel;
 
-    
-    /** 
-     * @param url
-     * @param resources
+    /**
+     * Initializes the login controller and sets up UI components.
+     * <p>
+     * Ensures the error message label is hidden at startup.
      */
-    @Override
-    public void initialize(URL url, ResourceBundle resources) {
-        // try {
-        // if (!jsonRead) {
-        // readParentalControls();
-        // jsonRead = true;
-        // }
-        // if (totalStudyTime != null) {
-        // totalStudyTime.setText(String.valueOf(totalTime));
-        // }
-        // if (averageStudyTime != null) {
-        // averageStudyTime.setText(String.valueOf(totalTime / totalSessions));
-        // }
-        // } catch (IOException e) {
-        // System.err.println("Error reading file: " + e.getMessage());
-        // }
-    }
 
     public void initialize() {
         errorMessageLabel.setVisible(false);
     }
 
+    /**
+     * Switches to the primary scene.
+     * 
+     * @throws IOException If there is an issue switching to the primary scene.
+     */
     public void switchToPrimary() throws IOException {
         Transistions.switchToPrimary();
     }
+
+    /**
+     * Handles the login process by validating the entered password against a securely hashed password.
+     * <p>
+     * If the password is correct, the user is navigated to the parental controls. Otherwise, an error message is displayed.
+     * </p>
+     * 
+     * @throws IOException If there is an issue switching scenes.
+     */
     @FXML
     private void logIn() throws IOException {
         try {
@@ -95,7 +102,15 @@ public class LogInController implements Initializable {
         }
     }
 
-    // Method to hash a password using PBKDF2 with Salt
+    /**
+     * Hashes a password using PBKDF2 with a random salt.
+     * <p>
+     * The hashed password is stored as a Base64-encoded string, combining both the salt and hash for storage.
+     * 
+     * @param password The plaintext password to hash.
+     * @return The Base64-encoded salted hash of the password.
+     * @throws Exception If there is an issue during hashing.
+     */
     public static String hashPassword(String password) throws Exception {
         // Generate a random salt
         byte[] salt = generateSalt();
@@ -114,7 +129,17 @@ public class LogInController implements Initializable {
         return Base64.getEncoder().encodeToString(saltAndHash);
     }
 
-    // Method to verify the password by comparing it with the stored hash
+    /**
+     * Verifies a password by comparing it with a stored salted hash.
+     * <p>
+     * The method extracts the salt from the stored hash, rehashes the input password using the extracted salt, 
+     * and compares the resulting hash with the stored hash.
+     * 
+     * @param password    The plaintext password to verify.
+     * @param storedHash  The Base64-encoded salted hash to compare against.
+     * @return {@code true} if the password matches the hash; {@code false} otherwise.
+     * @throws Exception If there is an issue during verification.
+     */
     public static boolean verifyPassword(String password, String storedHash) throws Exception {
         // Decode the stored hash
         byte[] decodedHash = Base64.getDecoder().decode(storedHash);
@@ -136,7 +161,13 @@ public class LogInController implements Initializable {
         return MessageDigest.isEqual(storedPasswordHash, passwordHash);
     }
 
-    // Generate a random salt
+    /**
+     * Generates a random salt for password hashing.
+     * <p>
+     * The salt is a 16-byte array generated using a secure random number generator.
+     * 
+     * @return A byte array containing the generated salt.
+     */
     private static byte[] generateSalt() {
         SecureRandom sr = new SecureRandom();
         byte[] salt = new byte[16]; // Salt length is 16 bytes (for 256-bit hash)

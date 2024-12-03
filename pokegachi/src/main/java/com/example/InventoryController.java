@@ -23,6 +23,17 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
 
+/**
+ * Controller for managing the inventory screen in the application.
+ * <p>
+ * This class allows players to interact with their inventory, view and select items,
+ * and consume items to update their pet's statistics. It also provides keybindings
+ * for navigation and gameplay-related actions.
+ * 
+ * @author Group 9
+ * @version 1.0
+ */
+
 public class InventoryController implements Initializable {
 
     @FXML
@@ -76,6 +87,10 @@ public class InventoryController implements Initializable {
     private VBox selectedItemBox = null; // Currently selected inventory item
     private Item selectedItem = null; // Item corresponding to the selected inventory slot
 
+    /**
+     * Sets up keybindings for various actions, such as consuming items,
+     * switching to the main game screen, or accessing the store.
+     */
     private void setupKeybinds() {
         Scene scene = App.getScene();
         scene.setOnKeyPressed(event -> {
@@ -95,15 +110,21 @@ public class InventoryController implements Initializable {
         });
     }
 
+    /**
+     * Removes keybindings when the controller is no longer active.
+     */
     private void removeKeybinds() {
         Scene scene = App.getScene();
         scene.setOnKeyPressed(null);
     }
 
     
-    /** 
-     * @param url
-     * @param resources
+    /**
+     * Initializes the inventory screen, sets up keybindings, and populates the
+     * inventory grid with items.
+     * 
+     * @param url        The location used to resolve relative paths for the root object.
+     * @param resources  The resources used to localize the root object.
      */
     @Override
     public void initialize(URL url, ResourceBundle resources) {
@@ -134,6 +155,9 @@ public class InventoryController implements Initializable {
 
     }
 
+    /**
+     * Updates the game loop which refreshes pet stats and savies the game state.
+     */
     public void gameLoop() {
         Image image = null;
         updateProgressBars();
@@ -151,6 +175,9 @@ public class InventoryController implements Initializable {
 
     }
 
+    /**
+     * Start the game loop to update the game state.
+     */
     public void startGameLoop() {
         ScheduledExecutorService executor = Executors.newScheduledThreadPool(1);
         SaveFileManager saveFileManager = new SaveFileManager();
@@ -164,7 +191,13 @@ public class InventoryController implements Initializable {
         }, 0, 1, TimeUnit.SECONDS);
     }
 
-    // Add this helper method to update stats labels
+    /**
+     * Update the stat labels displayed in the inventory screen with the effects of the selected item.
+     * <p>
+     * Displays the health, hunger, sleepiness, and happiness bonuses provided by the selected item.
+     * 
+     * @param item The item effects are displayed on the stats labels.
+     */
     private void updateStatsLabels(Item item) {
         healthStat.setText("+" + item.getHealthAddOn());
         hungryStat.setText("+" + item.getHungerAddOn());
@@ -172,6 +205,9 @@ public class InventoryController implements Initializable {
         happyStat.setText("+" + item.getHappyAddOn());
     }
 
+    /**
+     * Updates the progress bars for the pet's health, hunger, sleepiness, and happiness.
+     */
     public void updateProgressBars() {
         health.setProgress(pet.getHealth() / 100.0);
         hunger.setProgress(pet.getHunger() / 100.0);
@@ -179,6 +215,9 @@ public class InventoryController implements Initializable {
         happiness.setProgress(pet.getHappiness() / 100.0);
     }
 
+    /**
+     * Populates the inventory grid with items and their quantities.
+     */
     private void populateInventoryGrid() {
         inventoryGrid.getChildren().clear();
         int column = 0;
@@ -236,6 +275,14 @@ public class InventoryController implements Initializable {
         maintainSelection();
     }
 
+    /**
+     * Handles item selection in the inventory grid, updating the UI to highlight
+     * the selected item.
+     * <p>
+     * 
+     * @param itemBox The container representing the selected item.
+     * @param item The selected item.
+     */
     private void selectItem(VBox itemBox, Item item) {
         if (selectedItemBox != null) {
             selectedItemBox.setStyle("");
@@ -249,6 +296,9 @@ public class InventoryController implements Initializable {
         System.out.println("Selected item: " + item.getItemName());
     }
 
+    /**
+     * Ensures the selected item remains highlighted after refreshing the inventory grid.
+     */
     private void maintainSelection() {
         if (selectedItem != null) {
             for (javafx.scene.Node node : inventoryGrid.getChildren()) {
@@ -265,6 +315,9 @@ public class InventoryController implements Initializable {
     }
     
     
+    /**
+     * Consumes the selected item, updating the pet's stats and inventory quantities.
+     */
     @FXML
     private void consumeItem() {
         if (selectedItem == null) {
@@ -312,12 +365,22 @@ public class InventoryController implements Initializable {
         updateProgressBars();
     }
 
+    /**
+     * Switches to the store screen.
+     * 
+     * @throws IOException If the FXML file for the store cannot be loaded.
+     */
     @FXML
     private void switchToStore() throws IOException {
         removeKeybinds();
         Transistions.switchToStore();
     }
 
+    /**
+     * Switches to the main game screen.
+     * 
+     * @throws IOException If the FXML file for the main screen cannot be loaded.
+     */
     @FXML
     private void switchToMain() throws IOException {
         removeKeybinds();

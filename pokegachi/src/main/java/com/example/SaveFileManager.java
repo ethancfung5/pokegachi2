@@ -11,20 +11,34 @@ import java.util.Map;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
+/**
+ * Manages save and load functionality for the game.
+ * <p>
+ * This class handles saving and loading game state, including player information,
+ * inventory, pet status, and timer settings, to and from JSON files.
+ * 
+ * @author Group 9
+ * @version 1.0
+ */
 public class SaveFileManager {
 
-  /* */ private Player player;
+  private Player player;
 
   private static File saveFile;
 
+  /**
+  * Default constructor for the SaveFileManager.
+  */
   public SaveFileManager() {
 
   }
 
   
-  /** 
-   * @return String
-   */
+  /**
+  * Generates a JSON string representing the current game state.
+  * 
+  * @return A JSON string containing the player, pet, inventory, and timer information.
+  */
   private String saveGameData() {
     Pet pet = Pet.getInstance();
     PomodoroTimer pomodoroTimer = PomodoroTimer.getInstance();
@@ -130,11 +144,22 @@ public class SaveFileManager {
         "}";
   }
 
+  /**
+  * Writes the current game state to the save file.
+  * 
+  * @throws IOException If an I/O error occurs while writing to the file.
+  */
   public void writeSaveFile() throws IOException {
     String jsonString = saveGameData();
     Files.write(saveFile.toPath(), jsonString.getBytes());
   }
 
+  /**
+  * Loads the game state from the provided save file.
+  * 
+  * @param file The file to load the game state from.
+  * @throws IOException If an I/O error occurs or if the file format is invalid.
+  */
   public void loadSaveFile(File file) throws IOException {
     saveFile = file;
     // Validate that the file is a .json file
@@ -247,12 +272,21 @@ public class SaveFileManager {
 
   }
 
-  // Return player class to save to the thing
+  /**
+  * Retrieves the current player object.
+  * 
+  * @return The player object representing the current game state.
+  */
   public Player getPlayer() {
     return player;
   }
 
-  // Helper method to check if the file is a .json file
+  /**
+  * Checks if the provided file is a JSON file.
+  * 
+  * @param file The file to check.
+  * @return True if the file has a .json extension; false otherwise.
+  */
   private boolean isJsonFile(File file) {
     String fileName = file.getName();
     return fileName.endsWith(".json");

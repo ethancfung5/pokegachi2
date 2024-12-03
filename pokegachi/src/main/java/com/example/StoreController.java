@@ -25,6 +25,16 @@ import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
 
+/**
+ * Controller for managing the store functionality in the game.
+ * <p>
+ * This class handles displaying items, buying and selling items, and managing 
+ * the player's inventory. It also integrates the player's stats and provides
+ * an interactive interface for navigating through the store.
+ * 
+ * @author Group 9
+ * @version 1.0
+ */
 public class StoreController {
 
     @FXML
@@ -92,6 +102,9 @@ public class StoreController {
     private Player player; // Reference to player instance
     private Inventory inventory; // Reference to inventory instance
 
+    /**
+     * Sets up keybindings for store actions and navigation.
+     */
     private void setupKeybinds() {
         // Get the current scene
         Scene scene = App.getScene();
@@ -136,11 +149,18 @@ public class StoreController {
 
     }
 
+    /**
+     * Removes keybindings to avoid conflicts when switching screens.
+     */
     private void removeKeybinds() {
         Scene scene = App.getScene();
         scene.setOnKeyPressed(null);
     }
 
+    /**
+     * Initializes the store screen by setting up the player's inventory,
+     * loading store items, and displaying pet and inventory information.
+     */
     @FXML
     public void initialize() {
         // Load the Player instance
@@ -178,6 +198,9 @@ public class StoreController {
         startGameLoop();
     }
 
+    /**
+     * Loads metadata for store items, including their attributes and images.
+     */
     private void loadStoreItems() {
         // Define metadata for each item with stats
         storeItems.add(createItem("Pizza", "Type: Food",
@@ -215,18 +238,20 @@ public class StoreController {
     }
 
     
-    /** 
-     * @param name
-     * @param type
-     * @param description
-     * @param buyPrice
-     * @param sellPrice
-     * @param image
-     * @param healthAddOn
-     * @param sleepAddOn
-     * @param hungerAddOn
-     * @param happyAddOn
-     * @return Map<String, Object>
+    /**
+     * Creates an item with specified attributes.
+     * 
+     * @param name The name of the item.
+     * @param type The type of the item.
+     * @param description The description of the item.
+     * @param buyPrice The purchase price of the item.
+     * @param sellPrice The selling price of the item.
+     * @param image The image file name of the item.
+     * @param healthAddOn The health stat boost provided by the item.
+     * @param sleepAddOn The sleepiness stat boost provided by the item.
+     * @param hungerAddOn The hunger stat boost provided by the item.
+     * @param happyAddOn The happiness stat boost provided by the item.
+     * @return A map containing the item's attributes.
      */
     private Map<String, Object> createItem(String name, String type, String description, int buyPrice, int sellPrice,
             String image,
@@ -245,6 +270,9 @@ public class StoreController {
         return item;
     }
 
+    /**
+     * Updates the statistics UI to display current stats.
+     */
     private void updateProgressBars() {
         health.setProgress(pet.getHealth() / 100.0);
         hunger.setProgress(pet.getHunger() / 100.0);
@@ -252,6 +280,9 @@ public class StoreController {
         happiness.setProgress(pet.getHappiness() / 100.0);
     }
 
+    /**
+     * Updates the store UI to display the current item's attributes.
+     */
     private void updateStoreUI() {
         // Get current item data
         Map<String, Object> currentItem = storeItems.get(currentIndex);
@@ -268,7 +299,11 @@ public class StoreController {
         updateStatsLabels(currentItem);
     }
 
-    // Add this helper method to update stats labels
+    /**
+    * Updates the stats labels to display the item's stat modifiers.
+    * 
+    * @param item The map containing the item's attributes, including stat modifiers.
+    */
     private void updateStatsLabels(Map<String, Object> item) {
         healthStat.setText("+" + item.get("healthAddOn"));
         foodStat.setText("+" + item.get("hungerAddOn"));
@@ -276,6 +311,11 @@ public class StoreController {
         happyStat.setText("+" + item.get("happyAddOn"));
     }
 
+    /**
+    * Updates the game loop for the pet's status and appearance.
+    * <p>
+    * Adjusts the pet's appearance based on its current happiness, hunger, and resting status.
+    */
     public void gameLoop() {
         Image image = null;
         updateProgressBars();
@@ -293,6 +333,11 @@ public class StoreController {
 
     }
 
+    /**
+    * Starts the game loop to continuously update the pet's status and save the game state.
+    * <p>
+    * Executes the game loop at a fixed interval of 1 second.
+    */
     public void startGameLoop() {
         ScheduledExecutorService executor = Executors.newScheduledThreadPool(1);
         SaveFileManager saveFileManager = new SaveFileManager();
@@ -306,6 +351,12 @@ public class StoreController {
         }, 0, 1, TimeUnit.SECONDS);
     }
 
+    /**
+    * Populates the inventory grid with items from the player's inventory.
+    * <p>
+    * Displays up to 6 items, including their images and quantities. If the slot is empty, 
+    * a placeholder image is used.
+     */
     private void populateInventoryGrid() {
         inventoryGrid.getChildren().clear(); // Clear existing nodes
         int column = 0;
@@ -359,6 +410,11 @@ public class StoreController {
         }
     }
 
+    /**
+    * Handles the logic for buying an item from the store.
+    * 
+    * @param event The mouse event triggered by clicking the buy button.
+    */
     @FXML
     public void buyItem(MouseEvent event) {
         Map<String, Object> currentItem = storeItems.get(currentIndex);
@@ -398,6 +454,11 @@ public class StoreController {
         }
     }
 
+    /**
+    * Handles the logic for selling an item from the inventory.
+    * 
+    * @param event The mouse event triggered by clicking the sell button.
+    */
     @FXML
     public void sellItem(MouseEvent event) {
         Map<String, Object> currentItem = storeItems.get(currentIndex);
@@ -432,6 +493,11 @@ public class StoreController {
         }
     }
 
+    /**
+    * Displays the next item in the store.
+    * 
+    * @param event The mouse event triggered by clicking the next button.
+    */
     @FXML
     void nextItem(MouseEvent event) {
         if (!storeItems.isEmpty()) {
@@ -440,6 +506,11 @@ public class StoreController {
         }
     }
 
+    /**
+    * Displays the previous item in the store.
+    * 
+    * @param event The mouse event triggered by clicking the previous button.
+    */
     @FXML
     void previousItem(MouseEvent event) {
         if (!storeItems.isEmpty()) {
@@ -449,12 +520,24 @@ public class StoreController {
         }
     }
 
+    /**
+    * Returns to the main game screen.
+    * 
+    * @param event The mouse event triggered by clicking the return button.
+    * @throws IOException If there is an error transitioning to the main screen.
+    */
     @FXML
     void returnToGame(MouseEvent event) throws IOException {
         System.out.println("Return to game");
         Transistions.switchToMain();
     }
 
+    /**
+    * Opens the inventory screen.
+    * 
+    * @param event The mouse event triggered by clicking the inventory button.
+    * @throws IOException If there is an error transitioning to the inventory screen.
+    */
     @FXML
     void openInventory(MouseEvent event) throws IOException {
         System.out.println("Open inventory");

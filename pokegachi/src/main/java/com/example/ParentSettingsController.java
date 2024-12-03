@@ -21,6 +21,17 @@ import javafx.event.Event;
 
 import java.time.LocalTime; // import the LocalTime class
 
+/**
+ * Controller for managing parental settings in the application.
+ * <p>
+ * This class allows users to configure and save parental controls. You may
+ * start and end times for study sessions, revive a pet, and view 
+ * study statistics. It reads and writes data to a JSON file to keep settings 
+ * and session information.
+ * 
+ * @author Group 9
+ * @version 1.0
+ */
 public class ParentSettingsController implements Initializable {
 
   private static boolean jsonRead = false;
@@ -56,10 +67,15 @@ public class ParentSettingsController implements Initializable {
   private SaveFileManager saveFileManager;
 
   
-  /** 
-   * @param url
-   * @param resources
-   */
+  /**
+  * Initializes the parent settings controller.
+  * <p>
+  * Populates ComboBoxes with time options, reads parental controls from a JSON file, 
+  * and updates the UI components with session statistics.
+  * 
+  * @param url The location used to resolve relative paths for the root object, or null if the location is not known.
+  * @param resources The resources used to localize the root object, or null if the root object is not localized.
+  */
   @Override
   public void initialize(URL url, ResourceBundle resources) {
 
@@ -122,16 +138,31 @@ public class ParentSettingsController implements Initializable {
     }
   }
 
+
+  /**
+  * Switches to  parent main.
+  * 
+  * @throws IOException If there is an error during transition.
+  */
   @FXML
   private void switchToParentMain() throws IOException {
     Transistions.switchToParentMain();
   }
 
+  /**
+  * Switches to primary.
+  * 
+  * @throws IOException If there is an error during transition.
+  */
   @FXML
   private void switchToPrimary() throws IOException {
     Transistions.switchToPrimary();
   }
-
+  /**
+   * Revives pet
+   * 
+   * @throws IOException If there is an error while reviving.
+   */
   @FXML
   private void revivePet() throws IOException {
     if (pet == null) {
@@ -155,6 +186,9 @@ public class ParentSettingsController implements Initializable {
 
   }
 
+  /**
+   * Opens menu to choose file to revive pet in.
+   */
   private void openFileChooser() {
     try {
       FileChooser fileChooser = new FileChooser();
@@ -172,6 +206,12 @@ public class ParentSettingsController implements Initializable {
     }
   }
 
+  /**
+  * Processes the selected JSON file and loads its data.
+  * 
+  * @param file The selected file.
+  * @throws IOException If an error occurs while reading the file.
+  */
   private void processFile(File file) throws IOException {
     if (file.getName().endsWith(".json")) {
       try {
@@ -196,6 +236,11 @@ public class ParentSettingsController implements Initializable {
     }
   }
 
+  /**
+  * Reads parental controls data from the JSON file.
+  * 
+  * @throws IOException If an error occurs while reading the file.
+  */
   @FXML
   private void readParentalControls() throws IOException {
     try {
@@ -231,7 +276,10 @@ public class ParentSettingsController implements Initializable {
     }
   }
 
-  // Add a method to handle the saving of selected time
+
+  /**
+  * Saves the selected start and end times to the parental controls JSON file.
+  */
   @FXML
   private void saveTimeSettings() {
     String startTime = startTimeComboBox.getValue();
@@ -262,6 +310,13 @@ public class ParentSettingsController implements Initializable {
     // file as needed)
   }
 
+  /**
+  * Writes the updated parental controls to the JSON file.
+  * 
+  * @param startTime The start time to save.
+  * @param endTime The end time to save.
+  * @throws IOException If an error occurs while writing to the file.
+  */
   private void writeParentalControls(String startTime, String endTime) throws IOException {
     // Read the existing JSON file content
     // URL url = getClass().getResource("./parentControls.json");
@@ -287,23 +342,46 @@ public class ParentSettingsController implements Initializable {
     System.out.println(fileContent);
   }
 
+  /**
+   * Sets the start time variable.
+   * 
+   * @param newStartTime Start time value.
+   */
   public void setStartTime(LocalTime newStartTime) {
     start = newStartTime;
   }
-
+  /**
+   * Gets the start time value.
+   * 
+   * @return The start time value.
+   */
   public LocalTime getStartTime() {
     return start;
   }
-
+  
+  /**
+   * Sets the end time variable.
+   * 
+   * @param newEndTime End time value.
+   */
   public void setEndTime(LocalTime newEndTime) {
     end = newEndTime;
   }
 
+  /**
+   * Gets the end time value.
+   * 
+   * @return The end time value.
+   */
   public LocalTime getEndTime() {
     return end;
   }
 
-  // Helper method to show an error alert
+  /**
+  * Helper method to display an error message in an alert dialog.
+  * 
+  * @param message The error message to display.
+  */
   private void showError(String message) {
     Alert alert = new Alert(AlertType.ERROR);
     alert.setTitle("Invalid Time Selection");
