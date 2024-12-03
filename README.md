@@ -23,7 +23,7 @@ Players engage with their virtual pet by tending to its needs—hunger, happines
 
 ### On Windows
 
-Simply double click Pokegachi_Windows.java
+Head into the pokegachi directory and simply double click Pokegachi_Windows.java
 
 ## Building Guide
 
