@@ -49,6 +49,9 @@ Use your earnings to purchase items from the shop. Gifts will make your pet happ
 - **JavaFX Maven Plugin**: 0.0.8  
   The JavaFX Maven Plugin simplifies the integration of JavaFX in Maven projects. It enables easy packaging and execution of JavaFX applications, handling things like setting the main class and managing JavaFX-specific resources.
 
+- **maven-javadoc-plugin**: 3.3.0
+    This Javadoc plugin generates javadoc output given a project
+
 ## Running Guide
 
 ### On Windows
