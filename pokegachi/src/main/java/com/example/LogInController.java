@@ -53,10 +53,12 @@ public class LogInController implements Initializable {
     /**
      * Initializes the login controller and sets up UI components.
      * <p>
+     * @param url The location used to resolve relative paths for the root object
+     * @param resources The resources used to localize the root object
      * Ensures the error message label is hidden at startup.
      */
 
-    public void initialize() {
+    public void initialize(URL url, ResourceBundle resources) {
         errorMessageLabel.setVisible(false);
     }
 

@@ -25,6 +25,9 @@ public class Inventory {
   private Inventory() {
     this.items = new HashMap<>();
   }
+  public void clear() {
+    this.items = new HashMap<>();
+  }
 
   /**
      * Private constructor to initialize the inventory with a predefined set of items.
@@ -84,6 +87,8 @@ public class Inventory {
      */
   public void addItem(Item item, int quantity) {
     if (items.containsKey(item)) {
+      System.out.println(item);
+      System.out.println(String.valueOf(quantity));
       items.put(item, items.get(item) + quantity);
     } else {
       items.put(item, quantity);

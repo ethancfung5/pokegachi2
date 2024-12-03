@@ -14,7 +14,7 @@ public class Player {
   /**
   * Inner class to manage the Player's balance using a Singleton design pattern.
   */
-  private static class Balance {
+  public static class Balance {
     private int balance;
     private static Balance instance;
 
@@ -67,10 +67,10 @@ public class Player {
   * Private constructor to initialize the Player's components.
   */
   public Player() {
-    this.pet = pet.getInstance();
-    this.inventory = inventory.getInstance();
-    this.timer = timer.getInstance();
-    this.balance = balance.getInstance();
+    this.pet = Pet.getInstance();
+    this.inventory = Inventory.getInstance();
+    this.timer = PomodoroTimer.getInstance();
+    this.balance = Balance.getInstance();
   }
 
   
