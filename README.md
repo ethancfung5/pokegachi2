@@ -33,5 +33,7 @@ Head into the pokegachi directory and simply double click Pokegachi_Windows.java
   <li>mvn clean javafx:run</li>
 </ol>
 
+## Passwords
 
+The enter the parental controls the password is >! thomas
 
