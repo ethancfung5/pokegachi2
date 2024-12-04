@@ -38,7 +38,7 @@ public class PlayerTest {
     public void testPetInstance() {
         // Assuming Pet implements Singleton properly
         Pet pet = player.getPet();
-        assertNull(pet, "Pet should be null");
+        assertNotNull(pet, "Pet should not be null");
     }
 
     @Test
